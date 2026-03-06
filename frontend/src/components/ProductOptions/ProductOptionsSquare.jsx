@@ -1,3 +1,4 @@
+import React from 'react';
 import './ProductOptionsSquare.css';
 import { useState} from 'react';
 

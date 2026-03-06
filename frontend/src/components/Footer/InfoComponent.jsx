@@ -1,3 +1,4 @@
+import React from 'react';
 export default function InfoComponent({ title, informations }) {
     return (
         <div className='IComponent'>

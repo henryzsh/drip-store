@@ -1,3 +1,4 @@
+import React from 'react';
 import ArrowRight from '../../assets/carrosel/arrow-right.svg'
 import ProductCardPromo from '../ProductCard/ProductCardPromo'
 import Section from '../Section/Section'

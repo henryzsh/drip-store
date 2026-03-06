@@ -1,3 +1,4 @@
+import React from 'react';
 import Section from "../Section/Section";
 import './SquareCollection.css';
 

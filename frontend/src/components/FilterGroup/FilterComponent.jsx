@@ -1,3 +1,4 @@
+import React from 'react';
 import "./FilterComponent.css"
 
 export default function FilterComponent({title, inputType, options}) {

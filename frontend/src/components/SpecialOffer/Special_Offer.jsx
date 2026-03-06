@@ -1,3 +1,4 @@
+import React from 'react';
 import Sapato1 from "../../assets/section/tenisamarelo.svg"
 import "./Special_Offer.css"
 
