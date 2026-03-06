@@ -6,18 +6,16 @@ import Section from "../components/Section/Section";
 import ProductListing from "../components/ProductListing/ProductListing";
 import ProductCard from "../components/ProductCard/ProductCard";
 import SpecialOffer from "../components/SpecialOffer/Special_Offer"
-import HeroSlider from '../components/HeroSlider';
 import { sliderData } from '../data/homeData';
 
 function HomePage() {
     return (
         <>
             <Layout posicao={0}>
-            <HeroSlider items={sliderData} />
             <SquareCollection />
-            <CircleCollection />
+            {/* <CircleCollection />
             <Section><ProductListing title="Produtos em alta" children={<ProductCard quantidade={8} />} /></Section>
-            <SpecialOffer />
+            <SpecialOffer /> */}
             </Layout>
         </>
     )

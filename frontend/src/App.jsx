@@ -1,14 +1,15 @@
 import './index.css';
-import React from 'react';
 import Rotas from './pages/Rotas.jsx';
 import { BrowserRouter } from 'react-router-dom';
-const App = () => {
+import { CartProvider } from './context/CartContext.jsx';
+
+function App() {
   return (
-    <>
+    <CartProvider>
       <BrowserRouter>
         <Rotas />
       </BrowserRouter>
-    </>
+    </CartProvider>
   );
 };
 

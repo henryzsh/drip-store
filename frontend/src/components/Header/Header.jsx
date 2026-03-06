@@ -1,124 +1,64 @@
-import React from 'react';
-import { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import { CiSearch } from 'react-icons/ci';
-import Nav from './Nav';
-import Menu from './Menu';
-import Logo from './Logo';
-import Button from './Button';
-import CartCard from './CartCard';
-import carrinho from '../../assets/header/carrinho.svg';
-import nikeG from "../../assets/products/nike-yellow.png";
+import { useLocation, NavLink } from 'react-router-dom'
+import { menuHeader } from '../../data/siteData'
+import Logo from './Logo'
+import SearchBar from './SearchBar'
+import ActionRegLog from './ActionRegLog'
+import ActionCar from './ActionCar'
+import NavSidebar from './NavSidebar'
 
-
-export default function Header() {
-  const [open, setOpen] = useState(false);
-  const [openSearch, setOpenSearch] = useState(false);
-  const [isPopupVisible, setIsPopupVisible] = useState(false);
-
-  const navigate = useNavigate();
- 
-  const handleOpenSearch = () => {
-    setOpen(false);
-    setOpenSearch(!openSearch);
-  };
-
- 
-  const handleEntrar = () => navigate("/login");
-  const handleRegister = () => navigate("/register");
-
-  const handleMouseEnter = () => setIsPopupVisible(!isPopupVisible);
+function Header() {
+  const location = useLocation()
+  const currentPath = location.pathname
 
   return (
-    <header className="py-5 md:flex-col bg-white fixed md:relative w-full z-50 top-0 shadow-md md:shadow-none">
-      <div className="flex justify-between items-center px-5">
-        <Menu  />
-        <Logo type="logoHeader" />
+    <header className="sticky top-0 z-50 bg-white shadow-sm">
 
-        <div className="hidden md:flex items-center justify-around bg-neutral-200/80 rounded-md w-1/2">
-          <form className="flex items-center w-full">
-            <input
-              id="search"
-              type="text"
-              placeholder="Pesquisar por produtos..."
-              className="p-2 w-full outline-none bg-transparent focus:border-pink-600 focus:ring-pink-600 focus:ring-2 rounded-md"
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <button type="submit" className="relative mx-2">
-              <CiSearch size="18px" color="#c8c8c8" className="absolute top-1/2 transform -translate-y-1/2 right-0" />
-            </button>
-          </form>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 py-3">
+        <div className="flex items-center justify-between gap-5">
 
-        <div className="hidden md:flex md:items-center gap-5">
-          <button
-            className=" lg:text-lg md:text-sm underline underline-offset-4 hover:text-primary hover:font-medium hover:transition-colors hover:scale-105 ease-out"
-            onClick={handleRegister}
-          >
-            Cadastre-se
-          </button>
-          <Button type="submit" text="Entrar" onClick={handleEntrar} />
-        </div>
-
-        <div className="flex items-center justify-around gap-1">
-          <CiSearch
-            color="#c8c8c8"
-            className="h-auto w-6 md:hidden"
-            onClick={handleOpenSearch}
-          />
-          <div className="flex flex-col md:hidden">
-            {openSearch && (
-              <div className="flex w-screen absolute p-2 top-16 left-0 bg-white shadow-lg z-50">
-                <form onSubmit={handleSearchSubmit} className="flex w-full">
-                  <input
-                    id="pesquisar"
-                    type="text"
-                    placeholder="Pesquisar por produto..."
-                    className="p-2 w-full rounded-md bg-neutral-200 outline-none focus:border-pink-600 focus:ring-pink-600 focus:ring-2"
-                    onChange={(e) => setQuery(e.target.value)}
-                  />
-                  <button type="submit">
-                    <CiSearch color="#c8c8c8" className="h-auto w-8" />
-                  </button>
-                </form>
-              </div>
-            )}
+          <div className="block md:hidden">
+            <NavSidebar menuHeader={menuHeader} currentPath={currentPath} />
           </div>
 
-          <div className="relative" onClick={handleMouseEnter}>
-            <img src={carrinho} alt="Icon Cart" className="h-auto w-6 cursor-pointer" />
-            {isPopupVisible && (
-              <div className="flex flex-col absolute right-1 top-full w-[315px] mt-1 px-5 py-8 z-50 bg-white shadow-lg border border-gray-300">
-                <h1 className="font-bold text-base text-dark-gray-2">Meu Carrinho</h1>
-                <hr className='my-5 bg-light-gray-2'></hr>
-                <CartCard 
-                    className="flex flex-row"
-                    image={nikeG} 
-                    title="K-swiss V8" 
-                    quantity={2}
-                    price={219.00}
-                    total={219.00}
-                />
-                <div className="flex justify-between items-center pt-5">
-                  <NavLink to="/cart" className='text-sm font-medium text-black no-underline'>Esvaziar</NavLink>
-                  <NavLink to="/cart" className="p-2 rounded-xl no-underline bg-pink-700 text-white hover:scale-105 hover:cursor-pointer hover:bg-pink-500 transition-colors">Ver Carrinho</NavLink>
-                </div>
-              </div>
-            )}
+          <Logo />
+
+          <SearchBar />
+
+          <div className="flex items-center gap-4 md:gap-7">
+            <div className="hidden md:block">
+              <ActionRegLog />
+            </div>
+
+            <ActionCar />
           </div>
+
         </div>
       </div>
 
-      <Nav className="hidden md:block" />
-      {open && (
-        <>
-          <div
-            className="fixed top-[10%] inset-0 z-40 bg-black bg-opacity-50  md:hidden"
-            onClick={handleOpenMenu}
-          ></div>
-          <Nav className="fixed overflow-scroll z-50 bg-white w-3/4 h-full p-5 top-[9.2%] left-0 shadow-lg md:hidden" />
-        </>
-      )}
+      <nav className="hidden md:block">
+        <div className="max-w-7xl mx-auto px-4">
+          <ul className="flex items-center gap-8 m-0 p-0 list-none">
+            {menuHeader.map((item, i) => (
+              <li key={i}>
+                <NavLink
+                  to={item.link}
+                  className={({ isActive }) =>
+                    `block py-3 text-sm font-semibold border-b-2 transition-colors duration-200 ${isActive
+                      ? 'text-brand-primary border-brand-primary'
+                      : 'text-dark-gray-2 border-transparent hover:text-brand-primary'
+                    }`
+                  }
+                >
+                  {item.name}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+
     </header>
   );
-}
+};
+
+export default Header
