@@ -1,3 +1,4 @@
+import React from 'react';
 import logoHeader from '/src/assets/Logos/logo-header.svg';
 import logoFooter from '/src/assets/Logos/logo-footer.svg';
 import { Link } from 'react-router-dom';

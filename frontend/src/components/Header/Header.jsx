@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CiSearch } from 'react-icons/ci';

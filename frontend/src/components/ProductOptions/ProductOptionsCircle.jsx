@@ -1,3 +1,4 @@
+import React from 'react';
 import './ProductOptionsCircle.css';
 import { useState} from 'react';
 
