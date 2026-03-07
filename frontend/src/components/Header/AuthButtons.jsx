@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 
-function ActionRegLog({ onHide }) {
+function AuthButtons({ onHide }) {
   return (
     <div className="flex flex-col-reverse xl:flex-row items-center gap-3">
 
@@ -24,4 +24,4 @@ function ActionRegLog({ onHide }) {
   );
 };
 
-export default ActionRegLog
+export default AuthButtons

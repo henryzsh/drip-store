@@ -1,6 +1,4 @@
-import React from 'react';
-// import Footer from '../components/Footer/Footer';
-import Header from '../components/Header/Header';
+import Header from '../components/Header/index';
 import Footer from '../components/Footer';
 
 
@@ -10,9 +8,7 @@ function Layout(props) {
   return (
     <>
       <Header />
-      {/* <Header posicao={posicao} /> */}
       {/* {children}  Renderiza o conteúdo filho */}
-      {/* <Footer /> */}
       <Footer />
     </>
   );

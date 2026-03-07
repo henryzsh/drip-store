@@ -1,9 +1,9 @@
-import { useState, useEffect, useRef, useContext } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { CartContext } from '../../context/CartContext'
-import { ShoppingCart, X } from 'lucide-react'
+import { useState, useEffect, useRef, useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CartContext } from '../../context/CartContext';
+import { ShoppingCart, X } from 'lucide-react';
 
-function ActionCar() {
+function CartDropDown() {
   const navigate = useNavigate()
   const iconRef = useRef(null)
   const dropdownRef = useRef(null)
@@ -153,4 +153,4 @@ function ActionCar() {
   );
 };
 
-export default ActionCar
+export default CartDropDown

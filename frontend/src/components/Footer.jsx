@@ -16,7 +16,7 @@ function Footer() {
         <div className="flex flex-wrap gap-8 xl:gap-0">
 
           <div className="w-full xl:w-4/12">
-            <Logo isWhite />
+            <Logo isFooter />
             <p className="mt-4 mb-6 max-w-xs text-sm leading-relaxed text-light-gray-2">
               {siteInfo.description}
             </p>

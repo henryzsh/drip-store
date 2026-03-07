@@ -1,10 +1,10 @@
-import { useState, useEffect, useRef } from 'react'
-import { NavLink } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react';
+import { NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react'
-import ActionRegLog from '../Header/ActionRegLog'
-import { menuHeader } from '../../data/siteData'
+import AuthButtons from "./AuthButtons";
+import { menuHeader } from '../../data/siteData';
 
-function NavSidebar() {
+function MobileMenu() {
   const [visible, setVisible] = useState(false)
   const sidebarRef = useRef(null)
 
@@ -83,11 +83,11 @@ function NavSidebar() {
         </div>
 
         <div className="px-6 py-6 border-t border-light-gray-2">
-          <ActionRegLog onHide={close} />
+          <AuthButtons onHide={close} />
         </div>
       </div>
     </>
   );
 };
 
-export default NavSidebar
+export default MobileMenu

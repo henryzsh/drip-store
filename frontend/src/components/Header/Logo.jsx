@@ -1,18 +1,20 @@
-import { Link } from 'react-router-dom'
-import logoImg from '../../assets/Logos/logo-header.svg'
+import { Link } from 'react-router-dom';
+import { LogoData } from '../../data/siteData';
 
-function Logo({ isWhite }) {
+function Logo({ isFooter }) {
+  const logo = isFooter ? LogoData[1] : LogoData[0]
+
   return (
     <Link to="/">
       <img
-        src={logoImg}
-        alt="Digital Store"
+        src={logo.image}
+        alt={logo.name}
         width={253}
         height={44}
         className="object-contain"
       />
     </Link>
-  );
-};
+  )
+}
 
 export default Logo

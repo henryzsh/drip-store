@@ -1,10 +1,10 @@
-import { useLocation, NavLink } from 'react-router-dom'
-import { menuHeader } from '../../data/siteData'
-import Logo from './Logo'
-import SearchBar from './SearchBar'
-import ActionRegLog from './ActionRegLog'
-import ActionCar from './ActionCar'
-import NavSidebar from './NavSidebar'
+import { useLocation, NavLink } from 'react-router-dom';
+import { menuHeader } from '../../data/siteData';
+import Logo from './Logo';
+import SearchBar from './SearchBar';
+import CartDropDown from "./CartDropDown";
+import MobileMenu from "./MobileMenu";
+import AuthButtons from "./AuthButtons";
 
 function Header() {
   const location = useLocation()
@@ -17,7 +17,7 @@ function Header() {
         <div className="flex items-center justify-between gap-5">
 
           <div className="block md:hidden">
-            <NavSidebar menuHeader={menuHeader} currentPath={currentPath} />
+            <MobileMenu menuHeader={menuHeader} currentPath={currentPath} />
           </div>
 
           <Logo />
@@ -26,10 +26,10 @@ function Header() {
 
           <div className="flex items-center gap-4 md:gap-7">
             <div className="hidden md:block">
-              <ActionRegLog />
+              <AuthButtons />
             </div>
 
-            <ActionCar />
+            <CartDropDown />
           </div>
 
         </div>
