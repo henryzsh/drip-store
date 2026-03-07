@@ -43,3 +43,14 @@ export const socialLinks = [
   { label: "Instagram", link: "https://instagram.com/", icon: "instagram" },
   { label: "Twitter",   link: "https://x.com/",         icon: "twitter" },
 ]
+
+export const LogoData = [
+    {
+        name: "Logo Header",
+        image: "./src/assets/Logos/logo-header.svg"
+    }, 
+    {
+        name: "Logo Footer",
+        image: "./src/assets/Logos/logo-footer.svg"
+    }
+]
