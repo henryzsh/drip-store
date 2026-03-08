@@ -1,7 +1,7 @@
 import React from 'react';
 import ArrowRight from '../../assets/carrosel/arrow-right.svg'
 import ProductCardPromo from '../ProductCard/ProductCardPromo'
-import Section from '../Section/Section'
+// import Section from '../Section/Section'
 import './ProductListing.css'
 
 export default function ProductListing({ title, titleAlign = 'left', display, nomeClasse = 'productListing', margin,children }) {

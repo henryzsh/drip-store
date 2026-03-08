@@ -1,4 +1,3 @@
-import { collectionsData } from '../data/homeData'
 import CollectionCard from './CollectionCard'
 
 function CollectionListing ({ data = [] }) {
