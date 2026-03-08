@@ -15,7 +15,7 @@ function HeroSlider({ items }) {
     }, [next]);
 
     return (
-        <div className="relative w-full bg-white">
+        <div className="relative w-full bg[#F5F5F5]">
 
             <div className="relative w-full overflow-hidden h-140">
                 {items.map(({ subtitle, title, description, link, label, image }, i) => (
@@ -24,7 +24,7 @@ function HeroSlider({ items }) {
                         className={`absolute top-0 left-0 w-full h-full ${index === i ? 'fadein' : 'fadeout'}`}
                         style={{ pointerEvents: index === i ? 'auto' : 'none' }}
                     >
-                        <div className="max-w-7xl mx-auto h-full flex flex-col-reverse xl:flex-row items-center justify-center xl:justify-between px-4 xl:px-16 xl:gap-0 relative ">
+                        <div className="max-w-7xl mx-auto h-full flex flex-col-reverse xl:flex-row items-center justify-center xl:justify-between px-4 xl:px-16 xl:gap-0 relative">
 
                             <div className="flex flex-col items-center xl:items-start text-center xl:text-left w-full xl:w-[45%] shrink-0 z-10">
                                 <span className="text-brand-primary text-sm font-semibold tracking-wide">
