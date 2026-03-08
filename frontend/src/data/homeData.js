@@ -43,6 +43,10 @@ export const collectionsData = [
         label: "Comprar",
         link: "/produtos",
         image: "/src/assets/images/collections/camisa.png",
+        width: 90,
+        rotate: 335,
+        top: 3,
+        left: 10,
     },
     {
         badge: "30% OFF",
@@ -50,6 +54,10 @@ export const collectionsData = [
         label: "Comprar",
         link: "/produtos",
         image: "/src/assets/images/collections/tenis-origine.png",
+        width: 72,
+        rotate: 325,
+        top: 4.7,
+        left: 9.2,
     },
     {
         badge: "30% OFF",
@@ -57,6 +65,10 @@ export const collectionsData = [
         label: "Comprar",
         link: "/produtos",
         image: "/src/assets/images/collections/fone.png",
+        width: 55,
+        rotate: 30,
+        top: 1.5,
+        left: 13,
     },
 ]
 
