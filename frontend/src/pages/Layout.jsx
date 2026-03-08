@@ -1,63 +1,14 @@
-import Header from '../components/Header/index';
-import Footer from '../components/Footer';
+import Header from '../components/Header/index'
+import Footer from '../components/Footer'
 
-
-function Layout(props) {
-  const { children, posicao } = props;
-
+function Layout({ children }) {
   return (
     <>
       <Header />
-      {/* {children}  Renderiza o conteúdo filho */}
+      {children}
       <Footer />
     </>
-  );
+  )
 }
 
-export default Layout;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import React from "react";
-// import Header from "../Components/Header/Header";
-// import Footer from "../Components/Footer/Footer";
-
-// export default function Layout({children, posicao}) {
-//     return (
-//         <>
-//             <Header posicao={posicao}/>
-//                 {children}
-//             <Footer/>
-//         </>
-//     )
-// }
+export default Layout

@@ -2,7 +2,7 @@ export const sliderData = [
     {
         title: "Queima de Estoque Nike 🔥",
         subtitle: "Melhores ofertas personalizadas",
-        description: "...",
+        description: "Consequat culpa exercitation mollit nisi excepteur do tempor laboris eiusmod nure consectetur.",
         image: "/src/assets/images/slider/tenis-nike.png",
         label: "Ver Ofertas",
         link: "/produtos/ofertas",

@@ -70,8 +70,8 @@ function MobileMenu() {
                   className={({ isActive }) =>
                     `block py-3 px-2 text-base font-medium border-b border-light-gray-2 no-underline transition-colors duration-200 ${
                       isActive
-                        ? 'text-brand-primary'
-                        : 'text-dark-gray-2 hover:text-brand-primary'
+                        ? 'text-brand-primary!'
+                        : 'text-dark-gray-2! hover:text-brand-primary! no-underline!'
                     }`
                   }
                 >

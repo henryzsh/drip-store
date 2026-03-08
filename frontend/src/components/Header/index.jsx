@@ -43,9 +43,9 @@ function Header() {
                 <NavLink
                   to={item.link}
                   className={({ isActive }) =>
-                    `block py-3 text-sm font-semibold border-b-2 transition-colors duration-200 ${isActive
-                      ? 'text-brand-primary border-brand-primary'
-                      : 'text-dark-gray-2 border-transparent hover:text-brand-primary'
+                    `block py-3 text-sm font-semibold border-b-2 transition-colors duration-200 no-underline! ${isActive
+                      ? 'text-brand-primary! border-brand-primary!'
+                      : 'text-dark-gray-2! border-transparent! hover:text-brand-primary!'
                     }`
                   }
                 >

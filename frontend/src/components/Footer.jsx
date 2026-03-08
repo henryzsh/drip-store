@@ -32,7 +32,7 @@ function Footer() {
                     title={label}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-white hover:text-brand-primary transition-colors duration-300"
+                    className="text-white! hover:text-brand-primary! transition-colors duration-300"
                   >
                     {Icon && <Icon size={20} />}
                   </Link>
@@ -44,7 +44,7 @@ function Footer() {
           <div className="flex w-full xl:w-5/12 gap-8 xl:gap-0">
             {menuFooter.map(({ title, items }, i) => (
               <div key={i} className="flex-1">
-                <h3 className="mt-0 mb-4 text-base font-semibold text-white">
+                <h3 className="mt-0 mb-4 text-lg! font-semibold text-white">
                   {title}
                 </h3>
                 <ul className="list-none p-0 m-0 flex flex-col gap-2">
@@ -52,7 +52,7 @@ function Footer() {
                     <li key={j}>
                       <Link
                         to={link}
-                        className="text-sm text-light-gray-2 hover:text-brand-primary transition-colors duration-200"
+                        className="text-sm text-light-gray-2! hover:text-brand-primary! no-underline! transition-colors duration-200"
                       >
                         {name}
                       </Link>
@@ -64,14 +64,14 @@ function Footer() {
           </div>
 
           <div className="w-full xl:w-3/12">
-            <h3 className="mt-0 mb-4 text-base font-semibold text-white">Contato</h3>
+            <h3 className="mt-0 mb-4 text-lg! font-semibold text-white">Contato</h3>
             <address className="not-italic mb-3">
               <a
                 href={`//google.com/maps/dir//${encodeURIComponent(siteInfo.address)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={siteInfo.address}
-                className="text-sm text-light-gray-2 hover:text-brand-primary transition-colors duration-200 leading-relaxed"
+                className="text-sm text-light-gray-2! hover:text-brand-primary! no-underline! transition-colors duration-200 leading-relaxed"
               >
                 {siteInfo.address}
               </a>
@@ -79,7 +79,7 @@ function Footer() {
             <a
               href={`tel:${siteInfo.phone.replace(/\D/g, '')}`}
               title={siteInfo.phone}
-              className="text-sm text-light-gray-2 hover:text-brand-primary transition-colors duration-200"
+              className="text-sm text-light-gray-2! hover:text-brand-primary! no-underline! transition-colors duration-200"
             >
               {siteInfo.phone}
             </a>
