@@ -3,7 +3,7 @@ import Layout from "./Layout";
 // import Section from "../components/Section/Section";
 // import ProductListing from "../components/ProductListing/ProductListing";
 // import ProductCard from "../components/ProductCard/ProductCard";
-import SetaDown from "../assets/icons/SetaDown.png"
+// import SetaDown from "../assets/icons/SetaDown.png"
 import './ProductListingPage.css'
 import { useNavigate } from 'react-router-dom'; 
 
