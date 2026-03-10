@@ -7,7 +7,7 @@ import Section from "../components/Section";
 import CollectionListing from "../components/CollectionListing/index";
 import CategoryListing from "../components/CategoryListing/index";
 import ProductListing from "../components/ProductListing/index";
-import SpecialOfferCard from "../components/SpecialOffer/SpecialOfferCard";
+import SpecialOfferCard from "../components/SpecialOffer";
 
 function HomePage() {
     return (
