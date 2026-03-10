@@ -100,14 +100,11 @@ export const categoriesData = [
     },
 ]
 
-export const offersData = [
-    {
-        image: "/src/assets/images/offers/oferta-air-jordan.png",
-        title: "Oferta especial",
-        subtitle: "Air Jordan edição de colecionador",
-        description:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
-        label: "Ver Oferta",
-        link: "/produtos/tenis",
-    },
-]
+export const offersData = {
+    image: "/src/assets/images/offers/oferta-air-jordan.png",
+    title: "Oferta especial",
+    subtitle: "Air Jordan edição de colecionador",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
+    label: "Ver Oferta",
+    link: "/produtos/tenis",
+}
