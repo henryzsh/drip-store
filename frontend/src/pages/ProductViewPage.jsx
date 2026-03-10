@@ -1,7 +1,7 @@
 import BuyBox from "../components/BuyBox/BuyBox";
 import GalleryProduct from "../components/Gallery/GalleryProduct";
-import ProductCard from "../components/ProductCard/ProductCard";
-import ProductListing from "../components/ProductListing/ProductListing";
+// import ProductCard from "../components/ProductCard/ProductCard";
+// import ProductListing from "../components/ProductListing/ProductListing";
 // import Section from "../components/Section/Section";
 import Layout from "./Layout";
 
