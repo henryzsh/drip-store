@@ -1,13 +1,13 @@
-import Layout from "./Layout";
+import Layout from "../components/Layout";
 import { categoriesData, collectionsData, sliderData } from '../data/homeData';
 import { productsData } from "../data/productsData";
 import { offersData } from "../data/homeData";
 import HeroSlider from "../components/HeroSlider";
 import Section from "../components/Section";
-import CollectionListing from "../components/Collectionlisting";
-import CategoryListing from "../components/CategoryListing";
-import ProductListing from "../components/ProductListing";
-import SpecialOfferCard from "../components/SpecialOfferCard";
+import CollectionListing from "../components/CollectionListing/index";
+import CategoryListing from "../components/CategoryListing/index";
+import ProductListing from "../components/ProductListing/index";
+import SpecialOfferCard from "../components/SpecialOffer/SpecialOfferCard";
 
 function HomePage() {
     return (

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 
 function CategoryCard({ name, image, link, index, hoverIndex, setHoverIndex }) {
   const isActive = hoverIndex === null ? index === 0 : hoverIndex === index
@@ -40,7 +40,7 @@ function CategoryCard({ name, image, link, index, hoverIndex, setHoverIndex }) {
         {name}
       </figcaption>
     </Link>
-  )
-}
+  );
+};
 
-export default CategoryCard
+export default CategoryCard;

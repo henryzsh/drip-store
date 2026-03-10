@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 
 function CollectionCard({ badge, name, label, image, link, width, rotate, top, left }) {
   return (
@@ -39,7 +39,7 @@ function CollectionCard({ badge, name, label, image, link, width, rotate, top, l
         />
       </Link>
     </div>
-  )
-}
+  );
+};
 
-export default CollectionCard
+export default CollectionCard;

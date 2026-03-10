@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ProductCard from '../components/ProductCard';
+import ProductCard from './ProductCard';
 
 function ProductListing({ data = [], numProducts = 0 }) {
   const [hoveredIndex, setHoveredIndex] = useState(null)

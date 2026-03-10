@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 
-function Section ({
+function Section({
   title,
   titleAlign = 'left',
   link,
@@ -30,7 +30,7 @@ function Section ({
         {children}
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Section
+export default Section;

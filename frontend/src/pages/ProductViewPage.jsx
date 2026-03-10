@@ -3,7 +3,7 @@ import BuyBox from "../components/BuyBox/BuyBox";
 // import ProductCard from "../components/ProductCard/ProductCard";
 // import ProductListing from "../components/ProductListing/ProductListing";
 // import Section from "../components/Section/Section";
-import Layout from "./Layout";
+import Layout from "../components/Layout";
 
 import './ProductViewPage.css'
 

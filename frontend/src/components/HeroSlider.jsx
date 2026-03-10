@@ -81,6 +81,6 @@ function HeroSlider({ items }) {
 
         </div>
     );
-}
+};
 
 export default HeroSlider;

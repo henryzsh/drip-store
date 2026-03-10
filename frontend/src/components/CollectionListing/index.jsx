@@ -1,4 +1,4 @@
-import CollectionCard from './CollectionCard'
+import CollectionCard from './CollectionCard';
 
 function CollectionListing ({ data = [] }) {
   return (
@@ -12,7 +12,7 @@ function CollectionListing ({ data = [] }) {
         </div>
       ))}
     </div>
-  )
-}
+  );
+};
 
-export default CollectionListing
+export default CollectionListing;

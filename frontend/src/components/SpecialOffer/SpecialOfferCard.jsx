@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 function SpecialOfferCard({ data }) {
     const { image, title, subtitle, description, link, label } = data
@@ -52,7 +52,7 @@ function SpecialOfferCard({ data }) {
                 </Link>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default SpecialOfferCard
+export default SpecialOfferCard;

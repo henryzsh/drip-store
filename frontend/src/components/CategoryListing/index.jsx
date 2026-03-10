@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import CategoryCard from './CategoryCard'
+import { useState } from 'react';
+import CategoryCard from './CategoryCard';
 
 function CategoryListing({ data = [] }) {
   const [hoverIndex, setHoverIndex] = useState(null)
@@ -27,7 +27,7 @@ function CategoryListing({ data = [] }) {
         </div>
       ))}
     </div>
-  )
-}
+  );
+};
 
-export default CategoryListing
+export default CategoryListing;
