@@ -1,10 +1,12 @@
-import FilterGroup from "../components/FilterGroup/FilterGroup";
-import Layout from "../components/Layout";
+// import FilterGroup from "../components/FilterGroup/FilterGroup";
 // import Section from "../components/Section/Section";
 // import ProductListing from "../components/ProductListing/ProductListing";
 // import ProductCard from "../components/ProductCard/ProductCard";
 // import SetaDown from "../assets/icons/SetaDown.png"
-import './ProductListingPage.css'
+// import './ProductListingPage.css'
+import Layout from "../components/Layout";
+import ProductListing from "../components/ProductListing/index";
+import Section from "../components/Section";
 import { useNavigate } from 'react-router-dom'; 
 
 export default function ProductListingPage() {
