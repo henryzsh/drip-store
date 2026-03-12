@@ -238,7 +238,7 @@ export const productsData = [
 export const productFilters = {
   brand: [
     { name: "Adidas",      value: "adidas" },
-    { name: "Calenciaga",  value: "calenciaga" },
+    { name: "Balenciaga",  value: "Balenciaga" },
     { name: "K-Swiss",     value: "k-swiss" },
     { name: "Nike",        value: "nike" },
     { name: "Puma",        value: "puma" },

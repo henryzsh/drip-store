@@ -29,12 +29,11 @@ function CategoryCard({ name, image, link, index, hoverIndex, setHoverIndex }) {
       </figure>
 
       <figcaption
-        className="pb-0 relative cursor-pointer text-base font-semibold m-0"
+        className="pb-0 relative cursor-pointer text-base font-semibold mt-2"
         style={{
           color: isActive ? '#C92071' : '#1F1F1F',
           transform: isActive ? 'scale(1.05)' : 'scale(1)',
           transition: 'color 0.3s ease-in-out, transform 0.3s ease-in-out',
-          marginTop: '-5px',
         }}
       >
         {name}

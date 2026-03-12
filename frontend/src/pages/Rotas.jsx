@@ -8,8 +8,8 @@ import NotFoundPage from "./NotFoundPage/NotFoundPage";
 export default function Rotas() {
     return (
         <Routes>
-            <Route element={<HomePage />} path="/" exact />
-            <Route element={<ProductListingPage />} path="/ProductListingPage" />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/produtos" element={<ProductListingPage />} />
             <Route element={<ProductViewPage />} path="/ProductViewPage" />
             <Route element={<NotFoundPage />} path="*" />
         </Routes>
