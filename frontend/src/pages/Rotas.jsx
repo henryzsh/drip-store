@@ -2,7 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import HomePage from "./HomePage";
 import ProductListingPage from "./ProductListingPage"
 import ProductViewPage from "./ProductViewPage"
-import NotFoundPage from "./NotFoundPage/NotFoundPage";
+import NotFoundPage from "./NotFoundPage";
 
 
 export default function Rotas() {
