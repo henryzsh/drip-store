@@ -47,10 +47,10 @@ export const socialLinks = [
 export const LogoData = [
     {
         name: "Logo Header",
-        image: "./src/assets/images/Logos/logo-header.svg"
+        image: "/src/assets/images/Logos/logo-header.svg"
     }, 
     {
         name: "Logo Footer",
-        image: "./src/assets/images/Logos/logo-footer.svg"
+        image: "/src/assets/images/Logos/logo-footer.svg"
     }
 ]

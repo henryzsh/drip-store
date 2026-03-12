@@ -1,26 +1,36 @@
-import BuyBox from "../components/BuyBox/BuyBox";
-// import GalleryProduct from "../components/Gallery/GalleryProduct";
-// import ProductCard from "../components/ProductCard/ProductCard";
-// import ProductListing from "../components/ProductListing/ProductListing";
-// import Section from "../components/Section/Section";
-import Layout from "../components/Layout";
+import { useParams } from 'react-router-dom'
+import BreadCrumb from '../components/BeadCrumb'
+import Section from '../components/Section'
+import ProductListing from '../components/ProductListing'
+import BuyBox from '../components/BuyBox'
+import Gallery from '../components/Gallery'
+import { productsData } from '../data/productsData'
+import Layout from '../components/Layout'
 
-import './ProductViewPage.css'
+function ProductViewPage() {
+    const { id } = useParams()
+    const product = productsData.find((item) => item.id === parseInt(id))
 
-export default function ProductViewPage() {
     return (
-        <>
-            <Layout posicao={0}>
-            <div className="ViewPageLinks">
-            <p className="LinksDestaque">Home</p>
-            <p className="LinksRestante"> &nbsp;/ Produtos / Tênis / Nike / Tênis Nike Revolution 6 Next Nature Masculino</p>
-            </div>
-            <div className="ViewPageSeparacao">
-            <GalleryProduct />
-            <BuyBox/>
-            </div>
-            <Section><ProductListing title="Produtos em alta" children={<ProductCard quantidade={2} />} /></Section>
-            </Layout>
-        </>
-    )
-}
+        <Layout>
+            <Section>
+                <BreadCrumb product={product} />
+                <div className="flex flex-col xl:flex-row gap-6">
+                    <div className="flex-1">
+                        <Gallery product={product} />
+                    </div>
+                    <div className="w-full xl:w-120 shrink-0">
+                        <BuyBox product={product} />
+                    </div>
+                </div>
+            </Section>
+
+            <Section title="Produtos Relacionados" link={{ text: 'Ver todos', href: '/produtos' }}>
+                <ProductListing data={productsData} numProducts={4} />
+            </Section>
+
+        </Layout>
+    );
+};
+
+export default ProductViewPage

@@ -10,7 +10,8 @@ export default function Rotas() {
         <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/produtos" element={<ProductListingPage />} />
-            <Route element={<ProductViewPage />} path="/ProductViewPage" />
+            <Route path="/produtos/:category" element={<ProductListingPage />} />
+            <Route path="/produto/:id" element={<ProductViewPage />} />
             <Route element={<NotFoundPage />} path="*" />
         </Routes>
     );

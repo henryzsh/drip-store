@@ -18,7 +18,6 @@ const ProductListingPage = () => {
     return (
         <Layout>
             <Section>
-                {/* Cabeçalho fora do flex-row */}
                 <FilterSidebar
                     setSortOption={setSortOption}
                     products={filteredProducts}
@@ -28,7 +27,6 @@ const ProductListingPage = () => {
                 >
                 </FilterSidebar>
 
-                {/* Conteúdo — sidebar + produtos lado a lado */}
                 <div className="flex flex-col md:flex-row gap-6 mt-4">
                     <div className="w-64 shrink-0 hidden md:block bg-white p-3">
                         <ProductFilters filters={filters} updateFilter={updateFilter} />
