@@ -1,11 +1,10 @@
 import { Route, Routes } from "react-router-dom";
-import HomePage from "./HomePage";
-import ProductListingPage from "./ProductListingPage"
-import ProductViewPage from "./ProductViewPage"
-import NotFoundPage from "./NotFoundPage";
+import HomePage from "./pages/HomePage";
+import ProductListingPage from "./pages/ProductListingPage"
+import ProductViewPage from "./pages/ProductViewPage"
+import NotFoundPage from "./pages/NotFoundPage";
 
-
-export default function Rotas() {
+function Router() {
     return (
         <Routes>
             <Route path="/" element={<HomePage />} />
@@ -16,3 +15,5 @@ export default function Rotas() {
         </Routes>
     );
 };
+
+export default Router;

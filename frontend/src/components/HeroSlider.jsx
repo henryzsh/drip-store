@@ -15,7 +15,7 @@ function HeroSlider({ items }) {
     }, [next]);
 
     return (
-        <div className="relative w-full bg[#F5F5F5]">
+        <div className="relative w-full bg-gray-100">
 
             <div className="relative w-full overflow-hidden h-140">
                 {items.map(({ subtitle, title, description, link, label, image }, i) => (

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+body {
+  background-color: #F9FAFB;
+}
+
 @theme {
   --color-brand-primary: #C92071;
   --color-brand-secondary: #B5B6F2;
