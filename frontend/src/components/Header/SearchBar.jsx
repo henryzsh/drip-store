@@ -1,15 +1,22 @@
-import { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useRef, useEffect } from 'react';
 import { Search } from 'lucide-react';
+import { useSearch } from '../../hooks/useSearch';
 
-function SearchBar({ filterOptions = [] }) {
+function SearchBar() {
   const [visible, setVisible] = useState(false)
-  const [query, setQuery] = useState('')
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
-  const navigate = useNavigate()
-
   const iconRef = useRef(null)
   const containerRef = useRef(null)
+
+  const {
+    query,
+    isDropdownOpen,
+    filteredSuggestions,
+    handleSearch,
+    handleKeyDown,
+    handleChange,
+    handleSelectSuggestion,
+    close,
+  } = useSearch()
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -20,42 +27,12 @@ function SearchBar({ filterOptions = [] }) {
         !iconRef.current.contains(e.target)
       ) {
         setVisible(false)
-        setIsDropdownOpen(false)
+        close()
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
-
-  const normalizeText = (text) =>
-    text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').trim()
-
-  const handleSearch = () => {
-    const trimmedQuery = query.trim()
-    if (!trimmedQuery) {
-      navigate('/produtos')
-      setIsDropdownOpen(false)
-      return
-    }
-    navigate(`/produtos?filter=${encodeURIComponent(trimmedQuery)}`)
-    setIsDropdownOpen(false)
-  }
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter') handleSearch()
-  }
-
-  const handleSelectSuggestion = (value) => {
-    setQuery(value)
-    navigate(`/produtos?filter=${encodeURIComponent(value)}`)
-    setIsDropdownOpen(false)
-  }
-
-  const uniqueSuggestions = Array.from(new Set(filterOptions))
-
-  const filteredSuggestions = uniqueSuggestions.filter((value) =>
-    normalizeText(value).includes(normalizeText(query))
-  )
 
   return (
     <>
@@ -67,23 +44,16 @@ function SearchBar({ filterOptions = [] }) {
       >
         <div className="relative w-full">
           <div className="flex items-center w-full border border-light-gray-2 rounded-lg overflow-hidden bg-light-gray-3">
-
             <input
               type="search"
               value={query}
-              onChange={(e) => {
-                const value = e.target.value
-                setQuery(value)
-                setIsDropdownOpen(!!value)
-                if (value === '') navigate('/produtos')
-              }}
-              onFocus={() => query && setIsDropdownOpen(true)}
+              onChange={handleChange}
+              onFocus={() => query && close()}
               onKeyDown={handleKeyDown}
               placeholder="Pesquisar produto..."
               autoComplete="off"
               className="flex-1 bg-transparent border-none outline-none px-4 py-2 text-dark-gray-2 text-sm placeholder:text-light-gray min-w-0"
             />
-
             <button
               onClick={handleSearch}
               aria-label="Pesquisar"
@@ -93,7 +63,7 @@ function SearchBar({ filterOptions = [] }) {
             </button>
           </div>
 
-          {isDropdownOpen && query && filteredSuggestions.length > 0 && (
+          {isDropdownOpen && filteredSuggestions.length > 0 && (
             <ul className="absolute left-0 right-0 top-full mt-1 bg-white border border-light-gray-2 rounded-lg shadow-lg max-h-48 overflow-auto z-50 list-none p-0 m-0">
               {filteredSuggestions.map((name) => (
                 <li
@@ -119,6 +89,6 @@ function SearchBar({ filterOptions = [] }) {
       </button>
     </>
   );
-};
+}
 
-export default SearchBar
+export default SearchBar;
