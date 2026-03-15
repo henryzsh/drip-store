@@ -1,7 +1,9 @@
-import { useState, useEffect, useRef, useContext } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CartContext } from '../../context/CartContext';
 import { ShoppingCart, X } from 'lucide-react';
+import { useCart } from '../../context/CartContext';
+import { formatBRL } from '../../utils/formatBRL';
+import { getActivePrice } from '../../utils/getActivePrice';
 
 function CartDropDown() {
   const navigate = useNavigate()
@@ -9,17 +11,15 @@ function CartDropDown() {
   const dropdownRef = useRef(null)
   const [visible, setVisible] = useState(false)
 
-  const { cartItems, removeFromCart, clearCart } = useContext(CartContext)
-
-  const toggleDiv = () => setVisible((prev) => !prev)
+  const { cartItems, removeFromCart, clearCart, total, totalQty } = useCart()
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
+    const handleClickOutside = (e) => {
       if (
         dropdownRef.current &&
-        !dropdownRef.current.contains(event.target) &&
+        !dropdownRef.current.contains(e.target) &&
         iconRef.current &&
-        !iconRef.current.contains(event.target)
+        !iconRef.current.contains(e.target)
       ) {
         setVisible(false)
       }
@@ -28,23 +28,11 @@ function CartDropDown() {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  const total = cartItems.reduce((sum, { price, price2, qty = 1 }) => {
-    const normalPrice = parseFloat(price) || 0
-    const promoPrice = parseFloat(price2)
-    const priceToUse = !isNaN(promoPrice) ? promoPrice : normalPrice
-    return sum + priceToUse * qty
-  }, 0)
-
-  const totalQty = cartItems.reduce((acc, { qty = 1 }) => acc + qty, 0)
-
-  const formatBRL = (value) =>
-    new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
-
   return (
     <div className="relative">
       <button
         ref={iconRef}
-        onClick={toggleDiv}
+        onClick={() => setVisible((prev) => !prev)}
         aria-label="Carrinho"
         className="relative flex items-center justify-center text-brand-primary cursor-pointer bg-transparent border-none p-1"
       >
@@ -64,7 +52,6 @@ function CartDropDown() {
         style={{ top: '2.5rem' }}
       >
         <div className="p-4">
-
           <h3 className="text-lg font-semibold text-dark-gray mt-0 mb-2">Meu Carrinho</h3>
           <hr className="border-light-gray-2 mb-3" />
 
@@ -73,9 +60,8 @@ function CartDropDown() {
           )}
 
           {cartItems.map(({ id, name, category, price, price2, qty = 1, image }, i) => {
-            const normalPrice = parseFloat(price) || 0
-            const promoPrice = parseFloat(price2)
-            const hasPromo = !isNaN(promoPrice)
+            const activePrice = getActivePrice(price, price2)
+            const hasPromo = parseFloat(price2) === activePrice
 
             return (
               <div
@@ -99,12 +85,12 @@ function CartDropDown() {
                     {hasPromo ? (
                       <>
                         <span className="line-through font-semibold text-light-gray">
-                          {formatBRL(normalPrice)}
+                          {formatBRL(parseFloat(price))}
                         </span>
-                        <span>{formatBRL(promoPrice)}</span>
+                        <span>{formatBRL(activePrice)}</span>
                       </>
                     ) : (
-                      <span>{formatBRL(normalPrice)}</span>
+                      <span>{formatBRL(activePrice)}</span>
                     )}
                     {qty > 1 && (
                       <span className="ml-auto text-brand-primary font-semibold">{`(x${qty})`}</span>
@@ -129,9 +115,7 @@ function CartDropDown() {
               <span className="font-medium text-dark-gray text-sm">Valor total:</span>
               <span className="text-brand-primary font-bold">{formatBRL(total)}</span>
             </div>
-
             <hr className="border-light-gray-2 mb-3" />
-
             <div className="flex justify-between items-center">
               <button
                 onClick={clearCart}
@@ -151,6 +135,6 @@ function CartDropDown() {
       </div>
     </div>
   );
-};
+}
 
-export default CartDropDown
+export default CartDropDown;
