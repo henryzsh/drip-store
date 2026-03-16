@@ -7,17 +7,15 @@ function CollectionCard({ badge, name, label, image, link, width, rotate, top, l
 
         {badge && (
           <div
-            className="text-black absolute top-0 left-0 m-4 text-xs font-bold py-2 px-3 rounded-full z-10"
+            className="text-black absolute top-0 left-0 m-4 text-xs font-bold py-2 px-4 rounded-full z-10"
             style={{ backgroundColor: '#E7FF86' }}
           >
             {badge}
           </div>
         )}
 
-        <div className="absolute left-0 bottom-0 w-full p-4 z-10">
-          <h3
-            className="text-black text-4xl font-bold mt-0 mb-4 xl:w-48 w-42"
-          >
+        <div className="mt-2 absolute left-0 bottom-0 w-full p-4 z-10">
+          <h3 className="text-dark-gray-2 text-4xl font-bold mt-0 mb-4  w-50 leading-tight">
             {name}
           </h3>
           <span
@@ -40,6 +38,6 @@ function CollectionCard({ badge, name, label, image, link, width, rotate, top, l
       </Link>
     </div>
   );
-};
+}
 
 export default CollectionCard;
