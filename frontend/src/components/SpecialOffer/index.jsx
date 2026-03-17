@@ -1,20 +1,11 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom'
 
 function SpecialOfferCard({ data }) {
     const { image, title, subtitle, description, link, label } = data
-    const [hovered, setHovered] = useState(false)
 
     return (
-        <div
-            className="grid grid-cols-1 md:grid-cols-2"
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            style={{
-                transform: hovered ? 'translateY(-0.5rem) scale(1.05)' : 'translateY(0) scale(1)',
-                transition: 'transform 0.3s ease',
-            }}
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 hover:-translate-y-2 hover:scale-105 transition-transform duration-300">
+
             <div className="mt-3 mb-7 xl:mb-2">
                 <div className="flex items-center justify-center relative">
                     <img
@@ -51,8 +42,9 @@ function SpecialOfferCard({ data }) {
                     {label}
                 </Link>
             </div>
+
         </div>
     );
-};
+}
 
 export default SpecialOfferCard;
