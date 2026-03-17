@@ -1,15 +1,13 @@
 import { Link } from 'react-router-dom';
 
-function CategoryCard({ name, image, link, index, hoverIndex, setHoverIndex }) {
-  const isActive = hoverIndex === null ? index === 0 : hoverIndex === index
-
+function CategoryCard({ name, image, link, isActive, onMouseEnter, onMouseLeave }) {
   return (
     <Link
       to={link}
       className="flex flex-col items-center text-center px-3 xl:px-0 no-underline!"
       title={name}
-      onMouseEnter={() => setHoverIndex(index)}
-      onMouseLeave={() => setHoverIndex(null)}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
     >
       <figure
         className="flex justify-center items-center bg-white rounded-full w-24 xl:w-28 h-24 xl:h-28 m-0"
@@ -40,6 +38,6 @@ function CategoryCard({ name, image, link, index, hoverIndex, setHoverIndex }) {
       </figcaption>
     </Link>
   );
-};
+}
 
 export default CategoryCard;
