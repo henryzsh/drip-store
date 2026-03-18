@@ -8,12 +8,12 @@ function Section({
   children,
 }) {
   return (
-    <section className={`my-8 xl:my-12${className}`}>
+    <section className={`my-8 xl:my-12 ${className}`}>
       <div className="max-w-7xl mx-auto">
 
         {title && (
-          <div className={`flex items-center mb-6 ${titleAlign === 'center' ? 'justify-center' : 'justify-between'}`}>
-            <h2 className="text-2xl! xl:text-3xl! font-bold text-dark-gray-2! px-2 no-underline!">
+          <div className={`flex items-center mb-6 px-2 ${titleAlign === 'center' ? 'justify-center' : 'justify-between'}`}>
+            <h2 className="text-2xl! xl:text-3xl! font-bold text-dark-gray-2! no-underline!">
               {title}
             </h2>
             {link?.href && (
@@ -31,6 +31,6 @@ function Section({
       </div>
     </section>
   );
-};
+}
 
 export default Section;

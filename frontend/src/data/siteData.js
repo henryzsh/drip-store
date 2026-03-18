@@ -8,9 +8,9 @@ export const siteInfo = {
 }
 
 export const menuHeader = [
-  { name: "Home",         link: "/" },
-  { name: "Produtos",     link: "/produtos" },
-  { name: "Categorias",   link: "/categorias" },
+  { name: "Home", link: "/" },
+  { name: "Produtos", link: "/produtos" },
+  { name: "Categorias", link: "/categorias" },
   { name: "Meus Pedidos", link: "/meus-pedidos" },
 ]
 
@@ -19,38 +19,32 @@ export const menuFooter = [
     title: "Informação",
     items: [
       { name: "Sobre Digital Store", link: "/sobre" },
-      { name: "Segurança",           link: "/seguranca" },
-      { name: "Wishlist",            link: "/wishlist" },
-      { name: "Blog",                link: "/blog" },
-      { name: "Trabalhe conosco",    link: "/trabalhe-conosco" },
-      { name: "Contato",             link: "/contato" },
+      { name: "Segurança", link: "/seguranca" },
+      { name: "Wishlist", link: "/wishlist" },
+      { name: "Blog", link: "/blog" },
+      { name: "Trabalhe conosco", link: "/trabalhe-conosco" },
+      { name: "Contato", link: "/contato" },
     ],
   },
   {
     title: "Categorias",
     items: [
-      { name: "Camisetas",  link: "/produtos/camisetas" },
-      { name: "Calças",     link: "/produtos/calcas" },
-      { name: "Bonés",      link: "/produtos/bones" },
+      { name: "Camisetas", link: "/produtos/camisetas" },
+      { name: "Calças", link: "/produtos/calcas" },
+      { name: "Bonés", link: "/produtos/bones" },
       { name: "Headphones", link: "/produtos/headphones" },
-      { name: "Tênis",      link: "/produtos/tenis" },
+      { name: "Tênis", link: "/produtos/tenis" },
     ],
   },
 ]
 
 export const socialLinks = [
-  { label: "Facebook",  link: "https://facebook.com/",  icon: "facebook" },
+  { label: "Facebook", link: "https://facebook.com/", icon: "facebook" },
   { label: "Instagram", link: "https://instagram.com/", icon: "instagram" },
-  { label: "Twitter",   link: "https://x.com/",         icon: "twitter" },
+  { label: "Twitter", link: "https://x.com/", icon: "twitter" },
 ]
 
-export const LogoData = [
-    {
-        name: "Logo Header",
-        image: "/src/assets/images/Logos/logo-header.svg"
-    }, 
-    {
-        name: "Logo Footer",
-        image: "/src/assets/images/Logos/logo-footer.svg"
-    }
-]
+export const LogoData = {
+  header: { name: 'Logo Header', image: '/src/assets/images/Logos/logo-header.svg' },
+  footer: { name: 'Logo Footer', image: '/src/assets/images/Logos/logo-footer.svg' },
+}

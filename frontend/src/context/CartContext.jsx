@@ -1,10 +1,11 @@
-import { createContext, useState, useEffect, useContext } from 'react'
+import { createContext, useState, useEffect, useMemo, useContext } from 'react';
+import { getActivePrice } from '../utils/getActivePrice';
 
 const STORAGE_KEY = 'meu_carrinho'
 
 export const CartContext = createContext()
 
-export const CartProvider = ({ children }) => {
+export function CartProvider({ children }) {
 
   const [cartItems, setCartItems] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
@@ -17,6 +18,15 @@ export const CartProvider = ({ children }) => {
     }
     return []
   })
+
+  const total = useMemo(() =>
+    cartItems.reduce((sum, item) =>
+      sum + getActivePrice(item.price, item.price2) * (item.qty || 1), 0
+    ), [cartItems])
+
+  const totalQty = useMemo(() =>
+    cartItems.reduce((acc, { qty = 1 }) => acc + qty, 0),
+    [cartItems])
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cartItems))
@@ -43,7 +53,7 @@ export const CartProvider = ({ children }) => {
   const clearCart = () => setCartItems([])
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, clearCart }}>
+    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, clearCart, total, totalQty }}>
       {children}
     </CartContext.Provider>
   )

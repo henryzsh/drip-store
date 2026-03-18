@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom';
-
-const formatBRL = (value) =>
-  new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value))
+import { formatBRL } from '../../utils/formatBRL';
 
 function ProductCard({ id, badge, name, image, category, price, price2 }) {
   return (
@@ -19,13 +17,13 @@ function ProductCard({ id, badge, name, image, category, price, price2 }) {
       <Link to={`/produto/${id}`} className="flex flex-col no-underline!" title={name}>
 
         <figure
-          className="flex justify-center items-center h-48 xl:h-68 m-0 p-3 xl:p-5 bg-white rounded-sm"
+          className="flex justify-center items-center h-48 xl:h-72 m-0 p-3 xl:p-5 bg-white rounded-sm"
           style={{ boxShadow: '6px 16px 30px 0px #6962620D' }}
         >
           <img
             src={image}
             alt={name}
-            className="object-contain"
+            className="w-full h-full object-contain"
             style={{ transform: 'rotate(-20deg)' }}
           />
         </figure>
@@ -55,6 +53,6 @@ function ProductCard({ id, badge, name, image, category, price, price2 }) {
       </Link>
     </div>
   );
-};
+}
 
 export default ProductCard;

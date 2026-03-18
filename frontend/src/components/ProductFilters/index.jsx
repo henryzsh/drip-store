@@ -2,10 +2,10 @@ import FilterGroup from './FilterGroup';
 import { productFilters } from '../../data/productsData';
 
 const filterConfig = [
-  { key: 'brand',     filterKey: 'brand',     title: 'Marca',     inputType: 'checkbox' },
-  { key: 'category',  filterKey: 'categorys',  title: 'Categoria', inputType: 'checkbox' },
-  { key: 'gender',    filterKey: 'gender',    title: 'Gênero',    inputType: 'checkbox' },
-  { key: 'condition', filterKey: 'condition', title: 'Condição',  inputType: 'radio'    },
+  { key: 'brand', filterKey: 'brand', title: 'Marca', inputType: 'checkbox' },
+  { key: 'category', filterKey: 'categorys', title: 'Categoria', inputType: 'checkbox' },
+  { key: 'gender', filterKey: 'gender', title: 'Gênero', inputType: 'checkbox' },
+  { key: 'condition', filterKey: 'condition', title: 'Condição',  inputType: 'radio' },
 ]
 
 function ProductFilters({ filters = {}, updateFilter }) {

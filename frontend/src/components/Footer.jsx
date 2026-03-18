@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FaFacebookF, FaInstagram, FaXTwitter } from 'react-icons/fa6';
 import { siteInfo, menuFooter, socialLinks } from '../data/siteData';
-import Logo from './Header/Logo';
+import Logo from './Logo';
 
 const socialIcons = {
   facebook:  FaFacebookF,
@@ -96,6 +96,6 @@ function Footer() {
       </div>
     </footer>
   );
-};
+}
 
 export default Footer;

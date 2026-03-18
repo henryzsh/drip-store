@@ -1,5 +1,5 @@
-import Header from './Header/index'
-import Footer from './Footer'
+import Header from './Header/index';
+import Footer from './Footer';
 
 function Layout({ children }) {
   return (
@@ -8,7 +8,7 @@ function Layout({ children }) {
       {children}
       <Footer />
     </>
-  )
+  );
 }
 
-export default Layout
+export default Layout;
