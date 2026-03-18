@@ -1,13 +1,12 @@
-import { Link } from 'react-router-dom'
-import { ArrowLeft, Mail } from 'lucide-react'
-import Section from '../components/Section'
-import Layout from '../components/Layout'
+import { Link } from 'react-router-dom';
+import { ArrowLeft, Mail } from 'lucide-react';
+import Section from '../components/Section';
+import Layout from '../components/Layout';
 
 const notFound = {
     title: 'Página não Encontrada',
     description: 'A página que você está procurando não existe ou foi movida. Verifique o URL ou retorne para a página inicial.',
-    button: { link: '/', label: 'Voltar para Home', icon: ArrowLeft, variant: 'primary' },
-
+    button: { link: '/', label: 'Voltar para Home' },
 }
 
 function NotFoundPage() {
@@ -28,7 +27,7 @@ function NotFoundPage() {
                 </Link>
             </Section>
         </Layout>
-    )
+    );
 }
 
-export default NotFoundPage
+export default NotFoundPage;
