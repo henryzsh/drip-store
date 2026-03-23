@@ -1,40 +1,35 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
+
+const linkClass = 'hover:text-brand-primary hover:underline';
+
+const BreadCrumbItem = ({ to, name }) => {
+  <>
+    <span>/</span>
+    <Link to={to} className={linkClass}>{name}</Link>
+  </>
+}
 
 function BreadCrumb({ product }) {
   if (!product) return null
 
   const { category, brand, name } = product
+  const linkClass = "hover:text-brand-primary hover:underline"
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-4">
+    <nav aria-label="Breadcrumb" className="m-4">
       <div className="flex flex-wrap items-center gap-1 text-lg xl:text-base text-dark-gray-2 font-bold leading-none">
 
-        <Link to="/" className="hover:text-brand-primary hover:underline">
+        <Link to="/" className={linkClass}>
           Home
         </Link>
         <span>/</span>
 
-        <Link to="/produtos" className="hover:text-brand-primary hover:underline">
+        <Link to="/produtos" className={linkClass}>
           Produtos
         </Link>
 
-        {category?.value && (
-          <>
-            <span>/</span>
-            <Link to={`/produtos/${category.value}`} className="hover:text-brand-primary hover:underline">
-              {category.name}
-            </Link>
-          </>
-        )}
-
-        {brand?.value && (
-          <>
-            <span>/</span>
-            <Link to={`/produtos?brand=${brand.value}`} className="hover:text-brand-primary hover:underline">
-              {brand.name}
-            </Link>
-          </>
-        )}
+        {category?.value && <BreadCrumbItem to={`/produtos/${category.value}`} name={category.name} />}
+        {brand?.value && <BreadCrumbItem to={`/produtos?brand=${brand.value}`} name={brand.name} />}
 
         <span>/</span>
         <span aria-current="page" className="text-dark-gray-3 font-normal">
@@ -43,7 +38,7 @@ function BreadCrumb({ product }) {
 
       </div>
     </nav>
-  )
+  );
 }
 
-export default BreadCrumb
+export default BreadCrumb;

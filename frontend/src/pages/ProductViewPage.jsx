@@ -1,15 +1,18 @@
-import { useParams } from 'react-router-dom'
-import BreadCrumb from '../components/BeadCrumb'
-import Section from '../components/Section'
-import ProductListing from '../components/ProductListing'
-import BuyBox from '../components/BuyBox'
-import Gallery from '../components/Gallery'
-import { productsData } from '../data/productsData'
-import Layout from '../components/Layout'
+import { useParams } from 'react-router-dom';
+import { productsData } from '../data/productsData';
+import Layout from '../components/Layout';
+import Section from '../components/Section';
+import ProductListing from '../components/ProductListing';
+import BreadCrumb from '../components/BeadCrumb';
+import BuyBox from '../components/ProductView/BuyBox';
+import Gallery from '../components/ProductView/Gallery';
+import NotFoundPage from './NotFoundPage';
 
 function ProductViewPage() {
-    const { id } = useParams()
-    const product = productsData.find((item) => item.id === parseInt(id))
+    const { id } = useParams();
+    const product = productsData.find((item) => item.id === parseInt(id));
+
+    if (!product) return <NotFoundPage /> 
 
     return (
         <Layout>
@@ -31,6 +34,6 @@ function ProductViewPage() {
 
         </Layout>
     );
-};
+}
 
-export default ProductViewPage
+export default ProductViewPage;
