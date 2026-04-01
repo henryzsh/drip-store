@@ -8,11 +8,28 @@ export const siteInfo = {
 }
 
 export const menuHeader = [
-  { name: "Home", link: "/" },
-  { name: "Produtos", link: "/produtos" },
-  { name: "Categorias", link: "/categorias" },
-  { name: "Meus Pedidos", link: "/meus-pedidos" },
-]
+  {
+    name: "Home",
+    link: "/",
+    activeOn: ["/"],
+  },
+  {
+    name: "Produtos",
+    link: "/produtos",
+    activeOn: ["/produtos", "/produto", "/carrinho", "/finalizar-compra"],
+  },
+  {
+    name: "Categorias",
+    link: "/categorias",
+    activeOn: ["/categorias"],
+  },
+  {
+    name: "Meus Pedidos",
+    link: "/meu-perfil",
+    activeOn: ["/meu-perfil" ,"/meu-perfil/minhas-informacoes", "/meu-perfil/metodos-de-pagamentos"],
+  },
+];
+
 
 export const menuFooter = [
   {
@@ -45,6 +62,6 @@ export const socialLinks = [
 ]
 
 export const LogoData = {
-  header: { name: 'Logo Header', image: '/src/assets/images/Logos/logo-header.svg' },
-  footer: { name: 'Logo Footer', image: '/src/assets/images/Logos/logo-footer.svg' },
+  header: { name: 'Logo Header', image: 'src/assets/images/logos/logo-header.svg' },
+  footer: { name: 'Logo Footer', image: '/src/assets/images/logos/logo-footer.svg' },
 }

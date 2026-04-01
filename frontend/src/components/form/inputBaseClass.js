@@ -1,0 +1,2 @@
+export const inputBaseClass =
+  'w-full h-15 rounded-lg border border-transparent bg-light-gray-3 px-3 text-base text-dark-gray-3 transition-colors duration-200 focus:border-brand-primary focus:outline-none';

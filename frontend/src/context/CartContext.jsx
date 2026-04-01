@@ -1,5 +1,5 @@
 import { createContext, useState, useEffect, useMemo, useContext } from 'react';
-import { getActivePrice } from '../utils/getActivePrice';
+import { getActivePrice } from '@/utils/money';
 
 const STORAGE_KEY = 'meu_carrinho'
 
@@ -46,6 +46,26 @@ export function CartProvider({ children }) {
     })
   }
 
+  const increaseQty = (id) => {
+    setCartItems((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? { ...item, qty: (item.qty || 1) + 1 }
+          : item
+      )
+    );
+  }
+
+  const decreaseQty = (id) => {
+    setCartItems((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? { ...item, qty: Math.max((item.qty || 1) - 1, 1) }
+          : item
+      )
+    );
+  }
+
   const removeFromCart = (id) => {
     setCartItems((prev) => prev.filter((item) => item.id !== id))
   }
@@ -53,7 +73,7 @@ export function CartProvider({ children }) {
   const clearCart = () => setCartItems([])
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, clearCart, total, totalQty }}>
+    <CartContext.Provider value={{ cartItems, addToCart, increaseQty, decreaseQty, removeFromCart, clearCart, total, totalQty }}>
       {children}
     </CartContext.Provider>
   )

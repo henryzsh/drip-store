@@ -1,0 +1,20 @@
+import { Link } from 'react-router-dom';
+import { LogoData } from '@/data/siteData';
+
+function Logo({ isFooter }) {
+  const logo = isFooter ? LogoData.footer : LogoData.header;
+
+  return (
+    <Link to="/">
+      <img
+        src={logo.image}
+        alt={logo.name}
+        width={200}
+        height={44}
+        className="object-contain"
+      />
+    </Link>
+  );
+}
+
+export default Logo;

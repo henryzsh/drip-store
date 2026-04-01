@@ -8,9 +8,11 @@ body {
   --color-brand-primary: #C92071;
   --color-brand-secondary: #B5B6F2;
   --color-brand-tertiary: #991956;
+  --color-brand-auth: #f9f8fe;
   --color-error: #EE4266;
   --color-success: #52CA76;
   --color-warning: #F6AA1C;
+  --color-warning-hover: #E59400;
 
   --color-dark-gray: #1F1F1F;
   --color-dark-gray-2: #474747;
@@ -22,13 +24,27 @@ body {
 }
 
 @keyframes fadeSlideIn {
-  from { opacity: 0; transform: translateX(30px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes fadeSlideOut {
-  from { opacity: 1; transform: translateX(0); }
-  to { opacity: 0; transform: translateX(-30px); }
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
 }
 
 .fadein {
@@ -46,10 +62,15 @@ body {
   scrollbar-width: none;
 }
 
-.scroll-container::-webkit-scrollbar { height: 0; }
-.scroll-container:hover::-webkit-scrollbar { height: 8px; }
-.scroll-container::-webkit-scrollbar-thumb {
-  background-color: rgba(0,0,0,0.3);
-  border-radius: .25rem;
+.scroll-container::-webkit-scrollbar {
+  height: 0;
 }
 
+.scroll-container:hover::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: .25rem;
+}
