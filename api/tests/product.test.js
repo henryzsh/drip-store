@@ -221,6 +221,15 @@ describe('GET /v1/product/search', () => {
     expect((await busca(`category_ids=${cat2}`)).data[0].category_ids).toEqual([cat1, cat2]);
   });
 
+  test('filtra opção pelo nome em produtos diferentes', async () => {
+    const p = await criar({ name: 'Só G', category_ids: [], options: [{ title: 'Tamanho', values: ['G'] }, { title: 'Cor', values: ['Azul'] }] });
+    expect(await nomes('option[Tamanho]=PP')).toEqual(['Tênis Azul', 'Camisa', 'Boné']);
+    expect(await nomes('option[Tamanho]=PP,G')).toEqual(['Tênis Azul', 'Camisa', 'Boné', 'Só G']);
+    expect(await nomes('option[Tamanho]=G&option[Cor]=Azul')).toEqual(['Só G']);
+    expect(await nomes('option[Tamanho]=PP&option[Cor]=Azul')).toEqual([]);
+    await api.delete(`/v1/product/${p.id}`).set(auth);
+  });
+
   test('% e _ são texto comum', async () => {
     expect(await nomes('match=%25')).toEqual([]);
     expect(await nomes('match=_')).toEqual([]);
@@ -242,7 +251,7 @@ describe('GET /v1/product/search', () => {
     expect((await busca('fields=name,images,price&limit=1')).data).toEqual([{ name: a.name, images: a.images, price: 100 }]);
   });
 
-  test.each(['limit=doze', 'page=0', 'fields=senha', 'category_ids=a', 'price-range=100', 'price-range=200-100', 'option[x]=a', 'option=a'])('400 com %s', async (q) => {
+  test.each(['limit=doze', 'page=0', 'fields=senha', 'category_ids=a', 'price-range=100', 'price-range=200-100', 'option[]=a', 'option=a'])('400 com %s', async (q) => {
     expect((await api.get(`/v1/product/search?${q}`)).status).toBe(400);
   });
 });

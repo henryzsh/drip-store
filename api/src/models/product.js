@@ -1,5 +1,6 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
+const slug = require('./slug');
 
 // DECIMAL e não FLOAT: 119.90 viraria 119.9000015 e sumiria do filtro price-range=100-119.90.
 const preco = (campo) => ({
@@ -16,15 +17,7 @@ module.exports = sequelize.define('Product', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
   enabled: { type: DataTypes.BOOLEAN, defaultValue: false, validate: { isIn: [[true, false]] } },
   name: { type: DataTypes.STRING, allowNull: false, validate: { notEmpty: true, len: [1, 255] } },
-  slug: {
-    type: DataTypes.STRING,
-    allowNull: false,
-    unique: 'products_slug',
-    validate: {
-      is: { args: /^[a-z0-9]+(?:-[a-z0-9]+)*$/, msg: 'Slug deve ter apenas letras minúsculas, números e hífens' },
-      len: [1, 255]
-    }
-  },
+  slug: slug('products_slug'),
   use_in_menu: { type: DataTypes.BOOLEAN, defaultValue: false, validate: { isIn: [[true, false]] } },
   stock: { type: DataTypes.INTEGER, defaultValue: 0, validate: { isInt: true, min: 0, max: 2147483647 } },
   description: { type: DataTypes.STRING(1000), validate: { len: [0, 1000] } },

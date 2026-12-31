@@ -1,3 +1,4 @@
+const jwt = require('jsonwebtoken');
 const request = require('supertest');
 const app = require('../src/app');
 const { User } = require('../src/models');
@@ -11,10 +12,8 @@ let n = 0;
 
 async function criarUsuario({ admin = false } = {}) {
   const dados = { firstname: 'Ana', surname: 'Silva', email: `ana${++n}@mail.com`, password: '123@123' };
-  const criado = await api.post('/v1/user').send({ ...dados, confirmPassword: dados.password });
-  if (admin) await User.update({ is_admin: true }, { where: { id: criado.body.id } });
-  const login = await api.post('/v1/user/token').send({ email: dados.email, password: dados.password });
-  return { ...dados, id: criado.body.id, auth: { Authorization: `Bearer ${login.body.token}` } };
+  const { id } = await User.create({ ...dados, is_admin: admin });
+  return { ...dados, id, auth: { Authorization: `Bearer ${jwt.sign({ id }, process.env.KEY_TOKEN)}` } };
 }
 
 module.exports = { api, criarUsuario };

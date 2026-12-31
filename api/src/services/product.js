@@ -45,11 +45,11 @@ async function montarFiltro(query, admin) {
   }
 
   for (const chave of Object.keys(query).filter((c) => c.startsWith('option'))) {
-    const [, id] = /^option\[(\d+)\]$/.exec(chave) || [];
-    if (!id) throw new HttpError(400, 'option deve ser como option[45]=GG,PP');
+    const [, opcao] = /^option\[(.+)\]$/.exec(chave) || [];
+    if (!opcao) throw new HttpError(400, 'option deve ser como option[45]=GG,PP ou option[Tamanho]=GG,PP');
     const opcoes = await ProductOption.findAll({
       where: {
-        id,
+        [/^\d+$/.test(opcao) ? 'id' : 'title']: opcao,
         [Op.or]: query[chave].split(',').map((v) => comparar(fn('FIND_IN_SET', v, col('values')), { [Op.gt]: 0 }))
       }
     });

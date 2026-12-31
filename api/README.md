@@ -47,7 +47,9 @@ Os testes criam bancos próprios (`drip_store_test_*`) e não mexem no de desenv
 | POST | `/v1/product` | sim, administrador |
 | PUT, DELETE | `/v1/product/:id` | sim, administrador |
 
-O token vai no cabeçalho `Authorization: Bearer <token>` e vale por 1 hora. Produto desabilitado só aparece para o administrador, e o login bloqueia por 15 minutos depois de 10 erros.
+O token vai no cabeçalho `Authorization: Bearer <token>` e vale por 1 hora. Produto desabilitado só aparece para o administrador, e o login bloqueia por 15 minutos depois de 10 erros, assim como o cadastro depois de 10 contas criadas do mesmo endereço.
+
+Para filtrar por opção, use o id (`option[45]=GG,PP`) ou o nome, que vale para todos os produtos (`option[Tamanho]=GG,PP`).
 
 ## Colaboradores
 Desenvolvedores responsáveis pelo projeto:
