@@ -58,8 +58,12 @@ export async function createUser({ senha, confirmarSenha, ...data }) {
   return { token: 'local', user: withoutSecrets(user) };
 }
 
-export async function updateUser(data) {
+export async function updateUser({ senhaAtual, ...data }) {
   const users = read(USERS_KEY);
+  const current = users.find((user) => user.id === data.id);
+  if (data.email !== current.email && current.hash !== await hashPassword(senhaAtual ?? '', current.salt)) {
+    throw new Error('Senha atual incorreta.');
+  }
   assertAvailable(users, data);
   write(USERS_KEY, users.map((user) => (user.id === data.id ? { ...user, ...data } : user)));
   return data;

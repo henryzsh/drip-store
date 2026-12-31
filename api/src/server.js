@@ -1,14 +1,15 @@
-const { port } = require('./config/env');
-const { sequelize } = require('./models');
 const app = require('./app');
+const { sequelize } = require('./models');
 
-async function start() {
-  await sequelize.authenticate();
+const port = process.env.PORT || 3000;
+
+async function iniciar() {
+  if ((process.env.KEY_TOKEN || '').length < 32) throw new Error('KEY_TOKEN no .env precisa de pelo menos 32 caracteres (veja o .env.example)');
   await sequelize.sync();
-  app.listen(port, () => console.log(`API em http://localhost:${port}`));
+  app.listen(port, () => console.log(`Servidor rodando no endereço http://localhost:${port}`));
 }
 
-start().catch((error) => {
-  console.error('Não foi possível iniciar a API:', error.message);
+iniciar().catch((erro) => {
+  console.error('Não foi possível iniciar a API:', erro.message || erro);
   process.exit(1);
 });

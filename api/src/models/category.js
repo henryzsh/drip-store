@@ -1,18 +1,10 @@
-const { Model, DataTypes } = require('sequelize');
+const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
+const slug = require('./slug');
 
-class Category extends Model {}
-
-Category.init({
+module.exports = sequelize.define('Category', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-  name: { type: DataTypes.STRING(100), allowNull: false, validate: { notEmpty: true } },
-  slug: {
-    type: DataTypes.STRING(100),
-    allowNull: false,
-    unique: 'uq_category_slug',
-    validate: { is: /^[a-z0-9]+(?:-[a-z0-9]+)*$/ },
-  },
-  use_in_menu: { type: DataTypes.BOOLEAN, defaultValue: false },
-}, { sequelize, modelName: 'Category', tableName: 'categories', underscored: true });
-
-module.exports = Category;
+  name: { type: DataTypes.STRING, allowNull: false, validate: { notEmpty: true, len: [1, 255] } },
+  slug: slug('categories_slug'),
+  use_in_menu: { type: DataTypes.BOOLEAN, defaultValue: false, validate: { isIn: [[true, false]] } }
+}, { tableName: 'categories', timestamps: true, underscored: true });

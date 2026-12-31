@@ -1,11 +1,7 @@
-const { Model, DataTypes } = require('sequelize');
+const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-class ProductCategory extends Model {}
-
-ProductCategory.init({
+module.exports = sequelize.define('ProductCategory', {
   product_id: { type: DataTypes.INTEGER, allowNull: false, primaryKey: true },
-  category_id: { type: DataTypes.INTEGER, allowNull: false, primaryKey: true },
-}, { sequelize, modelName: 'ProductCategory', tableName: 'product_category', underscored: true, timestamps: false });
-
-module.exports = ProductCategory;
+  category_id: { type: DataTypes.INTEGER, allowNull: false, primaryKey: true }
+}, { tableName: 'product_category', timestamps: false });

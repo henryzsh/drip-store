@@ -1,75 +1,111 @@
-const { api, login, customer, prepare, close } = require('./helpers');
+const { api, criarUsuario } = require('./ajuda');
 
-let maria;
+const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
 let admin;
-let products;
+let cliente;
+let tenis;
+let camisa;
+let n = 0;
 
-const order = (items, extra) => ({
+const criarProduto = async (troca) =>
+  (await api.post('/v1/product').set(admin).send({
+    enabled: true, name: 'Produto', slug: `produto-${++n}`, stock: 10, price: 250, price_with_discount: 200,
+    images: [{ content: PNG }],
+    options: [{ title: 'Tamanho', values: ['40', '41'] }, { title: 'Cor', type: 'color', values: ['#000'] }],
+    ...troca
+  })).body;
+
+const pedido = (items, troca) => ({
   items,
-  customer: { name: 'Maria Silva', cpf: '123.456.789-00', email: 'maria@example.com', phone: '(85) 99999-9999' },
+  customer: { name: 'Ana Silva', cpf: '123.456.789-00', email: 'ana@mail.com', phone: '(85) 99999-9999' },
   delivery: { street: 'Rua A, 10', district: 'Centro', city: 'Fortaleza', state: 'CE', zipcode: '60000-000' },
-  payment: { method: 'credit', holder: 'MARIA SILVA', last4: '4242' },
-  ...extra,
+  payment: { method: 'credit', holder: 'ANA SILVA', last4: '4242' },
+  ...troca
 });
-const buy = (body) => api.post('/v1/order').set(maria.headers).send(body);
-const byName = (text) => products.find((p) => p.name.includes(text));
+const comprar = (corpo, auth = cliente) => api.post('/v1/order').set(auth).send(corpo);
+const estoque = async (id) => (await api.get(`/v1/product/${id}`)).body.stock;
 
 beforeAll(async () => {
-  ({ maria, admin } = await prepare());
-  products = (await api.get('/v1/product/search?limit=-1')).body.data;
-});
-afterAll(close);
-
-test('calcula o total com os preços do banco e o cupom', async () => {
-  const [tensaur, shirt] = [byName('Tensaur'), byName('Supreme')];
-  const { body } = await buy(order([
-    { product_id: tensaur.id, quantity: 2, size: '41', color: '#FF6969', price: 1 },
-    { product_id: shirt.id, quantity: 1, size: 'M' },
-  ], { coupon: 'desconto10', total: 1 })).expect(201);
-
-  // cheio: 2×250 + 180 = 680; com desconto: 2×200 + 126 = 526; cupom: 52,60
-  expect(body).toMatchObject({ subtotal: 680, discount: 206.6, freight: 0, total: 473.4, coupon: 'DESCONTO10' });
-  expect(body.items).toHaveLength(2);
-  expect(body.customer.name).toBe('Maria Silva');
-
-  const after = (await api.get(`/v1/product/${tensaur.id}`)).body;
-  expect(after.stock).toBe(98);
+  admin = (await criarUsuario({ admin: true })).auth;
+  cliente = (await criarUsuario()).auth;
+  tenis = await criarProduto({ name: 'Tênis' });
+  camisa = await criarProduto({ name: 'Camisa', price: 180, price_with_discount: 126 });
 });
 
-test('nunca guarda número completo nem CVV do cartão', async () => {
-  const payment = { method: 'credit', holder: 'MARIA', last4: '4242', number: '4242424242424242', cvv: '123' };
-  const { body } = await buy(order([{ product_id: products[0].id, quantity: 1 }], { payment })).expect(201);
-  expect(body.payment).toEqual({ method: 'credit', holder: 'MARIA', last4: '4242' });
-  await buy(order([{ product_id: products[0].id, quantity: 1 }], { payment: { ...payment, last4: '4242424242424242' } })).expect(400);
+test('calcula o total com os preços do banco e o cupom, e baixa o estoque', async () => {
+  const res = await comprar(pedido([
+    { product_id: tenis.id, quantity: 2, size: '41', color: '#000', unit_price: 1 },
+    { product_id: camisa.id, quantity: 1 }
+  ], { coupon: 'desconto10', total: 1 }));
+  expect(res.status).toBe(201);
+  // Cheio: 2 x 250 + 180 = 680. Com desconto: 2 x 200 + 126 = 526. Cupom: 52,60.
+  expect(res.body).toMatchObject({ subtotal: 680, discount: 206.6, freight: 0, total: 473.4, coupon: 'DESCONTO10' });
+  expect(res.body.items[0]).toEqual({
+    product_id: tenis.id, name: 'Tênis', size: '41', color: '#000', quantity: 2, unit_price: 200, image: tenis.images[0].content
+  });
+  expect(await estoque(tenis.id)).toBe(8);
+});
+
+test('desconto zero quer dizer sem desconto', async () => {
+  const { id } = await criarProduto({ price: 100, price_with_discount: 0 });
+  expect((await comprar(pedido([{ product_id: id, quantity: 1 }]))).body.total).toBe(100);
+});
+
+test('nunca guarda o número inteiro nem o CVV do cartão', async () => {
+  const payment = { method: 'credit', holder: 'ANA', last4: '4242', number: '4242424242424242', cvv: '123' };
+  const item = [{ product_id: tenis.id, quantity: 1 }];
+  expect((await comprar(pedido(item, { payment }))).body.payment).toEqual({ method: 'credit', holder: 'ANA', last4: '4242' });
+  expect((await comprar(pedido(item, { payment: { ...payment, last4: '4242424242424242' } }))).status).toBe(400);
 });
 
 test('recusa pedido inválido sem mexer no estoque', async () => {
-  const { id } = byName('Puma Runner');
-  await buy(order([])).expect(400);
-  await buy(order([{ product_id: 9999, quantity: 1 }])).expect(400);
-  await buy(order([{ product_id: id, quantity: -1 }])).expect(400);
-  await buy(order([{ product_id: id, quantity: 1, size: '99' }])).expect(400);
-  await buy(order([{ product_id: id, quantity: 1 }], { coupon: 'toString' })).expect(400);
-  await buy(order([{ product_id: id, quantity: 1 }], { delivery: {} })).expect(400);
-  await buy(order([{ product_id: id, quantity: 1 }, { product_id: id, quantity: 100 }])).expect(400);
-  expect((await api.get(`/v1/product/${id}`)).body.stock).toBe(100);
+  const { id } = await criarProduto();
+  const escondido = await criarProduto({ enabled: false });
+  const um = { product_id: id, quantity: 1 };
+  const ruins = [
+    pedido([]),
+    pedido([null]),
+    pedido([{ product_id: 999999, quantity: 1 }]),
+    pedido([{ product_id: escondido.id, quantity: 1 }]),
+    pedido([{ ...um, quantity: -1 }]),
+    pedido([{ ...um, quantity: '1; DROP TABLE users' }]),
+    pedido([{ ...um, size: '99' }]),
+    pedido([um], { coupon: 'toString' }),
+    pedido([um], { delivery: {} }),
+    pedido([um], { customer: undefined }),
+    pedido([um, { ...um, quantity: 10 }])
+  ];
+  for (const corpo of ruins) expect((await comprar(corpo)).status).toBe(400);
+  expect(await estoque(id)).toBe(10);
+});
+
+test('duas compras ao mesmo tempo não vendem a mesma unidade', async () => {
+  const { id } = await criarProduto({ stock: 1 });
+  const respostas = await Promise.all([1, 2, 3].map(() => comprar(pedido([{ product_id: id, quantity: 1 }]))));
+  expect(respostas.map((r) => r.status).sort()).toEqual([201, 400, 400]);
+  expect(await estoque(id)).toBe(0);
 });
 
 test('cada pessoa só vê os próprios pedidos', async () => {
-  await api.get('/v1/order').expect(401);
-  const mine = (await api.get('/v1/order').set(maria.headers).expect(200)).body;
-  expect(mine.data.length).toBeGreaterThan(0);
-
-  await api.post('/v1/user').send({ ...customer, email: 'outra@example.com' }).expect(201);
-  const other = await login('outra@example.com', customer.password);
-  expect((await api.get('/v1/order').set(other.headers).expect(200)).body.data).toEqual([]);
-  await api.get(`/v1/order/${mine.data[0].id}`).set(other.headers).expect(404);
+  expect((await api.get('/v1/order')).status).toBe(401);
+  const { id } = (await comprar(pedido([{ product_id: tenis.id, quantity: 1 }]))).body;
+  expect((await api.get('/v1/order').set(cliente)).body.data[0].id).toBe(id);
+  const outra = (await criarUsuario()).auth;
+  expect((await api.get('/v1/order').set(outra)).body).toEqual({ data: [], total: 0 });
+  expect((await api.get(`/v1/order/${id}`).set(outra)).status).toBe(404);
 });
 
 test('apagar o produto mantém o pedido', async () => {
-  const { id } = byName('Boné');
-  const { body } = await buy(order([{ product_id: id, quantity: 1 }])).expect(201);
-  await api.delete(`/v1/product/${id}`).set(admin.headers).expect(204);
-  const saved = (await api.get(`/v1/order/${body.id}`).set(maria.headers).expect(200)).body;
-  expect(saved.items[0].name).toContain('Boné');
+  const produto = await criarProduto({ name: 'Boné' });
+  const { id } = (await comprar(pedido([{ product_id: produto.id, quantity: 1 }]))).body;
+  expect((await api.delete(`/v1/product/${produto.id}`).set(admin)).status).toBe(204);
+  const { items } = (await api.get(`/v1/order/${id}`).set(cliente)).body;
+  expect(items[0]).toMatchObject({ product_id: null, name: 'Boné', image: null });
+});
+
+test('a conta guarda CPF, telefone e endereço', async () => {
+  const { id, auth } = await criarUsuario();
+  expect((await api.put(`/v1/user/${id}`).set(auth).send({ cpf: '123.456.789-00', city: 'Natal' })).status).toBe(204);
+  expect((await api.get(`/v1/user/${id}`).set(auth)).body).toMatchObject({ cpf: '123.456.789-00', city: 'Natal' });
 });

@@ -1,20 +1,12 @@
-const { Model, DataTypes } = require('sequelize');
+const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-class ProductOption extends Model {
-  get valueList() {
-    return this.values.split(',');
-  }
-}
-
-ProductOption.init({
+module.exports = sequelize.define('ProductOption', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
   product_id: { type: DataTypes.INTEGER, allowNull: false },
-  title: { type: DataTypes.STRING(100), allowNull: false, validate: { notEmpty: true } },
+  title: { type: DataTypes.STRING, allowNull: false, validate: { notEmpty: true, len: [1, 255] } },
   shape: { type: DataTypes.ENUM('square', 'circle'), defaultValue: 'square', validate: { isIn: [['square', 'circle']] } },
-  radius: { type: DataTypes.INTEGER, defaultValue: 0 },
+  radius: { type: DataTypes.INTEGER, defaultValue: 0, validate: { isInt: true, min: 0, max: 1000 } },
   type: { type: DataTypes.ENUM('text', 'color'), defaultValue: 'text', validate: { isIn: [['text', 'color']] } },
-  values: { type: DataTypes.STRING(500), allowNull: false, validate: { notEmpty: true } },
-}, { sequelize, modelName: 'ProductOption', tableName: 'product_options', underscored: true, timestamps: false });
-
-module.exports = ProductOption;
+  values: { type: DataTypes.STRING, allowNull: false, validate: { notEmpty: true, len: [1, 255] } }
+}, { tableName: 'product_options', timestamps: false });

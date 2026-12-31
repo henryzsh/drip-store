@@ -1,12 +1,9 @@
-const { Sequelize } = require('sequelize');
 require('dotenv').config({ quiet: true });
+const { Sequelize } = require('sequelize');
 
-const { DB_NAME, DB_USER, DB_PASS, DB_HOST, DB_PORT, DB_DIALECT = 'mysql', DB_STORAGE } = process.env;
-
-module.exports = new Sequelize(DB_NAME, DB_USER, DB_PASS, {
-  dialect: DB_DIALECT,
-  host: DB_HOST,
-  port: DB_PORT,
-  storage: DB_STORAGE,
-  logging: false,
+module.exports = new Sequelize(process.env.DB_NAME, process.env.DB_USER, process.env.DB_PASS, {
+  dialect: 'mysql',
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  logging: false
 });

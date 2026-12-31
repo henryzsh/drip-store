@@ -1,53 +1,35 @@
-const { Model, DataTypes } = require('sequelize');
+const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-const money = (field) => ({
+const valor = (campo) => ({
   type: DataTypes.DECIMAL(10, 2),
   allowNull: false,
   get() {
-    return Number(this.getDataValue(field));
-  },
+    return Number(this.getDataValue(campo));
+  }
 });
 
-// o MariaDB devolve JSON como texto
-const json = (field) => ({
+// O MariaDB devolve JSON como texto.
+const json = (campo) => ({
   type: DataTypes.JSON,
   allowNull: false,
   get() {
-    const value = this.getDataValue(field);
-    return typeof value === 'string' ? JSON.parse(value) : value;
-  },
+    const dados = this.getDataValue(campo);
+    return typeof dados === 'string' ? JSON.parse(dados) : dados;
+  }
 });
 
-class Order extends Model {}
-
-Order.init({
+module.exports = sequelize.define('Order', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
   user_id: { type: DataTypes.INTEGER, allowNull: false },
   status: { type: DataTypes.STRING(50), allowNull: false, defaultValue: 'Pedido recebido' },
-  subtotal: money('subtotal'),
-  discount: money('discount'),
-  freight: money('freight'),
-  total: money('total'),
+  subtotal: valor('subtotal'),
+  discount: valor('discount'),
+  freight: valor('freight'),
+  total: valor('total'),
   coupon: { type: DataTypes.STRING(50) },
   customer: json('customer'),
   delivery: json('delivery'),
-  // do cartão só entram o titular e os 4 últimos dígitos
-  payment: json('payment'),
-}, { sequelize, modelName: 'Order', tableName: 'orders', underscored: true });
-
-class OrderItem extends Model {}
-
-OrderItem.init({
-  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-  order_id: { type: DataTypes.INTEGER, allowNull: false },
-  product_id: { type: DataTypes.INTEGER, allowNull: true },
-  name: { type: DataTypes.STRING, allowNull: false },
-  image: { type: DataTypes.STRING(500) },
-  size: { type: DataTypes.STRING(50) },
-  color: { type: DataTypes.STRING(50) },
-  quantity: { type: DataTypes.INTEGER, allowNull: false },
-  unit_price: money('unit_price'),
-}, { sequelize, modelName: 'OrderItem', tableName: 'order_items', underscored: true, timestamps: false });
-
-module.exports = { Order, OrderItem };
+  // Do cartão só entram o titular e os 4 últimos dígitos.
+  payment: json('payment')
+}, { tableName: 'orders', timestamps: true, underscored: true });

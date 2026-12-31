@@ -1,35 +1,25 @@
 const jwt = require('jsonwebtoken');
-const { tokenSecret } = require('../config/env');
 const { User } = require('../models');
+const { HttpError, assincrono } = require('./errors');
 
-async function authenticate(req, res, next) {
-  const [scheme, token] = (req.header('Authorization') || '').split(' ');
-  if (scheme !== 'Bearer' || !token) return res.status(401).json({ message: 'Envie o token de acesso' });
-
-  let payload;
+const autenticar = assincrono(async (req, res, next) => {
+  const [tipo, token] = (req.get('Authorization') || '').split(' ');
+  let dados;
   try {
-    payload = jwt.verify(token, tokenSecret, { algorithms: ['HS256'] });
+    dados = tipo === 'Bearer' && jwt.verify(token, process.env.KEY_TOKEN);
   } catch {
-    return res.status(401).json({ message: 'Token inválido ou expirado' });
+    dados = null;
   }
-
-  const user = await User.findByPk(payload.id);
-  if (!user) return res.status(401).json({ message: 'Token inválido ou expirado' });
-
-  req.user = user;
+  req.user = dados && (await User.findByPk(dados.id));
+  if (!req.user || req.user.token_version !== dados.v) throw new HttpError(401, 'Token ausente ou inválido');
   next();
-}
+});
 
-function adminOnly(req, res, next) {
-  if (!req.user.is_admin) return res.status(403).json({ message: 'Apenas administradores' });
-  next();
-}
+const autenticarSeHouver = (req, res, next) => (req.get('Authorization') ? autenticar(req, res, next) : next());
 
-function selfOrAdmin(req, res, next) {
-  if (!req.user.is_admin && req.user.id !== Number(req.params.id)) {
-    return res.status(403).json({ message: 'Você só pode acessar a sua conta' });
-  }
-  next();
-}
+const somenteAdmin = [
+  autenticar,
+  (req, res, next) => next(req.user.is_admin ? undefined : new HttpError(403, 'Só administradores podem fazer isso'))
+];
 
-module.exports = { authenticate, adminOnly, selfOrAdmin };
+module.exports = { autenticar, autenticarSeHouver, somenteAdmin };

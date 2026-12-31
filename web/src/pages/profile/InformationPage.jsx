@@ -12,7 +12,8 @@ const inputSize = 'h-12 text-sm'
 
 function EditForm({ user, onClose }) {
   const { mutate: updateUser, isPending, error } = useUpdateUser()
-  const { register, handleSubmit, control, formState: { errors } } = useForm({ defaultValues: user })
+  const { register, handleSubmit, control, watch, formState: { errors } } = useForm({ defaultValues: user, shouldUnregister: true })
+  const changedEmail = (watch('email') ?? user.email).trim().toLowerCase() !== user.email
 
   const text = (name) => ({ name, register, error: errors[name], className: inputSize })
   const masked = (name) => ({ name, control, error: errors[name], className: inputSize })
@@ -21,7 +22,7 @@ function EditForm({ user, onClose }) {
     <form
       noValidate
       className="w-78.75 bg-white p-5 lg:w-175"
-      onSubmit={handleSubmit((data) => updateUser(data, { onSuccess: onClose }))}
+      onSubmit={handleSubmit((data) => updateUser({ id: user.id, ...data }, { onSuccess: onClose }))}
     >
       <div className="flex flex-col lg:flex-row lg:gap-10">
         <div className="w-full">
@@ -40,6 +41,15 @@ function EditForm({ user, onClose }) {
               setValueAs: (value) => value.trim().toLowerCase(),
             }}
           />
+          {changedEmail && (
+            <TextField
+              {...text('senhaAtual')}
+              label="Senha atual"
+              type="password"
+              autoComplete="current-password"
+              rules={{ required: 'Informe a senha atual para trocar o email.' }}
+            />
+          )}
           <MaskedField {...masked('celular')} label="Celular" mask="(00) 00000-0000" rules={{ required: 'O celular é obrigatório.', validate: validatePhone }} />
         </div>
 

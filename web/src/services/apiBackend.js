@@ -3,8 +3,7 @@ import { SESSION_EXPIRED, getSession } from './session';
 
 const baseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
-async function request(path, { method = 'GET', body } = {}) {
-  const token = getSession()?.token;
+async function request(path, { method = 'GET', body, token = getSession()?.token } = {}) {
   let response;
 
   try {
@@ -52,8 +51,15 @@ function fromApiUser(user) {
   return { id: user.id, nome: `${user.firstname} ${user.surname}`, ...Object.fromEntries(fields) };
 }
 
+// a API devolve só o token, e o id de quem entrou vem dentro dele
+function readUserId(token) {
+  const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  return JSON.parse(atob(payload)).id;
+}
+
 export async function login({ email, senha }) {
-  const { token, user } = await request('/user/token', { method: 'POST', body: { email, password: senha } });
+  const { token } = await request('/user/token', { method: 'POST', body: { email, password: senha }, token: null });
+  const user = await request(`/user/${readUserId(token)}`, { token });
   return { token, user: fromApiUser(user) };
 }
 
@@ -65,8 +71,8 @@ export async function createUser({ senha, confirmarSenha, ...user }) {
   return login({ email: user.email, senha });
 }
 
-export async function updateUser(user) {
-  await request(`/user/${user.id}`, { method: 'PUT', body: toApiUser(user) });
+export async function updateUser({ senhaAtual, ...user }) {
+  await request(`/user/${user.id}`, { method: 'PUT', body: { ...toApiUser(user), currentPassword: senhaAtual } });
   return fromApiUser(await request(`/user/${user.id}`));
 }
 
@@ -90,8 +96,8 @@ export async function getProducts() {
       gender: product.gender,
       condition: product.condition,
       price: product.price,
-      // na API, 0 quer dizer "sem desconto"
-      priceDiscount: product.price_with_discount || undefined,
+      // na API, desconto zero ou igual ao preço quer dizer "sem desconto"
+      priceDiscount: product.price_with_discount < product.price ? product.price_with_discount || undefined : undefined,
       code: product.code,
       rating: product.rating ?? 0,
       reviews: product.reviews,

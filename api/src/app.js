@@ -1,23 +1,30 @@
 const express = require('express');
 const cors = require('cors');
-const { corsOrigin, trustProxy } = require('./config/env');
-const { publicDir } = require('./controllers/image-files');
-const { errorHandler } = require('./middleware/errors');
-const routes = require('./routes');
+const helmet = require('helmet');
+const { buscarImagem } = require('./controllers/product');
+const { autenticarSeHouver } = require('./middleware/authentication');
+const { HttpError, assincrono, tratarErro } = require('./middleware/errors');
 
 const app = express();
 
-app.set('trust proxy', trustProxy);
-// cada parâmetro é sempre um texto; o padrão do Express perde o id de option[7]=GG
-app.set('query parser', (text) => Object.fromEntries(new URLSearchParams(text)));
-app.use(cors({ origin: corsOrigin }));
-// as imagens dos produtos chegam em base64 no corpo
-app.use(express.json({ limit: '10mb' }));
-app.use(express.static(publicDir));
+// Chaves simples: o parser padrão lê option[2]=GG como lista e perde o id 2.
+app.set('query parser', (texto) => Object.fromEntries(new URLSearchParams(texto || '')));
+
+// Quantos proxies existem na frente da API; sem isso o limite de tentativas vê todos os visitantes como um só.
+app.set('trust proxy', Number(process.env.TRUST_PROXY) || 0);
+
+// cross-origin: o site fica em outro endereço e precisa mostrar as imagens.
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(cors());
 
 app.get('/', (req, res) => res.json({ message: 'Bem-vindo' }));
-app.use('/v1', routes);
-app.use((req, res) => res.status(404).json({ message: 'Rota não encontrada' }));
-app.use(errorHandler);
+app.get('/uploads/:nome', autenticarSeHouver, assincrono(buscarImagem));
+app.use('/v1/user', express.json(), require('./routes/user'));
+app.use('/v1/category', express.json(), require('./routes/category'));
+app.use('/v1/product', require('./routes/product'));
+app.use('/v1/order', express.json(), require('./routes/order'));
+
+app.use((req, res, next) => next(new HttpError(404, 'Recurso não encontrado')));
+app.use(tratarErro);
 
 module.exports = app;

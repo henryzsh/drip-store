@@ -37,15 +37,16 @@ Abra http://localhost:5173.
 
 ### Site com a API
 
-Você precisa de um MySQL com um banco vazio chamado `drip_store`.
+Você precisa do Docker, que sobe o MySQL.
 
 ```bash
 cd api
 npm install
 cp .env.example .env
+docker compose -p drip-store up -d
 ```
 
-Preencha o `.env` com o acesso ao banco, a chave `KEY_TOKEN` e o e-mail e a senha do administrador. Depois:
+Preencha o `KEY_TOKEN` no `.env`. Depois:
 
 ```bash
 npm run seed
@@ -63,8 +64,10 @@ npm run dev
 ## No dia a dia
 
 - **Mudar ou incluir um produto do site:** edite `web/src/data/catalog.json`. O `npm run seed` põe na API os produtos novos, sem mexer nos que já existem.
-- **Testar a API:** `npm test` dentro de `api`. Não precisa de MySQL.
+- **Virar administrador:** crie a conta e rode `npm run admin -- email@exemplo.com` dentro de `api`.
+- **Testar a API:** `npm test` dentro de `api`, com o MySQL ligado.
 - **Conferir o site antes de enviar:** `npm run lint` e `npm run build` dentro de `web`.
+- **Ver os endereços da API e o que fazer antes de hospedar:** [README da API](api/README.md).
 - **Publicar:** o que entra na `main` vai para o ar sozinho pela Cloudflare.
 
 ## Créditos
@@ -73,8 +76,8 @@ Feito a partir do desafio da Digital College: [site](https://github.com/digitalc
 
 <table>
   <tr>
-    <td align="center"><a href="https://github.com/henrymzs"><img src="docs/henry.png" width="80" alt=""><br><b>Henry de Oliveira Menezes</b></a></td>
-    <td align="center"><a href="https://github.com/IporanRM"><img src="docs/ipora.jpeg" width="80" alt=""><br><b>Iporã Alves dos Santos</b></a></td>
-    <td align="center"><a href="https://github.com/Nathan-Mn"><img src="docs/nathan.jpeg" width="80" alt=""><br><b>Antonio Nathan Moreno de Sousa</b></a></td>
+    <td align="center"><a href="https://github.com/henrymzs"><img src="api/public/gitHenry.png" width="80" alt=""><br><b>Henry de Oliveira Menezes</b></a></td>
+    <td align="center"><a href="https://github.com/IporanRM"><img src="api/public/gitIporan.jpeg" width="80" alt=""><br><b>Iporã Alves dos Santos</b></a></td>
+    <td align="center"><a href="https://github.com/Nathan-Mn"><img src="api/public/profileNathan.jpeg" width="80" alt=""><br><b>Antonio Nathan Moreno de Sousa</b></a></td>
   </tr>
 </table>

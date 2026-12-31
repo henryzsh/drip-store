@@ -1,56 +1,43 @@
-const { Model, DataTypes } = require('sequelize');
+const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
+const slug = require('./slug');
 
-// o MySQL devolve DECIMAL como texto
-const money = (field, extra) => ({
+// DECIMAL e não FLOAT: 119.90 viraria 119.9000015 e sumiria do filtro price-range=100-119.90.
+const preco = (campo) => ({
   type: DataTypes.DECIMAL(10, 2),
   allowNull: false,
+  validate: { isDecimal: true, min: 0, max: 99999999.99 },
   get() {
-    const value = this.getDataValue(field);
-    return value === null || value === undefined ? value : Number(value);
-  },
-  ...extra,
+    const valor = this.getDataValue(campo);
+    return valor == null ? valor : Number(valor);
+  }
 });
 
-class Product extends Model {
-  get activePrice() {
-    return this.price_with_discount > 0 ? this.price_with_discount : this.price;
-  }
-}
+const opcional = (tamanho) => ({ type: DataTypes.STRING(tamanho), validate: { len: [0, tamanho] } });
 
-Product.init({
+module.exports = sequelize.define('Product', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-  enabled: { type: DataTypes.BOOLEAN, defaultValue: false },
-  name: { type: DataTypes.STRING, allowNull: false, validate: { notEmpty: true } },
-  slug: {
-    type: DataTypes.STRING,
-    allowNull: false,
-    unique: 'uq_product_slug',
-    validate: { is: /^[a-z0-9]+(?:-[a-z0-9]+)*$/ },
-  },
-  use_in_menu: { type: DataTypes.BOOLEAN, defaultValue: false },
-  stock: { type: DataTypes.INTEGER, defaultValue: 0, validate: { min: 0 } },
-  description: { type: DataTypes.STRING(1000) },
-  price: money('price', { validate: { min: 0.01 } }),
-  price_with_discount: money('price_with_discount', { defaultValue: 0, validate: { min: 0 } }),
-  brand: { type: DataTypes.STRING(100) },
-  gender: { type: DataTypes.STRING(50) },
-  condition: { type: DataTypes.STRING(50) },
-  code: { type: DataTypes.STRING(50) },
-  rating: { type: DataTypes.FLOAT },
-  reviews: { type: DataTypes.INTEGER, defaultValue: 0 },
+  enabled: { type: DataTypes.BOOLEAN, defaultValue: false, validate: { isIn: [[true, false]] } },
+  name: { type: DataTypes.STRING, allowNull: false, validate: { notEmpty: true, len: [1, 255] } },
+  slug: slug('products_slug'),
+  use_in_menu: { type: DataTypes.BOOLEAN, defaultValue: false, validate: { isIn: [[true, false]] } },
+  stock: { type: DataTypes.INTEGER, defaultValue: 0, validate: { isInt: true, min: 0, max: 2147483647 } },
+  description: { type: DataTypes.STRING(1000), validate: { len: [0, 1000] } },
+  price: preco('price'),
+  price_with_discount: preco('price_with_discount'),
+  brand: opcional(100),
+  gender: opcional(50),
+  condition: opcional(50),
+  code: opcional(50),
+  rating: { type: DataTypes.FLOAT, validate: { isFloat: true, min: 0, max: 5 } },
+  reviews: { type: DataTypes.INTEGER, validate: { isInt: true, min: 0, max: 2147483647 } }
 }, {
-  sequelize,
-  modelName: 'Product',
   tableName: 'products',
+  timestamps: true,
   underscored: true,
   validate: {
-    discountBelowPrice() {
-      if (Number(this.price_with_discount) >= Number(this.price)) {
-        throw new Error('O preço com desconto deve ser menor que o preço');
-      }
-    },
-  },
+    descontoMenorQuePreco() {
+      if (this.price_with_discount > this.price) throw new Error('Preço com desconto não pode ser maior que o preço');
+    }
+  }
 });
-
-module.exports = Product;
