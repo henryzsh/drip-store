@@ -1,11 +1,11 @@
-import { X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 
 function CartToast({ productName, onClose, onNavigate }) {
   return (
     <div className="fixed bottom-6 right-6 z-50 bg-white shadow-xl rounded-lg p-4 w-80 border border-light-gray-2 flex flex-col gap-3">
       <div className="flex justify-between items-start">
-        <span className="text-success font-bold text-sm">✓ Produto adicionado!</span>
-        <button onClick={onClose} className="bg-transparent border-none cursor-pointer text-light-gray hover:text-dark-gray">
+        <span className="flex items-center gap-1 text-success font-bold text-sm"><Check size={16} /> Produto adicionado!</span>
+        <button onClick={onClose} aria-label="Fechar" className="bg-transparent border-none cursor-pointer text-light-gray hover:text-dark-gray">
           <X size={16} />
         </button>
       </div>

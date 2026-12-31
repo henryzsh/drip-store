@@ -38,7 +38,7 @@ function SearchBar() {
     <>
       <div
         ref={containerRef}
-        className={`absolute left-0 top-16 w-full bg-white px-4 py-3 z-40
+        className={`absolute left-0 top-full w-full bg-white px-4 py-3 z-40 shadow-md md:shadow-none
           md:static md:top-auto md:w-auto md:flex-1 md:px-0 md:py-0 md:bg-transparent md:z-auto
           ${visible ? 'block' : 'hidden'} md:block`}
       >

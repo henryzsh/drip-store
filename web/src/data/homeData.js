@@ -1,3 +1,4 @@
+import { Award, Flame, Footprints, Siren } from 'lucide-react';
 import tenisNike from '@/assets/images/slider/tenis-nike.png';
 import tenisKswis from '@/assets/images/slider/tenis-kswis.png';
 import tenisAdidas from '@/assets/images/slider/tenis-adidas.png';
@@ -14,36 +15,37 @@ import ofertaAirJordan from '@/assets/images/offers/oferta-air-jordan.png';
 
 export const sliderData = [
     {
-        title: "Queima de Estoque Nike 🔥",
-        subtitle: "Melhores ofertas personalizadas",
-        description: "Consequat culpa exercitation mollit nisi excepteur do tempor laboris eiusmod nure consectetur.",
+        title: "Queima de Estoque Nike",
+        icon: Flame,
+        subtitle: "Melhores ofertas da semana",
+        description: "Air Force, Air Max e Air Jordan com desconto. São os clássicos que combinam com tudo, por menos.",
         src: tenisNike,
         label: "Ver Ofertas",
         link: "/produtos?brand=nike",
     },
     {
-        title: "Sinal Vermelho K-Swiss V8 🔴",
+        title: "Sinal Vermelho K-Swiss V8",
+        icon: Siren,
         subtitle: "Edição limitada",
-        description:
-            "Consequat culpa exercitation mollit nisi excepteur do tempor laboris eiusmod nure consectetur.",
+        description: "Pare tudo: o V8 está pela metade do preço. Solado alto, visual esportivo e detalhes em laranja.",
         src: tenisKswis,
         label: "Ver Ofertas",
         link: "/produtos?brand=k-swiss",
     },
     {
-        title: "Coleção Tênis Adidas 2025 🏃",
+        title: "Coleção Tênis Adidas",
+        icon: Footprints,
         subtitle: "Novidades imperdíveis",
-        description:
-            "Consequat culpa exercitation mollit nisi excepteur do tempor laboris eiusmod nure consectetur.",
+        description: "Do treino ao passeio: tênis leves, com as três listras de sempre e desconto em toda a linha.",
         src: tenisAdidas,
         label: "Ver Coleção",
         link: "/produtos?brand=adidas",
     },
     {
-        title: "Promoção Air Jordans 1 🥾",
+        title: "Promoção Air Jordan 1",
+        icon: Award,
         subtitle: "Edição Colecionador",
-        description:
-            "Consequat culpa exercitation mollit nisi excepteur do tempor laboris eiusmod nure consectetur.",
+        description: "O cano alto que saiu da quadra e virou peça de coleção. Garanta o seu enquanto está com desconto.",
         src: tenisAirJordan,
         label: "Ver Promoção",
         link: "/produtos?filter=jordan",
@@ -63,7 +65,7 @@ export const collectionsData = [
         left: 10,
     },
     {
-        badge: "30% OFF",
+        badge: "Até 23% OFF",
         name: "Coleção Adidas",
         label: "Comprar",
         link: "/produtos?brand=adidas",
@@ -118,7 +120,7 @@ export const offersData = {
     image: ofertaAirJordan,
     title: "Oferta especial",
     subtitle: "Air Jordan edição de colecionador",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
+    description: "Cano alto, recortes em preto e creme e cadarço amarelo para fechar o visual. Um modelo feito para quem coleciona e também para quem usa.",
     label: "Ver Oferta",
-    link: "/produtos/tenis",
+    link: "/produtos?filter=jordan",
 }

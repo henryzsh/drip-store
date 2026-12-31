@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import lancaConfetes from '@/assets/images/checkout/lanca-confetes.png';
+import { PartyPopper } from 'lucide-react';
 import Layout from '@/components/layouts/Layout';
 import Section from '@/components/ui/Section';
 import InfoList from '@/components/ui/InfoList';
@@ -77,11 +77,7 @@ function PurchaseSuccessPage() {
                 <div className="mb-[30px] flex min-h-[1048px] w-full flex-col items-center justify-center gap-10">
                     <div className="mt-[30px] flex w-full max-w-[315px] flex-col justify-center rounded bg-white p-5 font-sans md:max-w-[700px] lg:max-w-[838px]">
                         <div className="flex flex-col items-center justify-center">
-                            <img
-                                className="mb-3"
-                                src={lancaConfetes}
-                                alt="emoji lança confetes"
-                            />
+                            <PartyPopper size={56} className="text-brand-primary" aria-hidden />
 
                             <h1 className="text-dark-gray text-center text-2xl leading-[38px] tracking-[0.75px] font-bold lg:w-[652px] lg:text-[32px] lg:leading-9 lg:tracking-[1px]">
                                 Compra Realizada

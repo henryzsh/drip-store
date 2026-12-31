@@ -4,7 +4,7 @@ import logoFooter from '@/assets/images/logos/logo-footer.svg';
 export const siteInfo = {
   name: "Digital Store",
   description:
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.",
+    "Tênis, roupas e acessórios das marcas que você já conhece, escolhidos para o treino, o trabalho e o fim de semana.",
   address:
     "Av. Santos Dumont, 1510 - 1 andar - Aldeota, Fortaleza - CE, 60150-161",
   phone: "(85) 3051-3411",
@@ -40,7 +40,6 @@ export const menuFooter = [
     informations: [
       { text: "Sobre Digital Store", link: "/sobre" },
       { text: "Segurança", link: "/seguranca" },
-      { text: "Wishlist", link: "/wishlist" },
       { text: "Blog", link: "/blog" },
       { text: "Trabalhe conosco", link: "/trabalhe-conosco" },
       { text: "Contato", link: "/contato" },

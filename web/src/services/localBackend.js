@@ -9,12 +9,35 @@ const ORDERS_KEY = 'drip_orders';
 // versões antigas guardavam a senha sem proteção nesta chave
 localStorage.removeItem('mock_users');
 
+// conta pública para testar a loja; a senha está no README
+const demoUser = {
+  id: 1,
+  nome: 'Cliente Teste',
+  email: 'teste@example.com',
+  cpf: '529.982.247-25',
+  celular: '(85) 99999-9999',
+  cep: '60150-161',
+  rua: 'Av. Santos Dumont',
+  numero: '1510',
+  complemento: '',
+  bairro: 'Aldeota',
+  cidade: 'Fortaleza',
+  estado: 'CE',
+  salt: 'conta-de-teste',
+  hash: '31150097847dae4a6ed689c985685a0507e97ef6141f37ffc566e58aafb2e97c',
+};
+
 function read(key) {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? [];
   } catch {
     return [];
   }
+}
+
+function readUsers() {
+  const users = read(USERS_KEY);
+  return users.some(({ id }) => id === demoUser.id) ? users : [demoUser, ...users];
 }
 
 const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
@@ -40,7 +63,7 @@ function assertAvailable(users, { id, email, cpf }) {
 const withoutSecrets = ({ hash, salt, ...user }) => user;
 
 export async function login({ email, senha }) {
-  const user = read(USERS_KEY).find((item) => item.email === email);
+  const user = readUsers().find((item) => item.email === email);
   if (!user || user.hash !== await hashPassword(senha, user.salt)) {
     throw new Error('E-mail ou senha incorretos.');
   }
@@ -49,7 +72,7 @@ export async function login({ email, senha }) {
 
 // eslint-disable-next-line no-unused-vars
 export async function createUser({ senha, confirmarSenha, ...data }) {
-  const users = read(USERS_KEY);
+  const users = readUsers();
   assertAvailable(users, data);
 
   const salt = toHex(crypto.getRandomValues(new Uint8Array(16)));
@@ -59,7 +82,7 @@ export async function createUser({ senha, confirmarSenha, ...data }) {
 }
 
 export async function updateUser({ senhaAtual, ...data }) {
-  const users = read(USERS_KEY);
+  const users = readUsers();
   const current = users.find((user) => user.id === data.id);
   if (data.email !== current.email && current.hash !== await hashPassword(senhaAtual ?? '', current.salt)) {
     throw new Error('Senha atual incorreta.');

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import AuthButtons from "./AuthButtons";
 import { menuHeader } from '@/data/siteData';
 import { useAuth } from '@/context/AuthContext';
@@ -10,7 +10,6 @@ function MobileMenu() {
   const { user, logout } = useAuth();
   const [visible, setVisible] = useState(false)
 
-  const open = () => setVisible(true)
   const close = () => setVisible(false)
 
   useEffect(() => {
@@ -21,21 +20,23 @@ function MobileMenu() {
   return (
     <>
       <button
-        onClick={open}
-        aria-label="Abrir menu"
+        onClick={() => setVisible((prev) => !prev)}
+        aria-label={visible ? 'Fechar menu' : 'Abrir menu'}
+        aria-expanded={visible}
         className="flex items-center justify-center text-dark-gray bg-transparent border-none cursor-pointer p-1 md:hidden"
       >
-        <Menu size={28} />
+        {visible ? <X size={28} /> : <Menu size={28} />}
       </button>
 
       <div
         onClick={close}
-        className={`fixed inset-0 z-40 transition-opacity duration-300 md:hidden ${visible ? 'opacity-50 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        className={`fixed inset-x-0 top-25 bottom-0 z-40 bg-black transition-opacity duration-300 md:hidden ${visible ? 'opacity-50 pointer-events-auto' : 'opacity-0 pointer-events-none'
           }`}
       />
 
       <div
-        className={`fixed top-25 bottom-0 left-0 w-72 bg-white z-50 shadow-xl flex flex-col transition-transform duration-300 md:hidden ${visible ? 'translate-x-0' : '-translate-x-full'
+        inert={visible ? undefined : ''}
+        className={`fixed top-25 bottom-0 left-0 w-72 bg-white z-50 flex flex-col transition-transform duration-300 md:hidden ${visible ? 'translate-x-0 shadow-xl' : '-translate-x-full'
           }`}
       >
         <div className="flex flex-col flex-1 px-6 pt-6 overflow-y-auto">

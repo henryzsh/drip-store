@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 function Section({
   title,
@@ -22,7 +23,7 @@ function Section({
                 className="text-base md:text-lg shrink-0 text-brand-primary! hover:text-brand-tertiary! transition-colors duration-200 flex items-center gap-2 no-underline!"
               >
                 {link.text}
-                <span aria-hidden>→</span>
+                <ArrowRight size={18} aria-hidden />
               </Link>
             )}
           </div>

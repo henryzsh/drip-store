@@ -1,14 +1,8 @@
 import Header from '@components/header/Header';
-import Footer from '@components/ui/Footer';
+import PageShell from './PageShell';
 
 function Layout({ children }) {
-  return (
-    <>
-      <Header />
-      {children}
-      <Footer />
-    </>
-  );
+  return <PageShell header={<Header />}>{children}</PageShell>;
 }
 
 export default Layout;

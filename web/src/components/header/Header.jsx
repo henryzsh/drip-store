@@ -13,20 +13,22 @@ function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="flex items-center justify-between gap-5">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 md:flex md:justify-between md:gap-5">
           <div className="block md:hidden">
             <MobileMenu />
           </div>
           <Logo />
-          <SearchBar />
-          <div className="flex items-center gap-4 md:gap-7">
-            {!isAuthenticated && (
-              <div className="hidden md:block">
-                <AuthButtons />
-              </div>
-            )}
-            <CartDropDown />
-            <ProfileUser />
+          <div className="flex items-center justify-end gap-1 md:contents">
+            <SearchBar />
+            <div className="flex items-center gap-4 md:gap-7">
+              {!isAuthenticated && (
+                <div className="hidden md:block">
+                  <AuthButtons />
+                </div>
+              )}
+              <CartDropDown />
+              <ProfileUser />
+            </div>
           </div>
         </div>
       </div>
