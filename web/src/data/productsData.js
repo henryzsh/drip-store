@@ -1,6 +1,6 @@
 import catalog from './catalog.json';
 
-const images = import.meta.glob(['@/assets/images/{products,slider,collections}/*.{png,svg}'], { eager: true, import: 'default' });
+const images = import.meta.glob(['@/assets/images/{products,slider,collections}/*.webp'], { eager: true, import: 'default' });
 const photoColors = ['#E2E3FF', '#FFE8BC', '#FFC0BC', '#DEC699', '#E8DFCF'];
 
 export const productFilters = {

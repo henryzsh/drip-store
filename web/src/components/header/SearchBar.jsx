@@ -42,10 +42,11 @@ function SearchBar() {
           md:static md:top-auto md:w-auto md:flex-1 md:px-0 md:py-0 md:bg-transparent md:z-auto
           ${visible ? 'block' : 'hidden'} md:block`}
       >
-        <div className="relative w-full">
-          <div className="flex items-center w-full border border-light-gray-2 rounded-lg overflow-hidden bg-light-gray-3">
+        <div className="relative w-full" onKeyDown={(e) => { if (e.key === 'Escape') close() }}>
+          <div className="flex items-center w-full border border-light-gray-2 rounded-lg overflow-hidden bg-light-gray-3 focus-within:border-brand-primary">
             <input
               type="search"
+              aria-label="Pesquisar produto"
               value={query}
               onChange={handleChange}
               onFocus={() => query && close()}
@@ -66,12 +67,14 @@ function SearchBar() {
           {isDropdownOpen && filteredSuggestions.length > 0 && (
             <ul className="absolute left-0 right-0 top-full mt-1 bg-white border border-light-gray-2 rounded-lg shadow-lg max-h-48 overflow-auto z-50 list-none p-0 m-0">
               {filteredSuggestions.map((name) => (
-                <li
-                  key={name}
-                  onClick={() => handleSelectSuggestion(name)}
-                  className="px-4 py-2 text-sm text-dark-gray-2 hover:bg-light-gray-3 cursor-pointer transition-colors duration-150"
-                >
-                  {name}
+                <li key={name}>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectSuggestion(name)}
+                    className="w-full px-4 py-2 text-left text-sm text-dark-gray-2 hover:bg-light-gray-3 cursor-pointer transition-colors duration-150"
+                  >
+                    {name}
+                  </button>
                 </li>
               ))}
             </ul>
@@ -83,6 +86,7 @@ function SearchBar() {
         ref={iconRef}
         onClick={() => setVisible((prev) => !prev)}
         aria-label="Abrir pesquisa"
+        aria-expanded={visible}
         className="flex items-center justify-center text-light-gray hover:text-brand-primary bg-transparent border-none cursor-pointer p-1 md:hidden"
       >
         <Search size={22} />

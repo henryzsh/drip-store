@@ -64,6 +64,6 @@ export const socialLinks = [
 ]
 
 export const LogoData = {
-  header: { name: 'Logo Header', image: logoHeader },
-  footer: { name: 'Logo Footer', image: logoFooter },
+  header: { name: siteInfo.name, image: logoHeader },
+  footer: { name: siteInfo.name, image: logoFooter },
 }

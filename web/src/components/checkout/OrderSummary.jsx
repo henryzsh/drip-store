@@ -3,7 +3,7 @@ import { useCart } from '@/context/CartContext';
 import { formatBRL } from '@/utils/money';
 import { getItemKey } from '@/utils/cart';
 import { calculateCheckoutTotal } from '@/utils/checkout';
-import productFallbackImage from '@/assets/images/products/nike-black.png';
+import productFallbackImage from '@/assets/images/products/nike-black.webp';
 
 function OrderSummary({ isPending }) {
     const { cartItems, coupon } = useCart();
@@ -35,11 +35,9 @@ function OrderSummary({ isPending }) {
                     <div className="flex min-h-14.5 items-center">
                         <p className="text-sm font-bold leading-5 tracking-[0.75px] text-dark-gray">
                             {item.name}
-                            {!!item.selectedSize && (
-                                <span className="block text-xs font-medium text-light-gray">
-                                    Tamanho: {item.selectedSize}
-                                </span>
-                            )}
+                            <span className="block text-xs font-medium text-light-gray">
+                                {item.selectedSize && `Tamanho: ${item.selectedSize} · `}Quantidade: {item.qty}
+                            </span>
                         </p>
                     </div>
                 </div>

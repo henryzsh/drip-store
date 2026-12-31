@@ -98,6 +98,7 @@ export const getProducts = async () => productsData;
 const findProduct = (id) => productsData.find((product) => product.id === id);
 
 export async function createOrder({ items, coupon, customer, delivery, payment }) {
+  if (items.some((item) => !findProduct(item.product_id))) throw new Error('Um produto do carrinho não está mais à venda.');
   const cartItems = items.map((item) => ({ ...findProduct(item.product_id), qty: item.quantity }));
   const { subtotal, discount, freight, total } = calculateCheckoutTotal(cartItems, coupon);
   const orders = read(ORDERS_KEY);

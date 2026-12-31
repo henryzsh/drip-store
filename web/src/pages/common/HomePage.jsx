@@ -1,7 +1,6 @@
-import { categoriesData, collectionsData, sliderData } from '@/data/homeData';
+import { categoriesData, collectionsData, offersData, sliderData } from '@/data/homeData';
 import { useProducts } from "@/hooks/shop/useProducts";
 import Notice from "@/components/ui/Notice";
-import { offersData } from "@/data/homeData";
 import Layout from "@/components/layouts/Layout";
 import HeroSlider from "@/components/ui/HeroSlider";
 import Section from "@/components/ui/Section";
@@ -11,10 +10,11 @@ import ProductListing from "@/components/product-listing/ProductListing";
 import SpecialOffer from "@/components/ui/SpecialOffer";
 
 function HomePage() {
-    const { products, isError } = useProducts();
+    const { products, isPending, isError } = useProducts();
 
     return (
         <Layout>
+            <h1 className="sr-only">Digital Store</h1>
             <HeroSlider items={sliderData} />
             <Section title="Coleções em destaque" titleAlign="center">
                 <CollectionListing data={collectionsData} />
@@ -26,9 +26,9 @@ function HomePage() {
                 title="Produtos em alta"
                 link={{ text: 'Ver todos', href: '/produtos' }}
             >
-                {isError
-                    ? <Notice>Não foi possível carregar os produtos. Tente de novo em instantes.</Notice>
-                    : <ProductListing products={products.slice(0, 8)} />}
+                {isPending && <Notice>Carregando produtos…</Notice>}
+                {isError && <Notice>Não foi possível carregar os produtos. Tente de novo em instantes.</Notice>}
+                <ProductListing products={products.slice(0, 8)} />
             </Section>
             <Section className="bg-white pt-18 pb-5 xl:pb-12">
                 <SpecialOffer data={offersData} />

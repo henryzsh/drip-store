@@ -1,9 +1,8 @@
 import { useRef, useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingCart, X } from 'lucide-react';
 import { useCart } from '@context/CartContext';
-import { formatBRL } from '@/utils/money';
-import { getActivePrice } from '@/utils/money';
+import { formatBRL, getActivePrice } from '@/utils/money';
 import { getItemKey } from '@/utils/cart';
 
 function CartDropDown() {
@@ -35,6 +34,7 @@ function CartDropDown() {
         ref={iconRef}
         onClick={() => setVisible((prev) => !prev)}
         aria-label="Carrinho"
+        aria-expanded={visible}
         className="relative flex items-center justify-center text-brand-primary cursor-pointer bg-transparent border-none p-1"
       >
         <ShoppingCart size={24} />
@@ -47,6 +47,7 @@ function CartDropDown() {
 
       <div
         ref={dropdownRef}
+        inert={visible ? undefined : ''}
         className={`absolute right-0 bg-white shadow-lg rounded-md z-50 w-[90vw] md:w-80 transition-opacity duration-300 ${
           visible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
@@ -83,7 +84,7 @@ function CartDropDown() {
 
                 <div className="flex-1 overflow-hidden">
                   <p className="text-xs text-dark-gray-3 font-bold m-0">{category?.name}</p>
-                  <p className="text-sm text-dark-gray mt-0 mb-1 truncate">{name}</p>
+                  <Link to={`/produto/${id}`} className="block text-sm text-dark-gray mb-1 truncate">{name}</Link>
                   {(selectedSize || selectedColor) && (
                     <p className="flex items-center gap-2 text-xs text-dark-gray-3 mt-0 mb-1">
                       {selectedSize && <span>Tam. {selectedSize}</span>}

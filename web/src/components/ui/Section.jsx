@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 function Section({
   title,
   titleAlign = 'left',
+  as: Heading = 'h2',
   link,
   className = '',
   children,
@@ -14,9 +15,9 @@ function Section({
 
         {title && (
           <div className={`flex items-center mb-6 gap-4 ${titleAlign === 'center' ? 'justify-center' : 'justify-between'}`}>
-            <h2 className="text-2xl! font-bold text-dark-gray-2! no-underline!">
+            <Heading className="text-2xl! font-bold text-dark-gray-2! no-underline!">
               {title}
-            </h2>
+            </Heading>
             {link?.href && (
               <Link
                 to={link.href}

@@ -9,6 +9,7 @@ function SpecialOffer({ data }) {
             <div className="mt-3 mb-7 xl:mb-2">
                 <div className="flex items-center justify-center relative">
                     <img
+                        loading="lazy"
                         src={image}
                         alt={title}
                         className="max-w-full relative z-10 bottom-0"

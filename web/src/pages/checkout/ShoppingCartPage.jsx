@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { IMaskInput } from 'react-imask';
 import { ShoppingCart } from 'lucide-react';
@@ -13,10 +13,8 @@ import { useProducts } from '@/hooks/shop/useProducts';
 
 import { formatBRL } from '@/utils/money';
 import { useCart } from '@/context/CartContext';
+import { calculateCheckoutTotal } from '@/utils/checkout';
 import {
-    calculateDiscount,
-    calculateSubtotal,
-    calculateTotal,
     getItemOriginalPrice,
     getItemKey,
     getItemQuantity,
@@ -24,26 +22,20 @@ import {
     getItemUnitPrice,
 } from '@/utils/cart';
 
-import productFallbackImage from '@/assets/images/products/nike-black.png';
+import productFallbackImage from '@/assets/images/products/nike-black.webp';
 
 function ShoppingCartPage() {
     const { cartItems, increaseQty, decreaseQty, removeFromCart, coupon: appliedCoupon, applyCoupon } = useCart();
     const { products } = useProducts();
 
     const [cep, setCep] = useState('');
-    const [shipping, setShipping] = useState(0);
     const [shippingMessage, setShippingMessage] = useState('');
     const [coupon, setCoupon] = useState(appliedCoupon);
     const [couponMessage, setCouponMessage] = useState('');
 
     const isEmpty = cartItems.length === 0;
 
-    const subtotal = useMemo(() => calculateSubtotal(cartItems), [cartItems]);
-    const discount = calculateDiscount(appliedCoupon, subtotal);
-    const total = useMemo(
-        () => calculateTotal(subtotal, discount, shipping),
-        [subtotal, discount, shipping]
-    );
+    const { subtotal, discount, freight, total } = calculateCheckoutTotal(cartItems, appliedCoupon);
 
     const handleApplyCoupon = () => {
         setCouponMessage(applyCoupon(coupon) ? 'Cupom aplicado.' : 'Cupom inválido.');
@@ -57,9 +49,7 @@ function ShoppingCartPage() {
             return;
         }
 
-        // placeholder até integrar backend/correios
-        setShipping(0);
-        setShippingMessage(`Frete para ${cep}: ${formatBRL(0)}`);
+        setShippingMessage(`Frete para ${cep}: ${formatBRL(freight)}`);
     };
 
     return (
@@ -69,26 +59,24 @@ function ShoppingCartPage() {
                     {isEmpty ? (
                         <div className="my-12 flex flex-col items-center justify-center rounded-lg bg-white p-6 lg:my-20 lg:w-125">
                             <ShoppingCart className="h-37.5 w-50 object-contain" />
-                            <p className="text-dark-gray-2 mt-4 text-lg font-bold">
+                            <h1 className="text-dark-gray-2 mt-4 text-lg font-bold">
                                 Seu carrinho de compras está vazio
-                            </p>
+                            </h1>
 
-                            <Link to="/produtos">
-                                <button
-                                    type="button"
-                                    className="bg-brand-primary hover:bg-brand-tertiary mt-4 rounded-lg px-4 py-2 text-white cursor-pointer"
-                                >
-                                    Adicionar produtos
-                                </button>
+                            <Link
+                                to="/produtos"
+                                className="bg-brand-primary hover:bg-brand-tertiary mt-4 rounded-lg px-4 py-2 text-white"
+                            >
+                                Adicionar produtos
                             </Link>
                         </div>
                     ) : (
                         <section className="mt-12 flex h-auto w-11/12 flex-col gap-3 xl:w-222.5 lg:mt-20 lg:mb-12.5 lg:gap-0">
                             <div className="rounded bg-white p-6.25 lg:rounded-b-none lg:px-7.5 lg:pt-7.5 lg:pb-0">
                                 <div className="justify-between text-sm lg:flex">
-                                    <h2 className="text-dark-gray-2 text-sm font-bold">
+                                    <h1 className="text-dark-gray-2 text-sm font-bold">
                                         MEU CARRINHO
-                                    </h2>
+                                    </h1>
 
                                     <div className="text-dark-gray-2 hidden text-sm font-medium lg:flex">
                                         <span className="w-28 text-center">QUANTIDADE</span>
@@ -113,17 +101,17 @@ function ShoppingCartPage() {
                                             >
                                                 <div className="flex items-start gap-5">
                                                     <img
-                                                        src={item.image || item.imagem || productFallbackImage}
-                                                        alt={item.name || item.nome}
+                                                        src={item.image || productFallbackImage}
+                                                        alt={item.name}
                                                         onError={(e) => {
                                                             e.currentTarget.src = productFallbackImage;
                                                         }}
-                                                        className="h-14.5 w-17.75 rounded object-cover lg:h-26 lg:w-32"
+                                                        className="h-14.5 w-17.75 rounded object-contain lg:h-26 lg:w-32"
                                                     />
 
                                                     <div className="flex w-52 flex-col xl:w-60">
                                                         <h3 className="text-dark-gray mb-2.5 text-sm font-bold tracking-[0.75px]">
-                                                            {item.name || item.nome}
+                                                            {item.name}
                                                         </h3>
 
                                                         {!!(item.selectedColor) && (
@@ -239,7 +227,7 @@ function ShoppingCartPage() {
                         <>
                             <SummaryCard
                                 subtotal={subtotal}
-                                shipping={shipping}
+                                shipping={freight}
                                 discount={discount}
                                 total={total}
                             />

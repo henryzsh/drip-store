@@ -69,10 +69,8 @@ function CheckoutForm({ onPay, isPending, errorMessage }) {
     if (cep === user.cep) return;
     const address = await findAddress(cep);
     if (!address) return;
-    setValue('endereco', address.rua);
-    setValue('bairro', address.bairro);
-    setValue('cidade', address.cidade);
-    setValue('estado', address.estado);
+    const { rua: endereco, ...rest } = address;
+    Object.entries({ endereco, ...rest }).forEach(([field, value]) => setValue(field, value, { shouldValidate: !!value }));
   };
 
   return (

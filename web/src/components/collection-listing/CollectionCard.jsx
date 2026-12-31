@@ -25,6 +25,7 @@ function CollectionCard({ badge, name, label, image, link, width, rotate, top, l
           </span>
         </div>
         <img
+          loading="lazy"
           src={image}
           alt={`Imagem de ${name}`}
           className="absolute"

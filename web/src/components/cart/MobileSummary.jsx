@@ -13,13 +13,11 @@ function MobileSummary({ total }) {
                 ou 10x de {formatBRL(total / 10)} sem juros
             </div>
 
-            <Link to="/finalizar-compra">
-                <button
-                    type="button"
-                    className="bg-warning hover:bg-warning-hover text-light-gray-3 h-10 w-full cursor-pointer rounded-lg text-sm font-bold transition duration-300 ease-out"
-                >
-                    Continuar
-                </button>
+            <Link
+                to="/finalizar-compra"
+                className="bg-warning hover:bg-warning-hover text-light-gray-3 h-10 w-full rounded-lg text-sm font-bold transition duration-300 ease-out flex items-center justify-center"
+            >
+                Continuar
             </Link>
         </section>
     );

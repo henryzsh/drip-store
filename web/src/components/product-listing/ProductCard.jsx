@@ -26,6 +26,7 @@ function ProductCard({ id, badge, name, image, category, categories, price, pric
           style={{ boxShadow: '6px 16px 30px 0px #6962620D' }}
         >
           <img
+            loading="lazy"
             src={image}
             alt={name}
             className="w-full h-full object-contain"

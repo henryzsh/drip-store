@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { findOption, productFilters } from '@/data/productsData';
 import { useProducts } from '@/hooks/shop/useProducts';
@@ -12,58 +12,24 @@ export function useProductFilters() {
     const { category = '' } = useParams();
 
     const [sortOption, setSortOption] = useState('relevantes');
-    const [filters, setFilters] = useState({
-        categorys: [],
-        brand: [],
-        condition: '',
-        gender: [],
-    })
-    const [searchText, setSearchText] = useState('');
-
-    const queryParams = useMemo(() => {
+    const { filters, searchText } = useMemo(() => {
         const searchParams = new URLSearchParams(location.search);
         const filter = searchParams.get('filter') || '';
-        const extraCat = searchParams.getAll('cat');
-
-        const knownFilters = [
-            ...productFilters.brand.map((item) => item.value),
-            ...productFilters.gender.map((item) => item.value),
-            ...productFilters.condition.map((item) => item.value),
-        ]
-
-        let gender = [], brand = [], condition = '';
-
-        if (knownFilters.includes(filter.toLowerCase())) {
-            if (['masculino', 'feminino', 'unissex'].includes(filter.toLowerCase())) {
-                gender = [filter.toLowerCase()];
-            } else if (['novo', 'usado'].includes(filter.toLowerCase())) {
-                condition = filter.toLowerCase();
-            } else {
-                brand = [filter.toLowerCase()];
-            }
-        }
-
-        const querybrand = searchParams.getAll('brand');
-        const querygender = searchParams.getAll('gender');
+        // buscar por "nike" ou "usado" vale como marcar o filtro
+        const matching = (key) => productFilters[key].filter(({ value }) => value === normalize(filter)).map(({ value }) => value);
+        const [brand, gender, condition] = ['brand', 'gender', 'condition'].map(matching);
+        const isKnown = [brand, gender, condition].some((values) => values.length);
 
         return {
-            brand: querybrand.length ? querybrand : brand,
-            condition: searchParams.get('condition') || condition,
-            gender: querygender.length ? querygender : gender,
-            categorys: [category, ...extraCat].filter(Boolean),
-            filterText: filter,
+            filters: {
+                categorys: [category, ...searchParams.getAll('cat')].filter(Boolean),
+                brand: [...new Set([...searchParams.getAll('brand'), ...brand])],
+                gender: [...new Set([...searchParams.getAll('gender'), ...gender])],
+                condition: searchParams.get('condition') || condition[0] || '',
+            },
+            searchText: isKnown ? '' : filter,
         }
     }, [category, location.search])
-
-    useEffect(() => {
-        setFilters({
-            categorys: queryParams.categorys,
-            brand: queryParams.brand,
-            condition: queryParams.condition,
-            gender: queryParams.gender,
-        })
-        setSearchText(queryParams.filterText)
-    }, [queryParams])
 
     const filteredProducts = useMemo(() => {
         let filtered = [...products];
@@ -111,72 +77,26 @@ export function useProductFilters() {
     }, [products, filters, sortOption, searchText])
 
     const updateFilter = (filterKey, value) => {
-        const searchParams = new URLSearchParams(location.search);
-        let categorys = [...(filters.categorys || [])];
-        let brand = [...(filters.brand || [])];
-        let gender = [...(filters.gender || [])];
-        let condition = filters.condition;
-        let filterTextLocal = searchText;
+        const toggle = (key) => filterKey !== key ? filters[key]
+            : filters[key].includes(value) ? filters[key].filter((item) => item !== value) : [...filters[key], value];
+        const [primary, ...extraCategorys] = toggle('categorys');
+        const condition = filterKey !== 'condition' ? filters.condition : filters.condition === value ? '' : value;
 
-        if (filterKey === 'categorys') {
-            categorys = categorys.includes(value)
-                ? categorys.filter((c) => c !== value)
-                : [...categorys, value]
-            searchParams.delete('cat');
-            categorys.slice(1).forEach((c) => searchParams.append('cat', c))
-        } else if (filterKey === 'brand') {
-            brand = brand.includes(value) ? brand.filter((m) => m !== value) : [...brand, value]
-            searchParams.delete('brand');
-            brand.forEach((m) => searchParams.append('brand', m))
-        } else if (filterKey === 'gender') {
-            gender = gender.includes(value) ? gender.filter((g) => g !== value) : [...gender, value]
-            searchParams.delete('gender');
-            gender.forEach((g) => searchParams.append('gender', g))
-        } else if (filterKey === 'condition') {
-            condition = condition === value ? '' : value;
-            condition ? searchParams.set('condition', condition) : searchParams.delete('condition');
-        } else if (filterKey === 'filter') {
-            filterTextLocal = '';
-            searchParams.delete('filter');
-        }
+        const searchParams = new URLSearchParams();
+        extraCategorys.forEach((item) => searchParams.append('cat', item));
+        toggle('brand').forEach((item) => searchParams.append('brand', item));
+        toggle('gender').forEach((item) => searchParams.append('gender', item));
+        if (condition) searchParams.set('condition', condition);
+        if (searchText && filterKey !== 'filter') searchParams.set('filter', searchText);
 
-        const primary = categorys[0] || '';
-        const path = primary ? `/produtos/${primary}` : '/produtos';
-
-        setFilters({ categorys, brand, gender, condition });
-        setSearchText(filterTextLocal);
-        navigate({ pathname: path, search: searchParams.toString() });
+        navigate({ pathname: primary ? `/produtos/${primary}` : '/produtos', search: searchParams.toString() });
     }
-
-    const buildFilterText = useMemo(() => {
-        const parts = [];
-
-        filters.categorys.forEach((cat) => {
-            const obj = productFilters.category.find((c) => c.value === cat);
-            parts.push(`Categoria: ${obj ? obj.text : cat}`);
-        })
-        filters.brand.forEach((b) => {
-            const obj = productFilters.brand.find((m) => m.value === normalize(b));
-            parts.push(`Marca: ${obj ? obj.text : b}`);
-        })
-        filters.gender.forEach((gen) => {
-            const obj = productFilters.gender.find((g) => g.value === normalize(gen));
-            parts.push(`Gênero: ${obj ? obj.text : gen}`);
-        })
-        if (filters.condition) {
-            const obj = productFilters.condition.find((e) => e.value === normalize(filters.condition));
-            parts.push(`Condição: ${obj ? obj.text : filters.condition}`);
-        }
-
-        return parts.length > 0 ? parts.join(' | ') : 'todos os produtos';
-    },[filters])
 
     const activeFilterItems = useMemo(() => {
         const items = [];
 
         filters.categorys.forEach((cat, i) => {
-            const obj = productFilters.category.find((c) => c.value === cat);
-            if (obj) items.push({ key: `categorys-${i}`, filterKey: 'categorys', label: `Categoria: ${obj.text}`, value: cat });
+            items.push({ key: `categorys-${i}`, filterKey: 'categorys', label: `Categoria: ${findOption('category', cat).name}`, value: cat });
         })
         filters.brand.forEach((m, i) => {
             items.push({ key: `brand-${i}`, filterKey: 'brand', label: `Marca: ${findOption('brand', m).name}`, value: m });
@@ -201,9 +121,7 @@ export function useProductFilters() {
         isError,
         sortOption,
         setSortOption,
-        searchText,
         updateFilter,
-        buildFilterText,
         activeFilterItems,
     }
 }

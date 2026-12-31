@@ -10,7 +10,7 @@ function Field({ label, error, htmlFor, children }) {
 
       {children}
 
-      {error && <p className="mt-1 text-sm text-error">{error}</p>}
+      {error && <p id={htmlFor && `${htmlFor}-error`} className="mt-1 text-sm text-error">{error}</p>}
     </div>
   );
 }

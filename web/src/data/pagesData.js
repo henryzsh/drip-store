@@ -15,6 +15,7 @@ export const pagesData = {
     sections: [
       { title: 'Sua senha', text: ['A senha é guardada embaralhada. Nem quem cuida da loja consegue ler.'] },
       { title: 'Seu cartão', text: ['Do cartão ficam só o nome do titular e os quatro últimos números. O número completo, a validade e o CVV não são guardados nem enviados.'] },
+      { title: 'Seu endereço', text: ['O CEP que você digita é consultado no ViaCEP, só para preencher rua, bairro, cidade e estado.'] },
       { title: 'Loja de demonstração', text: ['Nenhuma compra é cobrada nem entregue. Não use os dados de um cartão de verdade.'] },
     ],
   },

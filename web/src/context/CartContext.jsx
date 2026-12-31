@@ -6,6 +6,10 @@ import { useProducts } from '@/hooks/shop/useProducts';
 
 const STORAGE_KEY = 'meu_carrinho'
 const COUPON_KEY = 'meu_cupom'
+// o mesmo limite por item da API
+const MAX_QTY = 10
+
+const addOne = (item) => ({ ...item, qty: Math.min((item.qty || 1) + 1, MAX_QTY) })
 
 // preço, imagem e nomes de campo podem ter mudado desde que o carrinho foi salvo
 function refreshItem(item, products) {
@@ -23,7 +27,7 @@ export function CartProvider({ children }) {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved) {
       try {
-        return JSON.parse(saved)
+        return JSON.parse(saved).map((item) => ({ ...item, qty: Math.min(item.qty || 1, MAX_QTY) }))
       } catch {
         return []
       }
@@ -65,7 +69,7 @@ export function CartProvider({ children }) {
       if (exists) {
         return prev.map((item) =>
           getItemKey(item) === key
-            ? { ...item, qty: (item.qty || 1) + 1 }
+            ? addOne(item)
             : item
         )
       }
@@ -77,7 +81,7 @@ export function CartProvider({ children }) {
     setCartItems((prev) =>
       prev.map((item) =>
         getItemKey(item) === key
-          ? { ...item, qty: (item.qty || 1) + 1 }
+          ? addOne(item)
           : item
       )
     );

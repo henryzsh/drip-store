@@ -36,20 +36,20 @@ function RegisterCompletePage() {
   const fillAddress = async (cep) => {
     const address = await findAddress(cep);
     if (!address) return;
-    Object.entries(address).forEach(([field, value]) => setValue(field, value));
+    Object.entries(address).forEach(([field, value]) => setValue(field, value, { shouldValidate: !!value }));
   };
 
   return (
     <AuthLayout>
-      <main className="min-h-screen bg-brand-auth py-2">
+      <div className="min-h-screen bg-brand-auth py-2">
         <form
           onSubmit={handleSubmit((data) => createUser(data))}
           noValidate
           className="mx-auto max-w-187.5 px-4 pb-20"
         >
-          <h2 className="mt-12 mb-4 text-3xl leading-9 font-bold tracking-wide text-dark-gray">
+          <h1 className="mt-12 mb-4 text-3xl leading-9 font-bold tracking-wide text-dark-gray">
             Criar Conta
-          </h2>
+          </h1>
 
           <FormSection title="Informações Pessoais">
             <TextField
@@ -164,7 +164,7 @@ function RegisterCompletePage() {
             {isPending ? 'Criando conta…' : 'Criar Conta'}
           </button>
         </form>
-      </main>
+      </div>
     </AuthLayout>
   );
 }

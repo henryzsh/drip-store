@@ -12,6 +12,8 @@ function MaskedField({ name, label, control, rules, error, onComplete, ...props 
         render={({ field }) => (
           <MaskedInput
             id={name}
+            aria-invalid={!!error}
+            aria-describedby={error && `${name}-error`}
             value={field.value ?? ''}
             inputRef={field.ref}
             onBlur={field.onBlur}

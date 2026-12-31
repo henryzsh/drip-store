@@ -34,13 +34,11 @@ function SummaryCard({ subtotal, shipping, discount, total }) {
                 ou 10x de {formatBRL(total / 10)} sem juros
             </div>
 
-            <Link to="/finalizar-compra">
-                <button
-                    type="button"
-                    className="bg-warning hover:bg-warning-hover text-light-gray-3 hover:text-white hidden h-10 w-full cursor-pointer rounded-lg text-sm font-bold transition duration-300 ease-out lg:block"
-                >
-                    Continuar
-                </button>
+            <Link
+                to="/finalizar-compra"
+                className="bg-warning hover:bg-warning-hover text-light-gray-3 hover:text-white hidden h-10 w-full items-center justify-center rounded-lg text-sm font-bold transition duration-300 ease-out lg:flex"
+            >
+                Continuar
             </Link>
         </section>
     );

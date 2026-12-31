@@ -1,17 +1,16 @@
 import { Award, Flame, Footprints, Siren } from 'lucide-react';
-import tenisNike from '@/assets/images/slider/tenis-nike.png';
-import tenisKswis from '@/assets/images/slider/tenis-kswis.png';
-import tenisAdidas from '@/assets/images/slider/tenis-adidas.png';
-import tenisAirJordan from '@/assets/images/slider/tenis-air-jordan.png';
-import camisa from '@/assets/images/collections/camisa.png';
-import tenisOrigine from '@/assets/images/collections/tenis-origine.png';
-import fone from '@/assets/images/collections/fone.png';
-import iconCamisa from '@/assets/images/categories/icon-camisa.png';
-import iconCalca from '@/assets/images/categories/icon-calca.png';
-import iconBone from '@/assets/images/categories/icon-bone.png';
-import iconFones from '@/assets/images/categories/icon-fones.png';
-import iconTenis from '@/assets/images/categories/icon-tenis.png';
-import ofertaAirJordan from '@/assets/images/offers/oferta-air-jordan.png';
+import tenisNike from '@/assets/images/slider/tenis-nike.webp';
+import tenisKswis from '@/assets/images/slider/tenis-kswis.webp';
+import tenisAdidas from '@/assets/images/slider/tenis-adidas.webp';
+import tenisAirJordan from '@/assets/images/slider/tenis-air-jordan.webp';
+import camisa from '@/assets/images/collections/camisa.webp';
+import fone from '@/assets/images/collections/fone.webp';
+import iconCamisa from '@/assets/images/categories/icon-camisa.webp';
+import iconCalca from '@/assets/images/categories/icon-calca.webp';
+import iconBone from '@/assets/images/categories/icon-bone.webp';
+import iconFones from '@/assets/images/categories/icon-fones.webp';
+import iconTenis from '@/assets/images/categories/icon-tenis.webp';
+import ofertaAirJordan from '@/assets/images/offers/oferta-air-jordan.webp';
 
 export const sliderData = [
     {
@@ -65,11 +64,11 @@ export const collectionsData = [
         left: 10,
     },
     {
-        badge: "Até 23% OFF",
+        badge: "20% OFF",
         name: "Coleção Adidas",
         label: "Comprar",
         link: "/produtos?brand=adidas",
-        image: tenisOrigine,
+        image: tenisAdidas,
         width: 72,
         rotate: 325,
         top: 4.7,

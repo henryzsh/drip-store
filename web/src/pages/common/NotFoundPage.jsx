@@ -16,14 +16,15 @@ function NotFoundPage() {
 
                 <div className="text-8xl text-brand-primary font-bold mb-1">404</div>
 
-                <h2 className="text-4xl mt-0 mb-2">{notFound.title}</h2>
+                <h1 className="text-4xl mt-0 mb-2">{notFound.title}</h1>
                 <p className="mb-8 text-lg text-dark-gray-3">{notFound.description}</p>
 
-                <Link to={notFound.button.link} title={notFound.button.label} className="w-full xl:w-auto">
-                    <button className="w-full flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded border-2 border-brand-primary bg-brand-primary text-white hover:bg-brand-tertiary hover:border-brand-tertiary transition-colors duration-300 cursor-pointer">
-                        <ArrowLeft size={18} />
-                        {notFound.button.label}
-                    </button>
+                <Link
+                    to={notFound.button.link}
+                    className="w-full xl:w-auto flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded border-2 border-brand-primary bg-brand-primary text-white hover:bg-brand-tertiary hover:border-brand-tertiary transition-colors duration-300"
+                >
+                    <ArrowLeft size={18} />
+                    {notFound.button.label}
                 </Link>
             </Section>
         </Layout>

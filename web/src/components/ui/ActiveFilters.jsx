@@ -4,7 +4,7 @@ function ActiveFilters({ items, updateFilter }) {
   if (!items.length) return null
 
   return (
-    <div className="flex gap-2 mt-3 flex-wrap">
+    <div className="flex gap-2 mb-6 flex-wrap">
       {items.map(({ key, filterKey, label, value }) => (
         <div
           key={key}
@@ -12,6 +12,7 @@ function ActiveFilters({ items, updateFilter }) {
         >
           <span>{label}</span>
           <button
+            type="button"
             onClick={() => updateFilter(filterKey, value)}
             className="text-white cursor-pointer border-none bg-transparent text-lg leading-none"
             aria-label={`Remover filtro ${label}`}

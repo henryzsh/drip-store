@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Heart } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import { useWishlist } from '@/context/WishlistContext';
@@ -6,7 +6,6 @@ import { useWishlist } from '@/context/WishlistContext';
 function WishlistButton({ id, name, className = '' }) {
   const { ids, toggle } = useWishlist();
   const [confirming, setConfirming] = useState(false);
-  const buttonRef = useRef(null);
   const saved = ids.includes(id);
 
   const handleClick = () => {
@@ -14,15 +13,11 @@ function WishlistButton({ id, name, className = '' }) {
     if (!saved) setConfirming(true);
   }
 
-  const close = () => {
-    setConfirming(false);
-    buttonRef.current.focus();
-  }
+  const close = () => setConfirming(false);
 
   return (
     <>
       <button
-        ref={buttonRef}
         type="button"
         onClick={handleClick}
         aria-pressed={saved}

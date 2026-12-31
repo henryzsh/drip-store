@@ -1,35 +1,42 @@
-import { useEffect } from "react";
-import { createPortal } from "react-dom";
+import { useLayoutEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
-function Modal({ visible, onClose, label, children }) {
-  useEffect(() => {
-    if (!visible) return;
-    document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = '' }
-  }, [visible])
+function Dialog({ onClose, label, children }) {
+  const ref = useRef(null);
 
-  if (!visible) return null;
+  // no layout effect, close() roda antes de o dialog sair da tela e devolve o foco a quem abriu
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
+    return () => {
+      dialog.close();
+      document.body.style.overflow = '';
+    };
+  }, []);
 
-  // no body, porque um pai com transform prenderia o modal dentro dele
-  return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
+  return (
+    <dialog
+      ref={ref}
       aria-label={label}
-      className="fixed inset-0 z-50 bg-black/40"
-      onKeyDown={(e) => { if (e.key === 'Escape') onClose?.() }}
+      onCancel={(e) => { e.preventDefault(); onClose() }}
+      className="fixed inset-0 h-full max-h-none w-full max-w-none bg-black/40"
     >
       <div
         className="flex min-h-full items-center justify-center p-4"
-        onClick={(e) => { if (e.target === e.currentTarget) onClose?.() }}
+        onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
       >
         <div className="max-h-[90vh] overflow-y-auto rounded bg-white shadow-xl">
           {children}
         </div>
       </div>
-    </div>,
-    document.body
+    </dialog>
   );
+}
+
+function Modal({ visible, ...props }) {
+  // no body, para o clique no modal não chegar ao link do card
+  return visible ? createPortal(<Dialog {...props} />, document.body) : null;
 }
 
 export default Modal;

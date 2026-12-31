@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 
 function Submenu() {
   return (
-    <div className="w-83.5 rounded bg-white p-7.5">
+    <div className="rounded lg:w-83.5 bg-white p-7.5">
       <h3 className="text-lg font-bold leading-5.5 tracking-[0.75px] text-dark-gray-2">
         Meu Perfil
       </h3>

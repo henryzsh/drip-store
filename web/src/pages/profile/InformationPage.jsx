@@ -57,12 +57,12 @@ function EditForm({ user, onClose }) {
           <h3 className="my-1 text-dark-gray">Informações de Entrega</h3>
           <hr className="mb-3 border-light-gray-2" />
           <MaskedField {...masked('cep')} label="CEP" mask="00000-000" rules={{ required: 'O CEP é obrigatório.', validate: validateCep }} />
-          <TextField {...text('rua')} label="Endereço" />
-          <TextField {...text('numero')} label="Número" />
+          <TextField {...text('rua')} label="Endereço" rules={{ required: 'O endereço é obrigatório.' }} />
+          <TextField {...text('numero')} label="Número" rules={{ required: 'O número é obrigatório.' }} />
           <TextField {...text('complemento')} label="Complemento" />
-          <TextField {...text('bairro')} label="Bairro" />
-          <TextField {...text('cidade')} label="Cidade" />
-          <TextField {...text('estado')} label="Estado" />
+          <TextField {...text('bairro')} label="Bairro" rules={{ required: 'O bairro é obrigatório.' }} />
+          <TextField {...text('cidade')} label="Cidade" rules={{ required: 'A cidade é obrigatória.' }} />
+          <TextField {...text('estado')} label="Estado" rules={{ required: 'O estado é obrigatório.' }} />
         </div>
       </div>
 
@@ -112,9 +112,9 @@ function InformationPage() {
       <section className="mx-5 flex flex-col items-start justify-start rounded bg-white p-5 font-sans lg:min-h-116.5 xl:mr-25.25 xl:w-222.5">
 
         <div className="mt-1 flex w-full items-center justify-between">
-          <h4 className="text-sm font-bold leading-5.5 tracking-[0.75px] text-dark-gray-2">
+          <h1 className="text-sm font-bold leading-5.5 tracking-[0.75px] text-dark-gray-2">
             Minhas Informações
-          </h4>
+          </h1>
           <button
             type="button"
             className="mr-3 text-sm font-semibold cursor-pointer tracking-wide text-brand-primary underline underline-offset-[3px] transition-colors hover:text-brand-tertiary lg:mr-4"
@@ -127,24 +127,24 @@ function InformationPage() {
         <hr className="my-3 w-full border-light-gray-2" />
 
         <div className="w-full">
-          <h3 className="mb-2 text-base font-bold tracking-[0.75px] text-dark-gray-2">
+          <h2 className="mb-2 text-base font-bold tracking-[0.75px] text-dark-gray-2">
             Informações Pessoais
-          </h3>
+          </h2>
           <InfoList items={personalInfo} />
         </div>
 
         <hr className="my-3 w-full border-light-gray-2" />
 
         <div className="w-full">
-          <h3 className="mb-2 text-base font-bold tracking-[0.75px] text-dark-gray-2">
+          <h2 className="mb-2 text-base font-bold tracking-[0.75px] text-dark-gray-2">
             Informações de Entrega
-          </h3>
+          </h2>
           <InfoList items={deliveryInfo} />
         </div>
 
       </section>
 
-      <Modal visible={visible}>
+      <Modal visible={visible} onClose={close} label="Editar informações">
         <EditForm user={user} onClose={close} />
       </Modal>
     </div>

@@ -8,9 +8,11 @@ function PriceBlock({ title, originalPrice, finalPrice }) {
             </h3>
 
             <div className="flex items-center gap-4 lg:flex-col lg:gap-1">
-                <span className="text-light-gray-2 text-xs line-through lg:text-sm">
-                    {formatBRL(originalPrice)}
-                </span>
+                {originalPrice > finalPrice && (
+                    <span className="text-light-gray-2 text-xs line-through lg:text-sm">
+                        {formatBRL(originalPrice)}
+                    </span>
+                )}
                 <span className="text-dark-gray-2 ml-2 text-base font-bold">
                     {formatBRL(finalPrice)}
                 </span>

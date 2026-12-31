@@ -19,7 +19,7 @@ function ProductOptions({ title, options = [], shape = 'square', type = 'text', 
               aria-pressed={isSelected}
               aria-label={isColor ? `Cor ${option}` : undefined}
               onClick={() => onChange?.(option)}
-              className={`flex cursor-pointer items-center justify-center bg-white transition-shadow ${shapeClass} ${isColor ? colorRing : textRing} ${shape === 'circle' ? 'text-sm' : 'text-2xl'} text-dark-gray-2`}
+              className={`flex cursor-pointer items-center justify-center bg-white transition-shadow ${shapeClass} ${isColor ? colorRing : textRing} text-2xl text-dark-gray-2`}
               style={{
                 backgroundColor: isColor ? option : undefined,
                 borderRadius: shape === 'square' ? radius : undefined,

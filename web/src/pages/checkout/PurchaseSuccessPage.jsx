@@ -38,13 +38,13 @@ function PurchaseSummaryCard({ total }) {
 
 function PurchaseSuccessPage() {
     const { id } = useParams();
-    const { data: order, isPending } = useOrder(id);
+    const { data: order, isPending, error } = useOrder(id);
 
     if (!order) {
         return (
             <Layout>
                 <Section>
-                    <Notice>{isPending ? 'Carregando pedido…' : 'Pedido não encontrado.'}</Notice>
+                    <Notice>{isPending ? 'Carregando pedido…' : error.message}</Notice>
                 </Section>
             </Layout>
         );
@@ -73,7 +73,7 @@ function PurchaseSuccessPage() {
 
     return (
         <Layout>
-            <main className="bg-light-gray-3 flex flex-grow items-center justify-center">
+            <div className="bg-light-gray-3 flex flex-grow items-center justify-center">
                 <div className="mb-[30px] flex min-h-[1048px] w-full flex-col items-center justify-center gap-10">
                     <div className="mt-[30px] flex w-full max-w-[315px] flex-col justify-center rounded bg-white p-5 font-sans md:max-w-[700px] lg:max-w-[838px]">
                         <div className="flex flex-col items-center justify-center">
@@ -135,7 +135,7 @@ function PurchaseSuccessPage() {
                         </div>
                     </Link>
                 </div>
-            </main>
+            </div>
         </Layout>
 
     );

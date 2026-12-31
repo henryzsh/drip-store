@@ -53,7 +53,6 @@ function CvvHelp({ onClose }) {
       <h2 className="mb-4 text-lg font-bold text-dark-gray">Atenção</h2>
       <p className="text-sm leading-6 text-dark-gray-2">
         O número CVV é representado pelos três últimos dígitos no verso do seu cartão.
-        Em cartões American Express, o CVV é um número de 4 dígitos na frente do cartão.
       </p>
 
       <div className="mt-6 flex justify-end">
@@ -81,7 +80,7 @@ function CardFormModal({
 }) {
 
   return (
-    <Modal visible={open} onClose={onClose}>
+    <Modal visible={open} onClose={onClose} label="Adicionar cartão">
       <div className="flex w-78.75 max-h-[90vh] flex-col overflow-y-auto rounded bg-white px-5 pt-4 pb-5 shadow lg:w-175 lg:flex-row lg:gap-6 lg:px-4">
         <div className="flex-1">
           <h3 className="mt-1 text-dark-gray">Informações do cartão</h3>
@@ -126,7 +125,7 @@ function CardFormModal({
                 name="name"
                 required
                 autoComplete="cc-name"
-                pattern="^(?=.*[A-Za-z])[A-Za-z\s]+$"
+                pattern="[\p{L}\s.']+"
                 value={form.name}
                 onChange={onChange}
                 onFocus={onFocus}
@@ -157,7 +156,8 @@ function CardFormModal({
                     name="cvc"
                     required
                     autoComplete="cc-csc"
-                    pattern="^\d{3,4}$"
+                    pattern="\d{3}"
+                    maxLength={3}
                     value={form.cvc}
                     onChange={onChange}
                     onFocus={onFocus}
@@ -277,9 +277,9 @@ function PaymentMethodsPage() {
     <div className="w-full min-w-0 lg:flex-1 xl:w-auto xl:flex-none">
       <section className="mx-5 flex min-h-116.5 flex-col items-start justify-start rounded bg-white px-5 font-sans lg:py-5 xl:mr-25.25 xl:w-222.5">
         <div className="mt-1 flex w-full flex-col lg:flex-row lg:items-center lg:justify-between">
-          <h6 className="order-0 text-sm font-bold leading-5.5 tracking-[0.75px] text-dark-gray-2">
+          <h1 className="order-0 text-sm font-bold leading-5.5 tracking-[0.75px] text-dark-gray-2">
             Cartões cadastrados
-          </h6>
+          </h1>
 
           <button
             type="button"
@@ -315,6 +315,7 @@ function PaymentMethodsPage() {
 
       <Modal
         visible={isCvvHelpOpen}
+        label="Ajuda sobre CVV"
         onClose={() => setIsCvvHelpOpen(false)}
       >
         <CvvHelp onClose={() => setIsCvvHelpOpen(false)} />

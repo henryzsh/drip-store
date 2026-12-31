@@ -7,7 +7,7 @@ import { productFilters } from '@/data/productsData';
 import { useProducts } from '@/hooks/shop/useProducts';
 
 function CategoriesPage() {
-    const { products } = useProducts();
+    const { products, isPending, isError } = useProducts();
 
     const countProducts = (category) => {
         const total = products.filter(({ categories }) => categories.some(({ value }) => value === category)).length;
@@ -16,7 +16,7 @@ function CategoriesPage() {
 
     return (
         <Layout>
-            <Section title="Categorias" titleAlign="center">
+            <Section as="h1" title="Categorias" titleAlign="center">
                 <CategoryListing data={categoriesData} />
             </Section>
             <Section title="Todas as categorias">
@@ -28,7 +28,7 @@ function CategoriesPage() {
                                 className="flex items-center justify-between rounded bg-white p-5 text-dark-gray-2 transition-colors hover:text-brand-primary"
                             >
                                 <span className="font-bold">{text}</span>
-                                <span className="text-sm text-light-gray">{countProducts(value)}</span>
+                                <span className="text-sm text-light-gray">{!isPending && !isError && countProducts(value)}</span>
                             </Link>
                         </li>
                     ))}

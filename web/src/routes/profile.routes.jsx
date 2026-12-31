@@ -1,8 +1,11 @@
+import { lazy, Suspense } from "react";
 import ProfileLayout from "@/components/layouts/ProfileLayout";
 import RequireAuth from "@/components/auth/RequireAuth";
 import InformationPage from "@/pages/profile/InformationPage";
-import PaymentMethodsPage from "@/pages/profile/PaymentMethodsPage";
 import OrdersPage from "@/pages/profile/OrdersPage";
+
+// só esta página usa o desenho do cartão, que pesa mais que o resto do CSS
+const PaymentMethodsPage = lazy(() => import("@/pages/profile/PaymentMethodsPage"));
 
 const profileRoutes = [
     {
@@ -11,7 +14,7 @@ const profileRoutes = [
         children: [
             { index: true, element: <OrdersPage /> }, 
             { path: 'minhas-informacoes', element: <InformationPage /> },
-            { path: 'metodos-de-pagamentos', element: <PaymentMethodsPage /> },
+            { path: 'metodos-de-pagamentos', element: <Suspense><PaymentMethodsPage /></Suspense> },
         ]
     }
 ];

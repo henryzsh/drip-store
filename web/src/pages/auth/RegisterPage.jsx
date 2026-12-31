@@ -1,11 +1,10 @@
 import { useForm } from 'react-hook-form';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { FaGoogle, FaFacebookF } from 'react-icons/fa6';
 import AuthLayout from '@/components/layouts/AuthLayout';
-import Input from '@/components/form/Input';
-import Field from '@/components/form/Field';
-import pexelsMelvin from '@/assets/images/auth/pexels-melvin.png';
-import pexelsMelvin2 from '@/assets/images/auth/pexels-melvin-2.png';
+import { emailRule } from '@/utils/validation';
+import TextField from '@/components/form/TextField';
+import pexelsMelvin from '@/assets/images/auth/pexels-melvin.webp';
+import pexelsMelvin2 from '@/assets/images/auth/pexels-melvin-2.webp';
 
 function RegisterPage() {
   const { register, handleSubmit, formState: { errors } } = useForm();
@@ -20,7 +19,7 @@ function RegisterPage() {
 
   return (
     <AuthLayout>
-      <main className="flex justify-center pt-18 px-2 items-start xl:min-h-screen pb-18"
+      <div className="flex justify-center pt-18 px-2 items-start xl:min-h-screen pb-18"
         style={{
           background: 'linear-gradient(180deg, #BCBDF4 0%, #DADBFB 100%)',
         }}>
@@ -29,9 +28,9 @@ function RegisterPage() {
           <div className="w-full xl:w-120 shrink-0 bg-white rounded-none shadow-md p-8">
 
             <header className="flex flex-col mb-6">
-              <h2 className="text-dark-gray font-bold text-2xl lg:text-3xl mb-2">
+              <h1 className="text-dark-gray font-bold text-2xl lg:text-3xl mb-2">
                 Crie sua conta
-              </h2>
+              </h1>
               <p className="text-sm lg:text-base text-dark-gray-3">
                 Já possui uma conta? Entre{' '}
                 <Link
@@ -46,26 +45,20 @@ function RegisterPage() {
 
             <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
               <div className="flex flex-col gap-1">
-                <Field
-                  label="Email *"
-                  htmlFor="email"
-                  error={errors.email?.message}
-                >
-                  <Input
-                    id="email"
+                <TextField
+                    name="email"
+                    label="Email *"
                     type="email"
                     placeholder="Insira seu email"
                     autoComplete="email"
-                    {...register('email', {
-                      required: 'O email é obrigatório.',
-                      pattern: {
-                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                        message: 'O email é inválido.',
-                      },
-                      setValueAs: (v) => v.trim().toLowerCase(),
-                    })}
-                  />
-                </Field>
+                    register={register}
+                    error={errors.email}
+                    rules={{
+                        required: 'O email é obrigatório.',
+                        pattern: emailRule,
+                        setValueAs: (value) => value.trim().toLowerCase(),
+                    }}
+                />
               </div>
 
               <button
@@ -75,26 +68,6 @@ function RegisterPage() {
                 Criar Conta
               </button>
             </form>
-
-            <div className="w-full mt-6">
-              <div className="flex items-center gap-3 mb-4">
-                <hr className="flex-1 border-light-gray-2" />
-                <span className="text-sm text-light-gray">Ou faça login com</span>
-                <hr className="flex-1 border-light-gray-2" />
-              </div>
-
-              <div className="flex gap-3 justify-center">
-                <button className="flex items-center gap-2 px-5 py-2 border border-light-gray-2 rounded-lg text-sm font-medium text-dark-gray-2 hover:border-brand-primary hover:text-brand-primary transition-colors duration-200 cursor-pointer bg-white">
-                  <FaGoogle size={18} />
-                  Google
-                </button>
-                <button className="flex items-center gap-2 px-5 py-2 border border-light-gray-2 rounded-lg text-sm font-medium text-dark-gray-2 hover:border-brand-primary hover:text-brand-primary transition-colors duration-200 cursor-pointer bg-white">
-                  <FaFacebookF size={18} />
-                  Facebook
-                </button>
-              </div>
-            </div>
-
           </div>
 
           <div className="hidden xl:grid grid-cols-2 flex-1 items-start">
@@ -111,7 +84,7 @@ function RegisterPage() {
           </div>
 
         </div>
-      </main>
+      </div>
     </AuthLayout>
   );
 }

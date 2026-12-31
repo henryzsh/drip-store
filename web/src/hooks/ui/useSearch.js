@@ -37,7 +37,6 @@ export function useSearch() {
         const value = e.target.value;
         setQuery(value);
         setIsDropdownOpen(!!value);
-        if (!value) navigate('/produtos');
     }
 
     const handleSelectSuggestion = (value) => {
@@ -61,4 +60,3 @@ export function useSearch() {
         close,
     }
 }
-

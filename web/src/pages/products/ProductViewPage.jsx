@@ -11,7 +11,7 @@ import NotFoundPage from '@pages/common/NotFoundPage';
 function ProductViewPage() {
     const { id } = useParams();
     const { products, isPending, isError } = useProducts();
-    const product = products.find((item) => item.id === parseInt(id));
+    const product = products.find((item) => String(item.id) === id);
 
     if (isPending || isError) {
         return (

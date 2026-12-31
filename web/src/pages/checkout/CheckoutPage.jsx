@@ -31,7 +31,7 @@ function CheckoutPage() {
 
     return (
         <Layout>
-            <Section title="Finalizar Compra">
+            <Section as="h1" title="Finalizar Compra">
                 {cartItems.length ? (
                     <>
                         <div className="grid gap-5 md:grid-cols-[60.48%_37.74%] items-start">

@@ -17,15 +17,16 @@ function ProductPage() {
         sortOption,
         setSortOption,
         updateFilter,
-        buildFilterText,
         activeFilterItems
     } = useProductFilters()
 
     const total = filteredProducts.length
+    const search = activeFilterItems.map(({ label }) => label).join(' | ') || 'todos os produtos'
+    const title = isPending || isError ? 'Produtos' : `Resultados para ${search} — ${total} produto${total !== 1 ? 's' : ''}`
 
     return (
         <Layout>
-            <Section>
+            <Section as="h1" title={title}>
                 <div className="flex flex-col gap-6 lg:flex-row">
                     <aside className="flex w-full shrink-0 flex-col gap-4 lg:w-77">
                         <div className="flex items-end gap-3">
@@ -40,15 +41,7 @@ function ProductPage() {
                     </aside>
 
                     <div className="min-w-0 flex-1">
-                        <div className="mb-6 lg:min-h-23">
-                            <h2 className="text-base text-dark-gray-2">
-                                Resultados para {buildFilterText} —{' '}
-                                <span className="font-bold">
-                                    {total} produto{total !== 1 ? 's' : ''}
-                                </span>
-                            </h2>
-                            <ActiveFilters items={activeFilterItems} updateFilter={updateFilter} />
-                        </div>
+                        <ActiveFilters items={activeFilterItems} updateFilter={updateFilter} />
 
                         {total > 0 ? (
                             <ProductListing products={filteredProducts} columns={3} />

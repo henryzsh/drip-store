@@ -25,7 +25,7 @@ function OrdersPage() {
   return (
     <div className="min-w-78.75 xl:w-222.5 lg:min-h-143 lg:self-start rounded bg-white mb-5 mx-5 lg:mr-25.25 px-5 py-5 lg:py-6">
       <div className="flex md:justify-between lg:items-center mb-3 lg:mb-4">
-        <h2 className="text-sm leading-5.5 tracking-[0.75px] font-bold text-dark-gray-2">Meus Pedidos</h2>
+        <h1 className="text-sm leading-5.5 tracking-[0.75px] font-bold text-dark-gray-2">Meus Pedidos</h1>
         <span className="hidden md:flex text-sm leading-5.5 tracking-[0.25px] font-medium text-dark-gray-2">STATUS</span>
       </div>
       <div className="flex flex-col">
