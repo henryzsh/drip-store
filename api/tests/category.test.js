@@ -33,7 +33,11 @@ describe('GET /v1/category/search', () => {
     expect(res.body.data).toEqual([{ name: 'Shoes', slug: 'shoes' }, { name: 'Offers', slug: 'offers' }]);
   });
 
-  test.each(['limit=doze', 'limit=0', 'limit=-2', 'page=0', 'page=x', 'fields=senha', 'use_in_menu=talvez'])('400 com %s', async (q) => {
+  test('fields repetido não multiplica o trabalho', async () => {
+    expect((await api.get('/v1/category/search?limit=1&fields=name,name')).body.data).toEqual([{ name: 'Shoes' }]);
+  });
+
+  test.each(['limit=doze', 'limit=0', 'limit=-2', 'limit=1001', 'page=0', 'page=x', 'fields=senha', 'use_in_menu=talvez'])('400 com %s', async (q) => {
     expect((await api.get(`/v1/category/search?${q}`)).status).toBe(400);
   });
 });

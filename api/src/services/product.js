@@ -1,8 +1,11 @@
+const path = require('path');
 const { Op, fn, col, where: comparar } = require('sequelize');
 const { sequelize, Product, Category, ProductImage, ProductOption, ProductCategory } = require('../models');
 const { HttpError } = require('../middleware/errors');
 const { escolher, dadosParaAtualizar, buscarOu404, lerPaginacao, lerCampos } = require('./helpers');
 const arquivos = require('./image-files');
+
+const BASE_URL = process.env.BASE_URL || `http://localhost:${process.env.PORT || 3000}`;
 
 const CAMPOS = ['enabled', 'name', 'slug', 'use_in_menu', 'stock', 'description', 'price', 'price_with_discount'];
 const LISTAS = ['category_ids', 'images', 'options'];
@@ -14,10 +17,10 @@ const FILHOS = [
   { model: ProductOption, as: 'options', separate: true, order: [['id', 'ASC']] }
 ];
 
-const formatar = (produto, baseUrl) => ({
+const formatar = (produto) => ({
   ...escolher(produto, PUBLICOS),
   category_ids: produto.categories.map((c) => c.id).sort((a, b) => a - b),
-  images: produto.images.map((i) => ({ id: i.id, content: `${baseUrl}/${i.path}` })),
+  images: produto.images.map((i) => ({ id: i.id, content: `${BASE_URL}/${i.path}` })),
   options: produto.options.map((o) => ({
     ...escolher(o, ['id', 'title', 'shape', 'radius', 'type']),
     values: o.values.split(',')
@@ -33,7 +36,7 @@ async function montarFiltro(query, admin) {
   }
 
   if (query['price-range'] !== undefined) {
-    const [, min, max] = /^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/.exec(query['price-range']) || [];
+    const [, min, max] = /^(\d{1,8}(?:\.\d{1,2})?)-(\d{1,8}(?:\.\d{1,2})?)$/.exec(query['price-range']) || [];
     if (min === undefined || Number(min) > Number(max)) throw new HttpError(400, 'price-range deve ser como 100-200');
     filtros.push({ price: { [Op.between]: [Number(min), Number(max)] } });
   }
@@ -44,7 +47,9 @@ async function montarFiltro(query, admin) {
     filtros.push({ id: ligacoes.map((l) => l.product_id) });
   }
 
-  for (const chave of Object.keys(query).filter((c) => c.startsWith('option'))) {
+  const opcoesPedidas = Object.keys(query).filter((c) => c.startsWith('option'));
+  if (opcoesPedidas.length > 10) throw new HttpError(400, 'Use no máximo 10 filtros option');
+  for (const chave of opcoesPedidas) {
     const [, opcao] = /^option\[(.+)\]$/.exec(chave) || [];
     if (!opcao) throw new HttpError(400, 'option deve ser como option[45]=GG,PP ou option[Tamanho]=GG,PP');
     const opcoes = await ProductOption.findAll({
@@ -59,7 +64,7 @@ async function montarFiltro(query, admin) {
   return { [Op.and]: filtros };
 }
 
-async function listar(query, baseUrl, admin) {
+async function listar(query, admin) {
   const { limit, page, consulta } = lerPaginacao(query);
   const campos = lerCampos(query.fields, PUBLICOS);
   const { rows, count } = await Product.findAndCountAll({
@@ -69,13 +74,22 @@ async function listar(query, baseUrl, admin) {
     order: [['id', 'ASC']],
     ...consulta
   });
-  return { data: rows.map((p) => escolher(formatar(p, baseUrl), campos)), total: count, limit, page };
+  return { data: rows.map((p) => escolher(formatar(p), campos)), total: count, limit, page };
 }
 
-async function buscar(id, baseUrl, admin) {
+async function buscar(id, admin) {
   const produto = await buscarOu404(Product, id, { include: FILHOS });
   if (!produto.enabled && !admin) throw new HttpError(404, 'Recurso não encontrado');
-  return formatar(produto, baseUrl);
+  return formatar(produto);
+}
+
+async function buscarImagem(nome, admin) {
+  const imagem = await ProductImage.findOne({
+    where: { path: `uploads/${nome}` },
+    include: [{ model: Product, as: 'product', attributes: ['enabled'] }]
+  });
+  if (!imagem || (!imagem.product.enabled && !admin)) throw new HttpError(404, 'Recurso não encontrado');
+  return path.basename(imagem.path);
 }
 
 function validarListas(corpo) {
@@ -178,4 +192,4 @@ async function apagar(id) {
   await arquivos.apagar(produto.images.map((i) => i.path));
 }
 
-module.exports = { listar, buscar, criar, atualizar, apagar };
+module.exports = { listar, buscar, buscarImagem, criar, atualizar, apagar };

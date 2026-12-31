@@ -6,19 +6,24 @@ const { escolher, dadosParaAtualizar, buscarOu404 } = require('./helpers');
 
 const CAMPOS = ['firstname', 'surname', 'email'];
 const PUBLICOS = ['id', ...CAMPOS];
+// Comparado quando o email não existe, para o tempo de resposta não revelar quem tem conta.
+const HASH_FALSO = bcrypt.hashSync('ninguém', 10);
 
-async function criar(corpo) {
-  const { password, confirmPassword } = corpo;
+function validarSenha({ password, confirmPassword }) {
   // O bcrypt ignora tudo depois de 72 bytes.
   if (typeof password !== 'string' || password.length < 6 || Buffer.byteLength(password) > 72) {
     throw new HttpError(400, 'A senha deve ter de 6 a 72 caracteres');
   }
   if (password !== confirmPassword) throw new HttpError(400, 'As senhas não são iguais');
-  return escolher(await User.create({ ...escolher(corpo, CAMPOS), password }), PUBLICOS);
+}
+
+async function criar(corpo) {
+  validarSenha(corpo);
+  return escolher(await User.create(escolher(corpo, [...CAMPOS, 'password'])), PUBLICOS);
 }
 
 async function buscarPropria(id, userId) {
-  const user = await buscarOu404(User, id);
+  const user = await buscarOu404(User.scope('withPassword'), id);
   if (user.id !== userId) throw new HttpError(403, 'Você só pode acessar a sua própria conta');
   return user;
 }
@@ -27,7 +32,18 @@ const buscar = async (id, userId) => escolher(await buscarPropria(id, userId), P
 
 async function atualizar(id, userId, corpo) {
   const user = await buscarPropria(id, userId);
-  await user.update(dadosParaAtualizar(corpo, CAMPOS));
+  const dados = dadosParaAtualizar(corpo, [...CAMPOS, 'password']);
+  const trocaSenha = dados.password !== undefined;
+  if (trocaSenha || (dados.email !== undefined && dados.email !== user.email)) {
+    if (typeof corpo.currentPassword !== 'string' || !(await bcrypt.compare(corpo.currentPassword, user.password))) {
+      throw new HttpError(400, 'Informe a senha atual em currentPassword');
+    }
+  }
+  if (trocaSenha) {
+    validarSenha(corpo);
+    dados.token_version = user.token_version + 1;
+  }
+  await user.update(dados);
 }
 
 const apagar = async (id, userId) => (await buscarPropria(id, userId)).destroy();
@@ -35,8 +51,9 @@ const apagar = async (id, userId) => (await buscarPropria(id, userId)).destroy()
 async function gerarToken({ email, password }) {
   if (typeof email !== 'string' || typeof password !== 'string') throw new HttpError(400, 'Informe email e password');
   const user = await User.scope('withPassword').findOne({ where: { email } });
-  if (!user || !(await bcrypt.compare(password, user.password))) throw new HttpError(400, 'Email ou senha incorretos');
-  return jwt.sign({ id: user.id }, process.env.KEY_TOKEN, { expiresIn: '1h' });
+  const confere = await bcrypt.compare(password, user ? user.password : HASH_FALSO);
+  if (!user || !confere) throw new HttpError(400, 'Email ou senha incorretos');
+  return jwt.sign({ id: user.id, v: user.token_version }, process.env.KEY_TOKEN, { expiresIn: '1h' });
 }
 
 module.exports = { buscar, criar, atualizar, apagar, gerarToken };

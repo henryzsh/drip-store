@@ -75,6 +75,13 @@ describe('POST /v1/user/token', () => {
     expect(senha.body).toEqual(email.body);
   });
 
+  test('email inexistente também gasta o tempo do bcrypt', async () => {
+    const comparar = jest.spyOn(require('bcrypt'), 'compare');
+    await api.post('/v1/user/token').send({ email: 'ninguem@mail.com', password: 'errada' });
+    expect(comparar).toHaveBeenCalledTimes(1);
+    comparar.mockRestore();
+  });
+
   test('400 sem os campos', async () => {
     expect((await api.post('/v1/user/token').send({})).status).toBe(400);
   });
@@ -107,10 +114,31 @@ describe('PUT /v1/user/:id', () => {
     expect((await api.get(`/v1/user/${u.id}`).set(u.auth)).body.firstname).toBe('Nova');
   });
 
+  test('trocar email ou senha exige a senha atual', async () => {
+    const u = await criarUsuario();
+    const mudar = async (corpo) => (await api.put(`/v1/user/${u.id}`).set(u.auth).send(corpo)).status;
+    expect(await mudar({ email: 'novo-email@mail.com' })).toBe(400);
+    expect(await mudar({ email: 'novo-email@mail.com', currentPassword: 'errada' })).toBe(400);
+    expect(await mudar({ password: 'nova-senha', confirmPassword: 'nova-senha' })).toBe(400);
+    expect(await mudar({ password: 'nova-senha', confirmPassword: 'outra', currentPassword: u.password })).toBe(400);
+    expect(await mudar({ email: 'novo-email@mail.com', currentPassword: u.password })).toBe(204);
+    expect((await api.get(`/v1/user/${u.id}`).set(u.auth)).body.email).toBe('novo-email@mail.com');
+  });
+
+  test('trocar a senha derruba os tokens antigos', async () => {
+    const u = await criarUsuario();
+    const res = await api.put(`/v1/user/${u.id}`).set(u.auth).send({ password: 'nova-senha', confirmPassword: 'nova-senha', currentPassword: u.password });
+    expect(res.status).toBe(204);
+    expect((await api.get(`/v1/user/${u.id}`).set(u.auth)).status).toBe(401);
+    expect((await api.post('/v1/user/token').send({ email: u.email, password: u.password })).status).toBe(400);
+    const { token } = (await api.post('/v1/user/token').send({ email: u.email, password: 'nova-senha' })).body;
+    expect((await api.get(`/v1/user/${u.id}`).set('Authorization', `Bearer ${token}`)).status).toBe(200);
+  });
+
   test('400 com corpo vazio e com email inválido', async () => {
     const u = await criarUsuario();
     expect((await api.put(`/v1/user/${u.id}`).set(u.auth).send({})).status).toBe(400);
-    expect((await api.put(`/v1/user/${u.id}`).set(u.auth).send({ email: 'x' })).status).toBe(400);
+    expect((await api.put(`/v1/user/${u.id}`).set(u.auth).send({ email: 'x', currentPassword: u.password })).status).toBe(400);
   });
 
   test('404 quando não existe', async () => {

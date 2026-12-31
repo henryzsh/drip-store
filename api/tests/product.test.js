@@ -83,6 +83,12 @@ describe('POST e GET /v1/product/:id', () => {
     expect([await Product.count(), arquivos().length]).toEqual(antes);
   });
 
+  test('o endereço da imagem não segue o cabeçalho Host', async () => {
+    const p = await criar();
+    const res = await api.get(`/v1/product/${p.id}`).set('Host', 'evil.com');
+    expect(res.body.images).toEqual(p.images);
+  });
+
   test('aceita imagem maior que o limite das outras rotas', async () => {
     const grande = Buffer.concat([Buffer.from(PNG, 'base64'), Buffer.alloc(200000)]).toString('base64');
     expect((await criar({ images: [{ content: grande }] })).images).toHaveLength(1);
@@ -113,7 +119,7 @@ describe('PUT /v1/product/:id', () => {
         { type: 'image/png', content: PNG },
         { id: apagada.id, deleted: true },
         { id: trocada.id, content: JPG },
-        { id: mantida.id, content: mantida.content.replace('127.0.0.1', 'localhost') }
+        { id: mantida.id, content: mantida.content.replace('localhost', '127.0.0.1') }
       ],
       options: [
         { id: p.options[0].id, deleted: true },
@@ -242,6 +248,9 @@ describe('GET /v1/product/search', () => {
       expect((await api.get('/v1/product/search?match=Oculto').set(quem)).body.total).toBe(0);
       expect((await api.get(`/v1/product/${oculto.id}`).set(quem)).status).toBe(404);
     }
+    const imagem = new URL(oculto.images[0].content).pathname;
+    expect((await api.get(imagem)).status).toBe(404);
+    expect((await api.get(imagem).set(auth)).status).toBe(200);
     expect((await api.get('/v1/product/search?match=Oculto').set(auth)).body.total).toBe(1);
     expect((await api.get(`/v1/product/${oculto.id}`).set(auth)).status).toBe(200);
     await api.delete(`/v1/product/${oculto.id}`).set(auth);
@@ -251,7 +260,7 @@ describe('GET /v1/product/search', () => {
     expect((await busca('fields=name,images,price&limit=1')).data).toEqual([{ name: a.name, images: a.images, price: 100 }]);
   });
 
-  test.each(['limit=doze', 'page=0', 'fields=senha', 'category_ids=a', 'price-range=100', 'price-range=200-100', 'option[]=a', 'option=a'])('400 com %s', async (q) => {
+  test.each(['limit=doze', 'page=0', 'fields=senha', 'category_ids=a', 'price-range=100', 'price-range=200-100', `price-range=0-${'9'.repeat(400)}`, Array.from({ length: 11 }, (_, i) => `option[${i + 1}]=a`).join('&'), 'option[]=a', 'option=a'])('400 com %s', async (q) => {
     expect((await api.get(`/v1/product/search?${q}`)).status).toBe(400);
   });
 });

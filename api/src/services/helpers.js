@@ -15,9 +15,12 @@ async function buscarOu404(model, id, opcoes) {
   return registro;
 }
 
+// Teto por busca, inclusive no limit=-1, para um pedido só não derrubar a API.
+const MAXIMO = 1000;
+
 function lerPaginacao({ limit = '12', page = '1' }) {
-  if (limit === '-1') return { limit: -1, page: 1, consulta: {} };
-  if (!/^[1-9]\d{0,8}$/.test(limit)) throw new HttpError(400, 'limit deve ser -1 ou um número maior que zero');
+  if (limit === '-1') return { limit: -1, page: 1, consulta: { limit: MAXIMO } };
+  if (!/^[1-9]\d{0,3}$/.test(limit) || Number(limit) > MAXIMO) throw new HttpError(400, `limit deve ser -1 ou de 1 a ${MAXIMO}`);
   if (!/^[1-9]\d{0,8}$/.test(page)) throw new HttpError(400, 'page deve ser um número maior que zero');
   const [l, p] = [Number(limit), Number(page)];
   return { limit: l, page: p, consulta: { limit: l, offset: l * (p - 1) } };
@@ -25,7 +28,7 @@ function lerPaginacao({ limit = '12', page = '1' }) {
 
 function lerCampos(fields, permitidos) {
   if (fields === undefined) return permitidos;
-  const campos = fields.split(',');
+  const campos = [...new Set(fields.split(','))];
   if (!campos.every((c) => permitidos.includes(c))) throw new HttpError(400, `fields aceita: ${permitidos.join(', ')}`);
   return campos;
 }

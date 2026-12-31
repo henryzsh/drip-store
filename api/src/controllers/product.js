@@ -1,16 +1,23 @@
 const service = require('../services/product');
-
-const baseUrl = (req) => `${req.protocol}://${req.get('host')}`;
+const { UPLOAD_DIR } = require('../config/uploads');
+const { HttpError } = require('../middleware/errors');
 
 const ehAdmin = (req) => Boolean(req.user?.is_admin);
 
-const listar = async (req, res) => res.json(await service.listar(req.query, baseUrl(req), ehAdmin(req)));
+const listar = async (req, res) => res.json(await service.listar(req.query, ehAdmin(req)));
 
-const buscar = async (req, res) => res.json(await service.buscar(req.params.id, baseUrl(req), ehAdmin(req)));
+const buscar = async (req, res) => res.json(await service.buscar(req.params.id, ehAdmin(req)));
+
+const buscarImagem = async (req, res, next) => {
+  const nome = await service.buscarImagem(req.params.nome, ehAdmin(req));
+  res.sendFile(nome, { root: UPLOAD_DIR }, (erro) => {
+    if (erro && !res.headersSent) next(new HttpError(404, 'Recurso não encontrado'));
+  });
+};
 
 const criar = async (req, res) => {
   const { id } = await service.criar(req.body);
-  res.status(201).json(await service.buscar(id, baseUrl(req), true));
+  res.status(201).json(await service.buscar(id, true));
 };
 
 const atualizar = async (req, res) => {
@@ -23,4 +30,4 @@ const apagar = async (req, res) => {
   res.status(204).end();
 };
 
-module.exports = { listar, buscar, criar, atualizar, apagar };
+module.exports = { listar, buscar, buscarImagem, criar, atualizar, apagar };

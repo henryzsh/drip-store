@@ -13,7 +13,8 @@ const User = sequelize.define('User', {
     validate: { isEmail: { msg: 'Email inválido' }, len: [1, 255] }
   },
   password: { type: DataTypes.STRING, allowNull: false },
-  is_admin: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false }
+  is_admin: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+  token_version: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 }
 }, {
   tableName: 'users',
   timestamps: true,

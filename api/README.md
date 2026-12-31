@@ -47,9 +47,21 @@ Os testes criam bancos próprios (`drip_store_test_*`) e não mexem no de desenv
 | POST | `/v1/product` | sim, administrador |
 | PUT, DELETE | `/v1/product/:id` | sim, administrador |
 
-O token vai no cabeçalho `Authorization: Bearer <token>` e vale por 1 hora. Produto desabilitado só aparece para o administrador, e o login bloqueia por 15 minutos depois de 10 erros, assim como o cadastro depois de 10 contas criadas do mesmo endereço.
+O token vai no cabeçalho `Authorization: Bearer <token>` e vale por 1 hora. Trocar a senha derruba os tokens antigos.
+
+- Para trocar email ou senha em `PUT /v1/user/:id`, envie também a senha atual em `currentPassword`. Senha nova vai em `password` e `confirmPassword`.
+- Produto desabilitado, e as imagens dele, só aparecem para o administrador.
+- Há limite de tentativas por visitante: 10 erros de login, 20 cadastros e 20 edições de conta a cada 15 minutos, e 100 buscas por minuto.
+- Cada busca devolve no máximo 1000 itens, inclusive com `limit=-1`.
 
 Para filtrar por opção, use o id (`option[45]=GG,PP`) ou o nome, que vale para todos os produtos (`option[Tamanho]=GG,PP`).
+
+## Antes de hospedar
+
+- Crie um usuário do MySQL só para o banco da loja, com senha forte. O `root/root` serve só para o seu computador.
+- Gere um `KEY_TOKEN` novo.
+- Coloque em `BASE_URL` o endereço público da API, com `https`.
+- Coloque em `TRUST_PROXY` o número de proxies da hospedagem.
 
 ## Colaboradores
 Desenvolvedores responsáveis pelo projeto:

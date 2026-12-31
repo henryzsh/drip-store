@@ -11,7 +11,7 @@ const autenticar = assincrono(async (req, res, next) => {
     dados = null;
   }
   req.user = dados && (await User.findByPk(dados.id));
-  if (!req.user) throw new HttpError(401, 'Token ausente ou inválido');
+  if (!req.user || req.user.token_version !== dados.v) throw new HttpError(401, 'Token ausente ou inválido');
   next();
 });
 
