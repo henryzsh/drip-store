@@ -29,3 +29,11 @@ test('bloqueia mais de 100 buscas por minuto', async () => {
   for (let i = 0; i < 100; i++) expect(await buscar()).toBe(200);
   expect(await buscar()).toBe(429);
 });
+
+test('bloqueia pedidos da mesma conta depois de 20 tentativas', async () => {
+  const [ana, bia] = [await criarUsuario(), await criarUsuario()];
+  const pedir = async ({ auth }) => (await api.post('/v1/order').set(auth).send({})).status;
+  for (let i = 0; i < 20; i++) expect(await pedir(ana)).toBe(400);
+  expect(await pedir(ana)).toBe(429);
+  expect(await pedir(bia)).toBe(400);
+});

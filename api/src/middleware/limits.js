@@ -10,5 +10,6 @@ module.exports = {
   limitarLogin: limitar(15, 10, { skipSuccessfulRequests: true }),
   limitarCadastro: limitar(15, 20),
   limitarEdicaoDeConta: limitar(15, 20),
+  limitarPedido: limitar(15, 20, { keyGenerator: (req) => String(req.user.id) }),
   limitarBusca: limitar(1, 100)
 };

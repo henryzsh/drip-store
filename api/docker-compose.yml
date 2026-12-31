@@ -8,5 +8,9 @@ services:
       - "127.0.0.1:3306:3306"
     volumes:
       - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: mysqladmin ping -h 127.0.0.1 -uroot -proot
+      interval: 3s
+      retries: 40
 volumes:
   mysql-data:

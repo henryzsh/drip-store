@@ -9,8 +9,9 @@
     "admin": "node scripts/tornar-admin.js",
     "seed": "node scripts/preencher-banco.js"
   },
-  "keywords": [],
-  "author": "",
+  "engines": {
+    "node": ">=22"
+  },
   "license": "ISC",
   "description": "API da Drip Store",
   "dependencies": {

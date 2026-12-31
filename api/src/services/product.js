@@ -99,7 +99,9 @@ function validarListas(corpo) {
   for (const nome of LISTAS) {
     if (corpo[nome] !== undefined && !Array.isArray(corpo[nome])) throw new HttpError(400, `${nome} deve ser uma lista`);
   }
-  if (!(corpo.category_ids || []).every(Number.isInteger)) throw new HttpError(400, 'category_ids deve ter só números');
+  if (!(corpo.category_ids || []).every((id) => Number.isInteger(id) && id > 0 && id <= 2147483647)) {
+    throw new HttpError(400, 'category_ids deve ter só ids de categoria');
+  }
   for (const nome of LISTAS) {
     if ((corpo[nome] || []).length > 100) throw new HttpError(400, `${nome} aceita no máximo 100 itens`);
   }

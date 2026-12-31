@@ -1,4 +1,5 @@
 const { api, criarUsuario } = require('./ajuda');
+const { Order } = require('../src/models');
 
 const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
 
@@ -8,11 +9,12 @@ let tenis;
 let camisa;
 let n = 0;
 
+const OPCOES = [{ title: 'Tamanho', values: ['40', '41'] }, { title: 'Cor', type: 'color', values: ['#000'] }];
+
 const criarProduto = async (troca) =>
   (await api.post('/v1/product').set(admin).send({
     enabled: true, name: 'Produto', slug: `produto-${++n}`, stock: 10, price: 250, price_with_discount: 200,
     images: [{ content: PNG }],
-    options: [{ title: 'Tamanho', values: ['40', '41'] }, { title: 'Cor', type: 'color', values: ['#000'] }],
     ...troca
   })).body;
 
@@ -28,9 +30,12 @@ const estoque = async (id) => (await api.get(`/v1/product/${id}`)).body.stock;
 
 beforeAll(async () => {
   admin = (await criarUsuario({ admin: true })).auth;
-  cliente = (await criarUsuario()).auth;
-  tenis = await criarProduto({ name: 'Tênis' });
+  tenis = await criarProduto({ name: 'Tênis', options: OPCOES });
   camisa = await criarProduto({ name: 'Camisa', price: 180, price_with_discount: 126 });
+});
+
+beforeEach(async () => {
+  cliente = (await criarUsuario()).auth;
 });
 
 test('calcula o total com os preços do banco e o cupom, e baixa o estoque', async () => {
@@ -54,7 +59,7 @@ test('desconto zero quer dizer sem desconto', async () => {
 
 test('nunca guarda o número inteiro nem o CVV do cartão', async () => {
   const payment = { method: 'credit', holder: 'ANA', last4: '4242', number: '4242424242424242', cvv: '123' };
-  const item = [{ product_id: tenis.id, quantity: 1 }];
+  const item = [{ product_id: camisa.id, quantity: 1 }];
   expect((await comprar(pedido(item, { payment }))).body.payment).toEqual({ method: 'credit', holder: 'ANA', last4: '4242' });
   expect((await comprar(pedido(item, { payment: { ...payment, last4: '4242424242424242' } }))).status).toBe(400);
 });
@@ -89,7 +94,7 @@ test('duas compras ao mesmo tempo não vendem a mesma unidade', async () => {
 
 test('cada pessoa só vê os próprios pedidos', async () => {
   expect((await api.get('/v1/order')).status).toBe(401);
-  const { id } = (await comprar(pedido([{ product_id: tenis.id, quantity: 1 }]))).body;
+  const { id } = (await comprar(pedido([{ product_id: camisa.id, quantity: 1 }]))).body;
   expect((await api.get('/v1/order').set(cliente)).body.data[0].id).toBe(id);
   const outra = (await criarUsuario()).auth;
   expect((await api.get('/v1/order').set(outra)).body).toEqual({ data: [], total: 0 });
@@ -108,4 +113,45 @@ test('a conta guarda CPF, telefone e endereço', async () => {
   const { id, auth } = await criarUsuario();
   expect((await api.put(`/v1/user/${id}`).set(auth).send({ cpf: '123.456.789-00', city: 'Natal' })).status).toBe(204);
   expect((await api.get(`/v1/user/${id}`).set(auth)).body).toMatchObject({ cpf: '123.456.789-00', city: 'Natal' });
+});
+
+test('size e color precisam ser opções do produto, cada um do seu tipo', async () => {
+  const { id } = await criarProduto({ options: OPCOES });
+  const tentar = async (escolha) => (await comprar(pedido([{ product_id: id, quantity: 1, ...escolha }]))).status;
+  for (const escolha of [
+    {}, { size: '40' }, { color: '#000' }, { size: '#000', color: '40' }, { size: { toString: 1 }, color: '#000' }, { size: '40,41', color: '#000' }
+  ]) {
+    expect(await tentar(escolha)).toBe(400);
+  }
+  expect(await estoque(id)).toBe(10);
+  expect(await tentar({ size: '40', color: '#000' })).toBe(201);
+});
+
+test('responde 400, e não 500, com cupom que não é texto ou total alto demais', async () => {
+  const { id } = await criarProduto({ price: 99999999.99, price_with_discount: 0 });
+  expect((await comprar(pedido([{ product_id: camisa.id, quantity: 1 }], { coupon: { toString: 1 } }))).status).toBe(400);
+  expect((await comprar(pedido([{ product_id: id, quantity: 2 }]))).status).toBe(400);
+  expect((await comprar(pedido([{ product_id: id, quantity: 1 }]))).status).toBe(201);
+});
+
+test('cada item vai até 10 unidades', async () => {
+  const { id } = await criarProduto({ stock: 100 });
+  expect((await comprar(pedido([{ product_id: id, quantity: 11 }]))).status).toBe(400);
+  expect(await estoque(id)).toBe(100);
+});
+
+test('a lista traz os 100 pedidos mais novos e o total de verdade', async () => {
+  const { id, auth } = await criarUsuario();
+  const base = { user_id: id, subtotal: 1, discount: 0, freight: 0, total: 1, customer: {}, delivery: {}, payment: {} };
+  await Order.bulkCreate(Array.from({ length: 101 }, () => base));
+  const { data, total } = (await api.get('/v1/order').set(auth)).body;
+  expect([data.length, total]).toEqual([100, 101]);
+  expect(data[0].id).toBeGreaterThan(data[99].id);
+});
+
+test('apagar a conta que tem pedidos funciona', async () => {
+  const { id, auth } = await criarUsuario();
+  expect((await comprar(pedido([{ product_id: camisa.id, quantity: 1 }]), auth)).status).toBe(201);
+  expect((await api.delete(`/v1/user/${id}`).set(auth)).status).toBe(204);
+  expect(await Order.count({ where: { user_id: id } })).toBe(0);
 });

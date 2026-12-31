@@ -269,3 +269,9 @@ describe('GET /v1/product/search', () => {
     expect((await api.get(`/v1/product/search?${q}`)).status).toBe(400);
   });
 });
+
+test('400 com id de categoria fora do limite do banco', async () => {
+  const { auth } = await criarUsuario({ admin: true });
+  const corpo = { name: 'X', slug: 'categoria-fora', price: 1, price_with_discount: 0, category_ids: [3000000000] };
+  expect((await api.post('/v1/product').set(auth).send(corpo)).status).toBe(400);
+});
