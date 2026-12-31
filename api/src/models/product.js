@@ -15,10 +15,10 @@ const preco = (campo) => ({
 
 module.exports = sequelize.define('Product', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-  enabled: { type: DataTypes.BOOLEAN, defaultValue: false, validate: { isIn: [[true, false]] } },
+  enabled: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false, validate: { isIn: [[true, false]] } },
   name: { type: DataTypes.STRING, allowNull: false, validate: { notEmpty: true, len: [1, 255] } },
   slug: slug('products_slug'),
-  use_in_menu: { type: DataTypes.BOOLEAN, defaultValue: false, validate: { isIn: [[true, false]] } },
+  use_in_menu: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false, validate: { isIn: [[true, false]] } },
   stock: { type: DataTypes.INTEGER, defaultValue: 0, validate: { isInt: true, min: 0, max: 2147483647 } },
   description: { type: DataTypes.STRING(1000), validate: { len: [0, 1000] } },
   price: preco('price'),

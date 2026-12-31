@@ -53,7 +53,7 @@ async function gerarToken({ email, password }) {
   const user = await User.scope('withPassword').findOne({ where: { email } });
   const confere = await bcrypt.compare(password, user ? user.password : HASH_FALSO);
   if (!user || !confere) throw new HttpError(400, 'Email ou senha incorretos');
-  return jwt.sign({ id: user.id, v: user.token_version }, process.env.KEY_TOKEN, { expiresIn: '1h' });
+  return jwt.sign({ id: user.id, v: user.token_version }, process.env.KEY_TOKEN, { algorithm: 'HS256', expiresIn: '1h' });
 }
 
 module.exports = { buscar, criar, atualizar, apagar, gerarToken };

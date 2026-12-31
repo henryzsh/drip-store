@@ -20,7 +20,7 @@ app.use(cors());
 app.get('/', (req, res) => res.json({ message: 'Bem-vindo' }));
 app.get('/uploads/:nome', autenticarSeHouver, assincrono(buscarImagem));
 app.use('/v1/user', express.json(), require('./routes/user'));
-app.use('/v1/category', express.json(), require('./routes/category'));
+app.use('/v1/category', require('./routes/category'));
 app.use('/v1/product', require('./routes/product'));
 
 app.use((req, res, next) => next(new HttpError(404, 'Recurso não encontrado')));
