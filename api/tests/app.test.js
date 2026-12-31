@@ -6,3 +6,10 @@ test('manda cabeçalhos de proteção e não anuncia o Express', async () => {
   expect(headers['cross-origin-resource-policy']).toBe('cross-origin');
   expect(headers).not.toHaveProperty('x-powered-by');
 });
+
+test('recusa corpo anônimo grande sem fazer o parse', async () => {
+  const grande = { lixo: 'a'.repeat(200000) };
+  expect((await api.post('/v1/category').send(grande)).status).toBe(401);
+  expect((await api.post('/v1/product').send(grande)).status).toBe(401);
+  expect((await api.post('/v1/order').send(grande)).status).toBe(401);
+});

@@ -54,7 +54,8 @@ test.each([
   ['sem slug', { name: 'X' }],
   ['slug repetido', { name: 'X', slug: 'shoes' }],
   ['slug inválido', { name: 'X', slug: 'Com Espaço' }],
-  ['use_in_menu que não é booleano', { name: 'X', slug: 'x', use_in_menu: 'talvez' }]
+  ['use_in_menu que não é booleano', { name: 'X', slug: 'x', use_in_menu: 'talvez' }],
+  ['use_in_menu null', { name: 'X', slug: 'x', use_in_menu: null }]
 ])('POST 400 %s', async (_, corpo) => {
   expect((await api.post('/v1/category').set(auth).send(corpo)).status).toBe(400);
 });

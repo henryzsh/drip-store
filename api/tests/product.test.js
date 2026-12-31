@@ -70,6 +70,11 @@ describe('POST e GET /v1/product/:id', () => {
     ['estoque negativo', { stock: -1 }],
     ['enabled inválido', { enabled: 'talvez' }],
     ['categoria inexistente', { category_ids: [999999] }],
+    ['opções demais', { options: Array.from({ length: 101 }, () => ({ title: 'T', values: ['a'] })) }],
+    ['imagens demais', { images: Array.from({ length: 101 }, () => ({ content: PNG })) }],
+    ['categorias demais', { category_ids: Array.from({ length: 101 }, (_, i) => i + 1) }],
+    ['enabled null', { enabled: null }],
+    ['use_in_menu null', { use_in_menu: null }],
     ['category_ids que não é lista', { category_ids: 'x' }],
     ['imagem que não é imagem', { images: [{ type: 'image/png', content: 'base64 da imagem 1' }] }],
     ['images com item nulo', { images: [null] }],
@@ -260,7 +265,7 @@ describe('GET /v1/product/search', () => {
     expect((await busca('fields=name,images,price&limit=1')).data).toEqual([{ name: a.name, images: a.images, price: 100 }]);
   });
 
-  test.each(['limit=doze', 'page=0', 'fields=senha', 'category_ids=a', 'price-range=100', 'price-range=200-100', `price-range=0-${'9'.repeat(400)}`, Array.from({ length: 11 }, (_, i) => `option[${i + 1}]=a`).join('&'), 'option[]=a', 'option=a'])('400 com %s', async (q) => {
+  test.each(['limit=doze', 'page=0', 'fields=senha', 'category_ids=a', 'price-range=100', 'price-range=200-100', 'page=9999999', `price-range=0-${'9'.repeat(400)}`, Array.from({ length: 11 }, (_, i) => `option[${i + 1}]=a`).join('&'), 'option[]=a', 'option=a'])('400 com %s', async (q) => {
     expect((await api.get(`/v1/product/search?${q}`)).status).toBe(400);
   });
 });

@@ -62,7 +62,8 @@ O token vai no cabeçalho `Authorization: Bearer <token>` e vale por 1 hora. Tro
 - O total do pedido sai dos preços do banco, nunca do que o site envia. Do cartão, a API aceita só o titular e os 4 últimos dígitos.
 - `price_with_discount` igual a `price`, ou zero, quer dizer sem desconto.
 - Há limite de tentativas por visitante: 10 erros de login, 20 cadastros e 20 edições de conta a cada 15 minutos, e 100 buscas por minuto.
-- Cada busca devolve no máximo 1000 itens, inclusive com `limit=-1`.
+- Cada busca devolve no máximo 1000 itens, inclusive com `limit=-1`, e `page` vai até 999999.
+- Cada produto aceita no máximo 100 imagens, 100 opções e 100 categorias por pedido.
 
 Para filtrar por opção, use o id (`option[45]=GG,PP`) ou o nome, que vale para todos os produtos (`option[Tamanho]=GG,PP`).
 

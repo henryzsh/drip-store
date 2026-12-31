@@ -100,6 +100,9 @@ function validarListas(corpo) {
     if (corpo[nome] !== undefined && !Array.isArray(corpo[nome])) throw new HttpError(400, `${nome} deve ser uma lista`);
   }
   if (!(corpo.category_ids || []).every(Number.isInteger)) throw new HttpError(400, 'category_ids deve ter só números');
+  for (const nome of LISTAS) {
+    if ((corpo[nome] || []).length > 100) throw new HttpError(400, `${nome} aceita no máximo 100 itens`);
+  }
   for (const item of [...(corpo.images || []), ...(corpo.options || [])]) {
     if (!item || typeof item !== 'object') throw new HttpError(400, 'Item inválido em images ou options');
   }
@@ -190,9 +193,12 @@ async function atualizar(id, corpo) {
 }
 
 async function apagar(id) {
-  const produto = await buscarOu404(Product, id, { include: [{ model: ProductImage, as: 'images' }] });
-  await produto.destroy();
-  await arquivos.apagar(produto.images.map((i) => i.path));
+  const caminhos = await sequelize.transaction(async (transaction) => {
+    const produto = await buscarOu404(Product, id, { include: [{ model: ProductImage, as: 'images' }], transaction, lock: true });
+    await produto.destroy({ transaction });
+    return produto.images.map((i) => i.path);
+  });
+  await arquivos.apagar(caminhos);
 }
 
 module.exports = { listar, buscar, buscarImagem, criar, atualizar, apagar };

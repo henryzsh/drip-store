@@ -6,7 +6,7 @@ const autenticar = assincrono(async (req, res, next) => {
   const [tipo, token] = (req.get('Authorization') || '').split(' ');
   let dados;
   try {
-    dados = tipo === 'Bearer' && jwt.verify(token, process.env.KEY_TOKEN);
+    dados = tipo === 'Bearer' && jwt.verify(token, process.env.KEY_TOKEN, { algorithms: ['HS256'] });
   } catch {
     dados = null;
   }

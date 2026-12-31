@@ -1,11 +1,11 @@
-const { Router } = require('express');
+const express = require('express');
 const controller = require('../controllers/order');
 const { autenticar } = require('../middleware/authentication');
 const { assincrono } = require('../middleware/errors');
 
-const router = Router();
+const router = express.Router();
 
-router.use(autenticar);
+router.use(autenticar, express.json());
 router.get('/', assincrono(controller.listar));
 router.get('/:id(\\d+)', assincrono(controller.buscar));
 router.post('/', assincrono(controller.criar));
