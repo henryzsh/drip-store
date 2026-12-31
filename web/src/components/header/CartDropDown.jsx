@@ -4,6 +4,7 @@ import { ShoppingCart, X } from 'lucide-react';
 import { useCart } from '@context/CartContext';
 import { formatBRL } from '@/utils/money';
 import { getActivePrice } from '@/utils/money';
+import { getItemKey } from '@/utils/cart';
 
 function CartDropDown() {
   const navigate = useNavigate()
@@ -59,13 +60,15 @@ function CartDropDown() {
             <p className="text-dark-gray-3 text-sm">Carrinho vazio</p>
           )}
 
-          {cartItems.map(({ id, name, category, price, price2, qty = 1, image }, i) => {
-            const activePrice = getActivePrice(price, price2)
-            const hasPromo = parseFloat(price2) === activePrice
+          {cartItems.map((item) => {
+            const { id, name, category, price, priceDiscount, qty = 1, image, selectedSize, selectedColor } = item
+            const itemKey = getItemKey(item)
+            const activePrice = getActivePrice(price, priceDiscount)
+            const hasPromo = parseFloat(priceDiscount) === activePrice
 
             return (
               <div
-                key={id || i}
+                key={itemKey}
                 className="flex gap-2 mb-2 pb-2 border-b border-light-gray-2 cursor-pointer"
                 onClick={() => navigate(`/produto/${id}`)}
               >
@@ -81,6 +84,14 @@ function CartDropDown() {
                 <div className="flex-1 overflow-hidden">
                   <p className="text-xs text-dark-gray-3 font-bold m-0">{category?.name}</p>
                   <p className="text-sm text-dark-gray mt-0 mb-1 truncate">{name}</p>
+                  {(selectedSize || selectedColor) && (
+                    <p className="flex items-center gap-2 text-xs text-dark-gray-3 mt-0 mb-1">
+                      {selectedSize && <span>Tam. {selectedSize}</span>}
+                      {selectedColor && (
+                        <span className="w-3 h-3 rounded-full" style={{ backgroundColor: selectedColor }} />
+                      )}
+                    </p>
+                  )}
                   <p className="flex items-center gap-2 m-0 text-xs font-bold text-brand-primary">
                     {hasPromo ? (
                       <>
@@ -99,7 +110,7 @@ function CartDropDown() {
                 </div>
 
                 <button
-                  onClick={(e) => { e.stopPropagation(); removeFromCart(id) }}
+                  onClick={(e) => { e.stopPropagation(); removeFromCart(itemKey) }}
                   className="flex items-center text-red-500 hover:text-red-700 bg-transparent border-none cursor-pointer p-0 shrink-0"
                   aria-label="Remover item"
                 >

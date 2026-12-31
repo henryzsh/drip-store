@@ -2,12 +2,14 @@ const path = require('path');
 const { Op, fn, col, where: comparar } = require('sequelize');
 const { sequelize, Product, Category, ProductImage, ProductOption, ProductCategory } = require('../models');
 const { HttpError } = require('../middleware/errors');
-const { escolher, dadosParaAtualizar, buscarOu404, lerPaginacao, lerCampos } = require('./helpers');
+const { escolher, escolherPreenchidos, dadosParaAtualizar, buscarOu404, lerPaginacao, lerCampos } = require('./helpers');
 const arquivos = require('./image-files');
 
-const BASE_URL = process.env.BASE_URL || `http://localhost:${process.env.PORT || 3000}`;
-
-const CAMPOS = ['enabled', 'name', 'slug', 'use_in_menu', 'stock', 'description', 'price', 'price_with_discount'];
+const CAMPOS = [
+  'enabled', 'name', 'slug', 'use_in_menu', 'stock', 'description', 'price', 'price_with_discount',
+  'brand', 'gender', 'condition', 'code', 'rating', 'reviews'
+];
+const DETALHES = CAMPOS.slice(8);
 const LISTAS = ['category_ids', 'images', 'options'];
 const PUBLICOS = ['id', ...CAMPOS.filter((c) => c !== 'use_in_menu'), ...LISTAS];
 
@@ -18,9 +20,10 @@ const FILHOS = [
 ];
 
 const formatar = (produto) => ({
-  ...escolher(produto, PUBLICOS),
+  ...escolher(produto, PUBLICOS.filter((c) => !DETALHES.includes(c))),
+  ...escolherPreenchidos(produto, DETALHES),
   category_ids: produto.categories.map((c) => c.id).sort((a, b) => a - b),
-  images: produto.images.map((i) => ({ id: i.id, content: `${BASE_URL}/${i.path}` })),
+  images: produto.images.map((i) => ({ id: i.id, content: arquivos.enderecoDaImagem(i.path) })),
   options: produto.options.map((o) => ({
     ...escolher(o, ['id', 'title', 'shape', 'radius', 'type']),
     values: o.values.split(',')

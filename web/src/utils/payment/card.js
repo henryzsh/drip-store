@@ -10,12 +10,14 @@ export function isExpiredDate(expiry) {
   return anoCompleto < anoAtual || (anoCompleto === anoAtual && mes < mesAtual);
 }
 
-export function maskCardLastDigits(number) {
-  const digits = String(number || '').replace(/\s/g, '');
-  return `**** **** **** ${digits.slice(-4)}`;
+export function getLastDigits(number) {
+  return String(number || '').replace(/\D/g, '').slice(-4);
 }
 
-// nao esta sendo usado
-export function getCardBrandLogo() {
-  return null;
+export function maskCardLastDigits(number) {
+  return `**** **** **** ${getLastDigits(number)}`;
+}
+
+export function isVisa(number) {
+  return String(number || '').trim().startsWith('4');
 }

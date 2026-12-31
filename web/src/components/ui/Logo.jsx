@@ -9,9 +9,9 @@ function Logo({ isFooter }) {
       <img
         src={logo.image}
         alt={logo.name}
-        width={200}
+        width={253}
         height={44}
-        className="object-contain"
+        className="w-40 lg:w-[253px] max-w-none"
       />
     </Link>
   );

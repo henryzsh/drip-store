@@ -1,3 +1,6 @@
+import logoHeader from '@/assets/images/logos/logo-header.svg';
+import logoFooter from '@/assets/images/logos/logo-footer.svg';
+
 export const siteInfo = {
   name: "Digital Store",
   description:
@@ -34,23 +37,23 @@ export const menuHeader = [
 export const menuFooter = [
   {
     title: "Informação",
-    items: [
-      { name: "Sobre Digital Store", link: "/sobre" },
-      { name: "Segurança", link: "/seguranca" },
-      { name: "Wishlist", link: "/wishlist" },
-      { name: "Blog", link: "/blog" },
-      { name: "Trabalhe conosco", link: "/trabalhe-conosco" },
-      { name: "Contato", link: "/contato" },
+    informations: [
+      { text: "Sobre Digital Store", link: "/sobre" },
+      { text: "Segurança", link: "/seguranca" },
+      { text: "Wishlist", link: "/wishlist" },
+      { text: "Blog", link: "/blog" },
+      { text: "Trabalhe conosco", link: "/trabalhe-conosco" },
+      { text: "Contato", link: "/contato" },
     ],
   },
   {
     title: "Categorias",
-    items: [
-      { name: "Camisetas", link: "/produtos/camisetas" },
-      { name: "Calças", link: "/produtos/calcas" },
-      { name: "Bonés", link: "/produtos/bones" },
-      { name: "Headphones", link: "/produtos/headphones" },
-      { name: "Tênis", link: "/produtos/tenis" },
+    informations: [
+      { text: "Camisetas", link: "/produtos/camisetas" },
+      { text: "Calças", link: "/produtos/calcas" },
+      { text: "Bonés", link: "/produtos/bones" },
+      { text: "Headphones", link: "/produtos/headphones" },
+      { text: "Tênis", link: "/produtos/tenis" },
     ],
   },
 ]
@@ -62,6 +65,6 @@ export const socialLinks = [
 ]
 
 export const LogoData = {
-  header: { name: 'Logo Header', image: 'src/assets/images/logos/logo-header.svg' },
-  footer: { name: 'Logo Footer', image: '/src/assets/images/logos/logo-footer.svg' },
+  header: { name: 'Logo Header', image: logoHeader },
+  footer: { name: 'Logo Footer', image: logoFooter },
 }

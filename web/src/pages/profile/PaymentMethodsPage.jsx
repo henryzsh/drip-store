@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Cards from 'react-credit-cards-2';
 import 'react-credit-cards-2/dist/es/styles-compiled.css';
 import { Trash, CircleQuestionMark } from 'lucide-react';
@@ -11,22 +11,19 @@ import visa from '@/assets/images/profile/visa.svg';
 
 import {
   getInitialCardForm,
-  isExpiredDate,
+  getLastDigits,
+  isVisa,
   maskCardLastDigits,
 } from '@/utils/payment';
+import { useAuth } from '@/context/AuthContext';
+import { validateCardNumber, validateExpiry } from '@/utils/validation';
 
 function CardListItem({ card, onDelete }) {
   return (
     <dl className="flex w-64 items-center justify-between rounded-xl border p-4 text-sm font-medium text-dark-gray lg:w-80">
       <div className="flex flex-col">
         <div className="flex gap-2">
-          {card.brandImage && (
-            <img
-              className="h-11"
-              src={card.brandImage}
-              alt={card.brandName || 'Bandeira do cartão'}
-            />
-          )}
+          {card.isVisa && <img className="h-11" src={visa} alt="Visa" />}
 
           <div className="mt-2.5">
             <dd>{card.identifier || 'Cartão sem apelido'}</dd>
@@ -34,7 +31,7 @@ function CardListItem({ card, onDelete }) {
         </div>
 
         <div>
-          <dd>{maskCardLastDigits(card.number)}</dd>
+          <dd>{maskCardLastDigits(card.last4)}</dd>
         </div>
       </div>
 
@@ -76,6 +73,7 @@ function CardFormModal({
   open,
   onClose,
   form,
+  error,
   onChange,
   onFocus,
   onSubmit,
@@ -176,6 +174,11 @@ function CardFormModal({
               </Field>
             </div>
 
+            <p className="mb-2 text-sm text-dark-gray-3">
+              Loja de demonstração: não use um cartão de verdade.
+            </p>
+            {error && <p role="alert" className="mb-2 text-sm text-error">{error}</p>}
+
             <div className="mt-2 flex w-full items-center justify-center gap-3 lg:justify-end">
               <button
                 className="h-11 w-28 rounded bg-brand-primary cursor-pointer px-4 py-2 text-sm font-bold tracking-wider text-white shadow-md transition-colors hover:bg-brand-tertiary"
@@ -215,22 +218,22 @@ function PaymentMethodsPage() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isCvvHelpOpen, setIsCvvHelpOpen] = useState(false);
 
+  const { user } = useAuth();
+  const storageKey = `drip_cards_${user.id}`;
+
   const [form, setForm] = useState(getInitialCardForm());
+  const [error, setError] = useState('');
+  const [cards, setCards] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(storageKey)) ?? [];
+    } catch {
+      return [];
+    }
+  });
 
-  const [cards, setCards] = useState([
-    {
-      id: 1,
-      identifier: 'C6 Black',
-      number: '4756 5469 8547 2020',
-      name: 'Francisco Antonio Pereira',
-      expiry: '12/25',
-      cvc: '123',
-      brandImage: visa,
-      brandName: 'Visa',
-    },
-  ]);
-
-  const hasCards = useMemo(() => cards.length > 0, [cards]);
+  useEffect(() => {
+    localStorage.setItem(storageKey, JSON.stringify(cards));
+  }, [cards, storageKey]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -242,32 +245,37 @@ function PaymentMethodsPage() {
   };
 
   const handleDelete = (id) => {
-    const confirmed = window.confirm('Deseja excluir este cartão?');
-
-    if (!confirmed) return;
-
     setCards((prev) => prev.filter((card) => card.id !== id));
+  };
+
+  const closeForm = () => {
+    setForm(getInitialCardForm());
+    setError('');
+    setIsAddModalOpen(false);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (isExpiredDate(form.expiry)) {
-      window.alert('Data de validade expirada');
+    const problem = [validateCardNumber(form.number), validateExpiry(form.expiry)].find((result) => result !== true);
+    if (problem) {
+      setError(problem);
       return;
     }
 
-    const confirmed = window.confirm('Dados cadastrados com sucesso!');
-
-    if (!confirmed) return;
-
-    setForm(getInitialCardForm());
-    setIsAddModalOpen(false);
+    // o número completo e o CVV não são guardados
+    setCards((prev) => [...prev, {
+      id: Date.now(),
+      identifier: form.identifier,
+      last4: getLastDigits(form.number),
+      isVisa: isVisa(form.number),
+    }]);
+    closeForm();
   };
 
   return (
-    <div>
-      <section className="mx-5 flex h-116.5 min-w-78.75 flex-col items-start justify-start rounded bg-white px-5 font-sans lg:mr-25.25 lg:w-222.5 lg:py-5">
+    <div className="w-full min-w-0 lg:flex-1 xl:w-auto xl:flex-none">
+      <section className="mx-5 flex min-h-116.5 flex-col items-start justify-start rounded bg-white px-5 font-sans lg:py-5 xl:mr-25.25 xl:w-222.5">
         <div className="mt-1 flex w-full flex-col lg:flex-row lg:items-center lg:justify-between">
           <h6 className="order-0 text-sm font-bold leading-5.5 tracking-[0.75px] text-dark-gray-2">
             Cartões cadastrados
@@ -284,21 +292,20 @@ function PaymentMethodsPage() {
 
         <div className="my-1 w-full border-t border-light-gray-2 lg:mb-3" />
 
-        <div className="mt-3 flex lg:mt-2">
-          {hasCards &&
-            cards.map((card) => (
-              <CardListItem
-                key={card.id}
-                card={card}
-                onDelete={handleDelete}
-              />
-            ))}
+        <div className="mt-3 flex flex-wrap gap-3 pb-5 lg:mt-2">
+          {!cards.length && (
+            <p className="text-sm text-dark-gray-3">Nenhum cartão cadastrado.</p>
+          )}
+          {cards.map((card) => (
+            <CardListItem key={card.id} card={card} onDelete={handleDelete} />
+          ))}
         </div>
       </section>
 
       <CardFormModal
         open={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
+        onClose={closeForm}
+        error={error}
         form={form}
         onChange={handleInputChange}
         onFocus={handleInputFocus}

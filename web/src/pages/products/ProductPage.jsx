@@ -1,46 +1,63 @@
 import Layout from '@/components/layouts/Layout';
 import Section from '@/components/ui/Section';
+import Notice from '@/components/ui/Notice';
+import SortBy from '@/components/ui/SortBy';
+import ActiveFilters from '@/components/ui/ActiveFilters';
 import ProductListing from '@/components/product-listing/ProductListing';
 import ProductFilters from '@/components/product-filters/ProductFilters';
-import FilterSidebar from '@/components/ui/FilterSideBar';
-import ActiveFilters from '@/components/ui/ActiveFilters';
+import MobileFilters from '@/components/product-filters/MobileFilters';
 import { useProductFilters } from '@/hooks/ui/useProductFilters'
-import { Info } from 'lucide-react';
 
 function ProductPage() {
     const {
         filters,
         filteredProducts,
+        isPending,
+        isError,
+        sortOption,
         setSortOption,
         updateFilter,
         buildFilterText,
         activeFilterItems
     } = useProductFilters()
 
+    const total = filteredProducts.length
+
     return (
         <Layout>
             <Section>
-                <FilterSidebar
-                    setSortOption={setSortOption}
-                    products={filteredProducts}
-                    filterText={buildFilterText}
-                    activeFilters={<ActiveFilters items={activeFilterItems} updateFilter={updateFilter} />}
-                    mobileFilters={<ProductFilters filters={filters} updateFilter={updateFilter} />}
-                />
+                <div className="flex flex-col gap-6 lg:flex-row">
+                    <aside className="flex w-full shrink-0 flex-col gap-4 lg:w-77">
+                        <div className="flex items-end gap-3">
+                            <SortBy value={sortOption} onSort={setSortOption} />
+                            <MobileFilters>
+                                <ProductFilters filters={filters} updateFilter={updateFilter} />
+                            </MobileFilters>
+                        </div>
+                        <div className="hidden rounded bg-white p-7.5 lg:block">
+                            <ProductFilters filters={filters} updateFilter={updateFilter} />
+                        </div>
+                    </aside>
 
-                <div className="flex flex-col md:flex-row gap-6 mt-4">
-                    <div className="w-64 shrink-0 hidden md:block bg-white p-3">
-                        <ProductFilters filters={filters} updateFilter={updateFilter} />
-                    </div>
+                    <div className="min-w-0 flex-1">
+                        <div className="mb-6 lg:min-h-23">
+                            <h2 className="text-base text-dark-gray-2">
+                                Resultados para {buildFilterText} —{' '}
+                                <span className="font-bold">
+                                    {total} produto{total !== 1 ? 's' : ''}
+                                </span>
+                            </h2>
+                            <ActiveFilters items={activeFilterItems} updateFilter={updateFilter} />
+                        </div>
 
-                    <div className="flex-1">
-                        {filteredProducts.length > 0 ? (
-                            <ProductListing data={filteredProducts} />
+                        {total > 0 ? (
+                            <ProductListing products={filteredProducts} columns={3} />
                         ) : (
-                            <div className="flex items-center gap-3 p-4 bg-indigo-50 border-l-4 border-indigo-600! rounded text-indigo-600 font-semibold">
-                                <Info size={22} />
-                                <span>Produto não encontrado.</span>
-                            </div>
+                            <Notice>
+                                {isPending && 'Carregando produtos…'}
+                                {isError && 'Não foi possível carregar os produtos. Tente de novo em instantes.'}
+                                {!isPending && !isError && 'Produto não encontrado.'}
+                            </Notice>
                         )}
                     </div>
                 </div>

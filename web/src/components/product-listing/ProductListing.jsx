@@ -1,27 +1,17 @@
-import { useState, useMemo } from 'react'
 import ProductCard from './ProductCard';
 
-function ProductListing({ data = [], numProducts = 0 }) {
-  const [hoveredIndex, setHoveredIndex] = useState(null);
+const gridColumns = {
+  3: 'grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-[repeat(3,292px)]',
+  4: 'grid-cols-2 md:grid-cols-3 xl:grid-cols-[repeat(4,292px)]',
+}
 
-  const productsToShow = useMemo(() => {
-    const n = parseInt(numProducts, 10);
-    return n > 0 ? data.slice(0, n) : data;
-  }, [data, numProducts]);
-
+function ProductListing({ products = [], columns = 4 }) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-      {productsToShow.map((product, index) => (
+    <div className={`grid gap-x-4 gap-y-6 xl:justify-between xl:gap-x-0 ${gridColumns[columns]}`}>
+      {products.map((product) => (
         <div
           key={product.id}
-          onMouseEnter={() => setHoveredIndex(index)}
-          onMouseLeave={() => setHoveredIndex(null)}
-          style={{
-            transform: hoveredIndex === index
-              ? 'translateY(-0.5rem) scale(1.05)'
-              : 'translateY(0) scale(1)',
-            transition: 'transform 0.3s ease',
-          }}
+          className="min-w-0 transition-transform duration-300 hover:-translate-y-2"
         >
           <ProductCard {...product} />
         </div>

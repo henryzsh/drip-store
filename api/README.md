@@ -1,6 +1,6 @@
 # Drip Store API
 
-API da loja Drip Store: usuários, login, categorias e produtos com imagens e opções. Segue o escopo do [projeto de backend da Digital College](https://github.com/digitalcollegebr/projeto-backend).
+API da loja Drip Store: usuários, login, categorias, produtos com imagens e opções, e pedidos. Segue o escopo do [projeto de backend da Digital College](https://github.com/digitalcollegebr/projeto-backend).
 
 Feita com Node.js, Express, Sequelize, MySQL, JWT e Jest.
 
@@ -16,6 +16,12 @@ npm run dev
 ```
 
 A API abre em http://localhost:3000 e cria as tabelas sozinha.
+
+Para colocar os produtos do site no banco:
+
+```bash
+npm run seed
+```
 
 Para criar o primeiro administrador, cadastre um usuário e rode:
 
@@ -46,11 +52,15 @@ Os testes criam bancos próprios (`drip_store_test_*`) e não mexem no de desenv
 | GET | `/v1/product/search`, `/v1/product/:id` | não |
 | POST | `/v1/product` | sim, administrador |
 | PUT, DELETE | `/v1/product/:id` | sim, administrador |
+| GET, POST | `/v1/order` | sim, só os próprios pedidos |
+| GET | `/v1/order/:id` | sim, só os próprios pedidos |
 
 O token vai no cabeçalho `Authorization: Bearer <token>` e vale por 1 hora. Trocar a senha derruba os tokens antigos.
 
 - Para trocar email ou senha em `PUT /v1/user/:id`, envie também a senha atual em `currentPassword`. Senha nova vai em `password` e `confirmPassword`.
 - Produto desabilitado, e as imagens dele, só aparecem para o administrador.
+- O total do pedido sai dos preços do banco, nunca do que o site envia. Do cartão, a API aceita só o titular e os 4 últimos dígitos.
+- `price_with_discount` igual a `price`, ou zero, quer dizer sem desconto.
 - Há limite de tentativas por visitante: 10 erros de login, 20 cadastros e 20 edições de conta a cada 15 minutos, e 100 buscas por minuto.
 - Cada busca devolve no máximo 1000 itens, inclusive com `limit=-1`, e `page` vai até 999999.
 - Cada produto aceita no máximo 100 imagens, 100 opções e 100 categorias por pedido.

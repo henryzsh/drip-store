@@ -22,6 +22,7 @@ app.get('/uploads/:nome', autenticarSeHouver, assincrono(buscarImagem));
 app.use('/v1/user', express.json(), require('./routes/user'));
 app.use('/v1/category', require('./routes/category'));
 app.use('/v1/product', require('./routes/product'));
+app.use('/v1/order', require('./routes/order'));
 
 app.use((req, res, next) => next(new HttpError(404, 'Recurso não encontrado')));
 app.use(tratarErro);

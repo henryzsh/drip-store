@@ -1,9 +1,12 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { productsData, productFilters } from '@/data/productsData';
+import { findOption, productFilters } from '@/data/productsData';
+import { useProducts } from '@/hooks/shop/useProducts';
 import { normalize } from '@/utils/text';
+import { getActivePrice } from '@/utils/money';
 
 export function useProductFilters() {
+    const { products, isPending, isError } = useProducts();
     const navigate = useNavigate();
     const location = useLocation();
     const { category = '' } = useParams();
@@ -63,10 +66,10 @@ export function useProductFilters() {
     }, [queryParams])
 
     const filteredProducts = useMemo(() => {
-        let filtered = [...productsData];
+        let filtered = [...products];
 
         if (filters.categorys.length)
-            filtered = filtered.filter((p) => filters.categorys.includes(p.category.value));
+            filtered = filtered.filter((p) => p.categories.some(({ value }) => filters.categorys.includes(value)));
 
         if (filters.brand.length)
             filtered = filtered.filter((p) => filters.brand.includes(p.brand.value));
@@ -82,14 +85,14 @@ export function useProductFilters() {
             filtered = filtered.filter((p) =>
                 normalize(p.brand.value).includes(textoNorm) ||
                 normalize(p.name).includes(textoNorm) ||
-                normalize(p.category.value).includes(textoNorm)
+                p.categories.some(({ name }) => normalize(name).includes(textoNorm))
             )
         }
 
         if (sortOption === 'menor-preco') {
-            filtered.sort((a, b) => a.price - b.price);
+            filtered.sort((a, b) => getActivePrice(a.price, a.priceDiscount) - getActivePrice(b.price, b.priceDiscount));
         } else if (sortOption === 'maior-preco') {
-            filtered.sort((a, b) => b.price - a.price);
+            filtered.sort((a, b) => getActivePrice(b.price, b.priceDiscount) - getActivePrice(a.price, a.priceDiscount));
         } else {
             filtered.sort((a, b) => {
                 const score = (p) => {
@@ -97,7 +100,7 @@ export function useProductFilters() {
                     if (filters.brand.includes(p.brand.value)) s += 3;
                     if (filters.gender.includes(p.gender.value)) s += 2;
                     if (normalize(filters.condition) === normalize(p.condition.value)) s += 1;
-                    if (filters.categorys.includes(p.category.value)) s += 2;
+                    if (p.categories.some(({ value }) => filters.categorys.includes(value))) s += 2;
                     return s;
                 }
                 return score(b) - score(a);
@@ -105,7 +108,7 @@ export function useProductFilters() {
         }
 
         return filtered;
-    }, [filters, sortOption, searchText])
+    }, [products, filters, sortOption, searchText])
 
     const updateFilter = (filterKey, value) => {
         const searchParams = new URLSearchParams(location.search);
@@ -150,19 +153,19 @@ export function useProductFilters() {
 
         filters.categorys.forEach((cat) => {
             const obj = productFilters.category.find((c) => c.value === cat);
-            parts.push(`Categoria: ${obj ? obj.name : cat}`);
+            parts.push(`Categoria: ${obj ? obj.text : cat}`);
         })
         filters.brand.forEach((b) => {
             const obj = productFilters.brand.find((m) => m.value === normalize(b));
-            parts.push(`Marca: ${obj ? obj.name : b}`);
+            parts.push(`Marca: ${obj ? obj.text : b}`);
         })
         filters.gender.forEach((gen) => {
             const obj = productFilters.gender.find((g) => g.value === normalize(gen));
-            parts.push(`Gênero: ${obj ? obj.name : gen}`);
+            parts.push(`Gênero: ${obj ? obj.text : gen}`);
         })
         if (filters.condition) {
             const obj = productFilters.condition.find((e) => e.value === normalize(filters.condition));
-            parts.push(`Condição: ${obj ? obj.name : filters.condition}`);
+            parts.push(`Condição: ${obj ? obj.text : filters.condition}`);
         }
 
         return parts.length > 0 ? parts.join(' | ') : 'todos os produtos';
@@ -173,16 +176,16 @@ export function useProductFilters() {
 
         filters.categorys.forEach((cat, i) => {
             const obj = productFilters.category.find((c) => c.value === cat);
-            if (obj) items.push({ key: `categorys-${i}`, filterKey: 'categorys', label: `Categoria: ${obj.name}`, value: cat });
+            if (obj) items.push({ key: `categorys-${i}`, filterKey: 'categorys', label: `Categoria: ${obj.text}`, value: cat });
         })
         filters.brand.forEach((m, i) => {
-            items.push({ key: `brand-${i}`, filterKey: 'brand', label: `Marca: ${m}`, value: m });
+            items.push({ key: `brand-${i}`, filterKey: 'brand', label: `Marca: ${findOption('brand', m).name}`, value: m });
         })
         if (filters.condition) {
-            items.push({ key: 'condition', filterKey: 'condition', label: `Condição: ${filters.condition}`, value: filters.condition });
+            items.push({ key: 'condition', filterKey: 'condition', label: `Condição: ${findOption('condition', filters.condition).name}`, value: filters.condition });
         }
         filters.gender.forEach((g, i) => {
-            items.push({ key: `gender-${i}`, filterKey: 'gender', label: `Gênero: ${g}`, value: g });
+            items.push({ key: `gender-${i}`, filterKey: 'gender', label: `Gênero: ${findOption('gender', g).name}`, value: g });
         })
         if (searchText.trim()) {
             items.push({ key: 'filter', filterKey: 'filter', label: `Busca: ${searchText}`, value: searchText });
@@ -194,6 +197,8 @@ export function useProductFilters() {
     return {
         filters,
         filteredProducts,
+        isPending,
+        isError,
         sortOption,
         setSortOption,
         searchText,

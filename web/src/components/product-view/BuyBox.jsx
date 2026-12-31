@@ -1,118 +1,58 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ShoppingCart, Star} from 'lucide-react';
-import { useCart } from '@/context/CartContext';
-import { formatPriceParts } from '@/utils/money';
-import CartToast from './CartToast';
-import ProductOptions from './ProductOptions';
+import { Star } from 'lucide-react';
+import { formatBRL } from '@/utils/money';
+import WishlistButton from '@/components/wishlist/WishlistButton';
 
-function BuyBox({ product }) {
-  const navigate = useNavigate();
-  const { addToCart } = useCart();
-  const [toast, setToast] = useState(false);
-
-  const sizes = product.sizes ?? []
-  const colors = product.colors ?? []
-
-  const [selectedSize, setSelectedSize] = useState(sizes[2] ?? sizes[0] ?? null);
-  const [selectedColor, setSelectedColor] = useState(colors[1] ?? colors[0] ?? null);
-
-  const original = formatPriceParts(product.price)
-  const discount = product.price2 ? formatPriceParts(product.price2) : null
-
-
-  useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(false), 4000);
-    return () => clearTimeout(timer);
-  }, [toast])
-
-  const handleBuy = () => {
-    addToCart({ ...product, selectedSize, selectedColor })
-    setToast(true);
-  }
-
+function BuyBox({ id, name, reference, stars, rating, price, priceDiscount, description, onBuy, children }) {
   return (
-    <div className="relative xl:pl-3 w-full flex flex-col gap-3 p-2">
-
-      {toast && (
-        <CartToast
-          productName={product.name}
-          onClose={() => setToast(false)}
-          onNavigate={() => navigate("/carrinho")}
-        />
-      )}
-
-      <h1 className="text-4xl font-bold m-0 leading-tight truncate w-full">
-        {product.name}
-      </h1>
-
-      <div className="text-sm text-light-gray">
-        {product.category.name} | {product.brand.name} |{' '}
-        <span className="font-medium">REF:</span> {product.code || '38416711'}
+    <div className="flex w-full flex-col gap-5">
+      <div>
+        <div className="mb-2 flex items-start justify-between gap-3">
+          <h1 className="text-[32px] font-bold leading-tight text-dark-gray">{name}</h1>
+          <WishlistButton id={id} name={name} className="shrink-0" />
+        </div>
+        <p className="text-xs text-dark-gray-3">{reference}</p>
       </div>
 
       <div className="flex items-center gap-2">
-        <div className="flex gap-1">
+        <div className="flex gap-1" aria-hidden>
           {Array.from({ length: 5 }, (_, i) => (
             <Star
               key={i}
               size={16}
-              className={i < Math.floor(product.rating || 4.7) ? 'text-warning fill-warning' : 'text-warning'}
+              className={i < Math.floor(stars) ? 'fill-warning text-warning' : 'text-warning'}
             />
           ))}
         </div>
-        <div
-          className="flex items-center bg-warning text-white text-sm font-bold gap-1"
-          style={{ padding: '.3rem .7rem', borderRadius: '.3rem' }}
-        >
-          {product.rating || 4.7}
-          <Star size={12} className="fill-white text-white" />
-        </div>
-        <span className="text-sm text-light-gray">({product.reviews || 90} avaliações)</span>
+        <span className="flex items-center gap-1 rounded bg-warning px-2 py-1 text-sm font-bold text-white">
+          {stars}
+          <Star size={14} className="fill-white text-white" />
+        </span>
+        <span className="text-sm text-light-gray">({rating} avaliações)</span>
       </div>
 
-      <div className="flex items-baseline text-sm font-bold">
-        {discount ? (
-          <>
-            <span className="ml-1 font-semibold text-dark-gray-2">{discount.symbol}</span>
-            <span className="text-4xl">{discount.integer}</span>
-            <span>{discount.cents}</span>
-            <span className="ml-2 text-light-gray line-through">
-              {original.integer}{original.cents}
-            </span>
-          </>
-        ) : (
-          <>
-            <span className="text-sm">{original.symbol}</span>
-            <span className="text-3xl">{original.integer}</span>
-            <span className="text-sm">{original.cents}</span>
-          </>
+      <div className="flex items-baseline gap-2">
+        <span className="text-[32px] font-bold leading-none text-dark-gray-2">
+          {formatBRL(priceDiscount || price)}
+        </span>
+        {!!priceDiscount && (
+          <span className="text-base text-light-gray-2 line-through">{formatBRL(price)}</span>
         )}
       </div>
 
-      <div className="text-base">
-        <p className="font-semibold text-dark-gray-3 m-0 mb-2">Descrição do produto</p>
-        <p className="font-normal text-dark-gray-2 m-0">{product.description}</p>
+      <div>
+        <p className="mb-2 text-sm font-bold text-light-gray">Descrição do produto</p>
+        <p className="text-sm leading-relaxed text-dark-gray-2">{description}</p>
       </div>
 
-      <ProductOptions
-        sizes={sizes}
-        colors={colors}
-        selectedSize={selectedSize}
-        selectedColor={selectedColor}
-        onSizeChange={setSelectedSize}
-        onColorChange={setSelectedColor}
-      />
+      {children}
 
       <button
-        onClick={handleBuy}
-        className="w-full flex items-center justify-center gap-2 bg-warning hover:bg-yellow-400 text-white font-bold text-base py-3 rounded border-none cursor-pointer transition-colors duration-300"
+        type="button"
+        onClick={onBuy}
+        className="h-12 w-full cursor-pointer rounded bg-warning text-base font-bold text-white transition-colors duration-300 hover:bg-warning-hover md:w-55"
       >
-        <ShoppingCart size={20} />
         COMPRAR
       </button>
-
     </div>
   );
 }

@@ -6,7 +6,8 @@
     "start": "node src/server.js",
     "test": "jest",
     "dev": "nodemon src/server.js",
-    "admin": "node scripts/tornar-admin.js"
+    "admin": "node scripts/tornar-admin.js",
+    "seed": "node scripts/preencher-banco.js"
   },
   "keywords": [],
   "author": "",

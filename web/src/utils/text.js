@@ -8,3 +8,5 @@ export function normalizeEmail(email) {
     return String(email || "").trim().toLowerCase();
 }
 
+
+export const getFirstName = (name) => String(name ?? '').trim().split(/\s+/)[0];

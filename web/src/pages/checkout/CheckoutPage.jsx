@@ -1,37 +1,51 @@
+import { Link, useNavigate } from 'react-router-dom';
 import CheckoutForm from '@/components/checkout/CheckoutForm';
 import OrderSummary from '@/components/checkout/OrderSummary';
 import CheckoutTotalCard from '@/components/checkout/CheckoutTotalCard';
 import { useCart } from '@/context/CartContext';
+import { useCreateOrder } from '@/hooks/shop/useOrders';
 import Layout from '@/components/layouts/Layout';
 import Section from '@/components/ui/Section';
+import Notice from '@/components/ui/Notice';
 
 function CheckoutPage() {
-    const { cartItems } = useCart();
+    const navigate = useNavigate();
+    const { cartItems, coupon, clearCart } = useCart();
+    const { mutate: createOrder, isPending, error } = useCreateOrder();
 
-    if (!cartItems.length) {
-        return (
-            <main className="mt-8 px-7.5 md:mt-0 md:w-dvw md:px-25 md:pt-15 md:pb-44">
-                <h1 className="mb-2.5 text-xl font-bold text-dark-gray md:mb-7.5 md:text-3xl">
-                    Finalizar Compra
-                </h1>
+    const handlePay = (data) => {
+        const items = cartItems.map(({ id, qty, selectedSize, selectedColor }) => ({
+            product_id: id,
+            quantity: qty,
+            size: selectedSize,
+            color: selectedColor,
+        }));
 
-                <section className="rounded bg-white p-7.5">
-                    <p className="text-dark-gray-2">
-                        Seu carrinho está vazio.
-                    </p>
-                </section>
-            </main>
-        );
-    }
+        createOrder({ ...data, items, coupon }, {
+            onSuccess: (order) => {
+                navigate(`/compra-realizada/${order.id}`, { replace: true });
+                clearCart();
+            },
+        });
+    };
 
     return (
         <Layout>
             <Section title="Finalizar Compra">
-                <div className="grid gap-5 md:grid-cols-[60.48%_37.74%] items-start">
-                    <CheckoutForm />
-                    <OrderSummary />
-                </div>
-                <CheckoutTotalCard />
+                {cartItems.length ? (
+                    <>
+                        <div className="grid gap-5 md:grid-cols-[60.48%_37.74%] items-start">
+                            <CheckoutForm onPay={handlePay} isPending={isPending} errorMessage={error?.message} />
+                            <OrderSummary isPending={isPending} />
+                        </div>
+                        <CheckoutTotalCard isPending={isPending} />
+                    </>
+                ) : (
+                    <Notice>
+                        Seu carrinho está vazio.{' '}
+                        <Link to="/produtos" className="text-brand-primary underline">Ver produtos</Link>
+                    </Notice>
+                )}
             </Section>
         </Layout>
     );

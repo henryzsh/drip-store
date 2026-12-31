@@ -1,17 +1,20 @@
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FaGoogle, FaFacebookF } from 'react-icons/fa6';
 import AuthLayout from '@/components/layouts/AuthLayout';
 import Input from '@/components/form/Input';
 import Field from '@/components/form/Field';
+import pexelsMelvin from '@/assets/images/auth/pexels-melvin.png';
+import pexelsMelvin2 from '@/assets/images/auth/pexels-melvin-2.png';
 
 function RegisterPage() {
   const { register, handleSubmit, formState: { errors } } = useForm();
   const navigate = useNavigate();
+  const { state } = useLocation();
 
   const onSubmit = (data) => {
     navigate("/cadastro-completo", {
-      state: { email: data.email }
+      state: { ...state, email: data.email }
     });
   };
 
@@ -33,6 +36,7 @@ function RegisterPage() {
                 Já possui uma conta? Entre{' '}
                 <Link
                   to="/entrar"
+                  state={state}
                   className="text-brand-primary! font-semibold hover:text-brand-tertiary! transition-colors duration-200 underline underline-offset-2"
                 >
                   aqui
@@ -95,12 +99,12 @@ function RegisterPage() {
 
           <div className="hidden xl:grid grid-cols-2 flex-1 items-start">
             <img
-              src="src/assets/images/auth/pexels-melvin.png"
+              src={pexelsMelvin}
               alt="Tênis"
               className="w-full object-contain drop-shadow-xl"
             />
             <img
-              src="src/assets/images/auth/pexels-melvin-2.png"
+              src={pexelsMelvin2}
               alt="Tênis"
               className="w-full object-contain drop-shadow-xl mt-54"
             />

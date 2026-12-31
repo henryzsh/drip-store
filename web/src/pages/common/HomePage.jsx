@@ -1,5 +1,6 @@
 import { categoriesData, collectionsData, sliderData } from '@/data/homeData';
-import { productsData } from "@/data/productsData";
+import { useProducts } from "@/hooks/shop/useProducts";
+import Notice from "@/components/ui/Notice";
 import { offersData } from "@/data/homeData";
 import Layout from "@/components/layouts/Layout";
 import HeroSlider from "@/components/ui/HeroSlider";
@@ -10,20 +11,24 @@ import ProductListing from "@/components/product-listing/ProductListing";
 import SpecialOffer from "@/components/ui/SpecialOffer";
 
 function HomePage() {
+    const { products, isError } = useProducts();
+
     return (
         <Layout>
             <HeroSlider items={sliderData} />
-            <Section title="Coleções em Destaque">
+            <Section title="Coleções em destaque" titleAlign="center">
                 <CollectionListing data={collectionsData} />
             </Section>
-            <Section title="Categorias em Destaque" titleAlign="center">
+            <Section title="Categorias em destaque" titleAlign="center">
                 <CategoryListing data={categoriesData} />
             </Section>
             <Section
-                title="Produtos em Alta"
+                title="Produtos em alta"
                 link={{ text: 'Ver todos', href: '/produtos' }}
             >
-                <ProductListing data={productsData} numProducts={8} />
+                {isError
+                    ? <Notice>Não foi possível carregar os produtos. Tente de novo em instantes.</Notice>
+                    : <ProductListing products={products.slice(0, 8)} />}
             </Section>
             <Section className="bg-white pt-18 pb-5 xl:pb-12">
                 <SpecialOffer data={offersData} />

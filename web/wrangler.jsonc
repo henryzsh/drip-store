@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "drip-store",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // abrir /produtos direto também carrega o site
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -4,6 +4,9 @@ const crypto = require('crypto');
 const { UPLOAD_DIR } = require('../config/uploads');
 const { HttpError } = require('../middleware/errors');
 
+const BASE_URL = process.env.BASE_URL || `http://localhost:${process.env.PORT || 3000}`;
+const enderecoDaImagem = (caminho) => `${BASE_URL}/${caminho}`;
+
 function extensaoPelosBytes(b) {
   if (b.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]))) return 'png';
   if (b.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]))) return 'jpg';
@@ -26,4 +29,4 @@ const apagar = (caminhos) =>
     fs.rm(path.join(UPLOAD_DIR, path.basename(c)), { force: true })
       .catch((erro) => console.error('Não foi possível apagar a imagem', c, erro.message))));
 
-module.exports = { salvar, apagar };
+module.exports = { salvar, apagar, enderecoDaImagem };

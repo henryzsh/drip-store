@@ -3,6 +3,9 @@ const { HttpError } = require('../middleware/errors');
 const escolher = (origem, campos) =>
   Object.fromEntries(campos.filter((c) => origem[c] !== undefined).map((c) => [c, origem[c]]));
 
+// Campos que a pessoa pode não ter preenchido ficam fora da resposta.
+const escolherPreenchidos = (origem, campos) => escolher(origem, campos.filter((c) => origem[c] !== null));
+
 function dadosParaAtualizar(corpo, campos) {
   const dados = escolher(corpo, campos);
   if (Object.keys(dados).length === 0) throw new HttpError(400, 'Envie pelo menos um campo para atualizar');
@@ -33,4 +36,4 @@ function lerCampos(fields, permitidos) {
   return campos;
 }
 
-module.exports = { escolher, dadosParaAtualizar, buscarOu404, lerPaginacao, lerCampos };
+module.exports = { escolher, escolherPreenchidos, dadosParaAtualizar, buscarOu404, lerPaginacao, lerCampos };

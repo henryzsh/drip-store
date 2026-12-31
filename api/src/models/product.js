@@ -13,6 +13,8 @@ const preco = (campo) => ({
   }
 });
 
+const opcional = (tamanho) => ({ type: DataTypes.STRING(tamanho), validate: { len: [0, tamanho] } });
+
 module.exports = sequelize.define('Product', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
   enabled: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false, validate: { isIn: [[true, false]] } },
@@ -22,7 +24,13 @@ module.exports = sequelize.define('Product', {
   stock: { type: DataTypes.INTEGER, defaultValue: 0, validate: { isInt: true, min: 0, max: 2147483647 } },
   description: { type: DataTypes.STRING(1000), validate: { len: [0, 1000] } },
   price: preco('price'),
-  price_with_discount: preco('price_with_discount')
+  price_with_discount: preco('price_with_discount'),
+  brand: opcional(100),
+  gender: opcional(50),
+  condition: opcional(50),
+  code: opcional(50),
+  rating: { type: DataTypes.FLOAT, validate: { isFloat: true, min: 0, max: 5 } },
+  reviews: { type: DataTypes.INTEGER, validate: { isInt: true, min: 0, max: 2147483647 } }
 }, {
   tableName: 'products',
   timestamps: true,

@@ -1,13 +1,25 @@
 import { createContext, useState, useEffect, useMemo, useContext } from 'react';
 import { getActivePrice } from '@/utils/money';
+import { getItemKey } from '@/utils/cart';
+import { isValidCoupon } from '@/utils/cart/coupon';
+import { useProducts } from '@/hooks/shop/useProducts';
 
 const STORAGE_KEY = 'meu_carrinho'
+const COUPON_KEY = 'meu_cupom'
+
+// preço, imagem e nomes de campo podem ter mudado desde que o carrinho foi salvo
+function refreshItem(item, products) {
+  const product = products.find(({ id }) => id === item.id)
+  return product ? { ...item, ...product } : item
+}
 
 export const CartContext = createContext()
 
 export function CartProvider({ children }) {
 
-  const [cartItems, setCartItems] = useState(() => {
+  const { products } = useProducts()
+
+  const [savedItems, setCartItems] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved) {
       try {
@@ -19,9 +31,18 @@ export function CartProvider({ children }) {
     return []
   })
 
+  const [coupon, setCoupon] = useState(() => {
+    const saved = localStorage.getItem(COUPON_KEY)
+    return isValidCoupon(saved) ? saved : ''
+  })
+
+  const cartItems = useMemo(() =>
+    savedItems.map((item) => refreshItem(item, products)),
+    [savedItems, products])
+
   const total = useMemo(() =>
     cartItems.reduce((sum, item) =>
-      sum + getActivePrice(item.price, item.price2) * (item.qty || 1), 0
+      sum + getActivePrice(item.price, item.priceDiscount) * (item.qty || 1), 0
     ), [cartItems])
 
   const totalQty = useMemo(() =>
@@ -29,15 +50,21 @@ export function CartProvider({ children }) {
     [cartItems])
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cartItems))
-  }, [cartItems])
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedItems))
+  }, [savedItems])
+
+  useEffect(() => {
+    if (coupon) localStorage.setItem(COUPON_KEY, coupon)
+    else localStorage.removeItem(COUPON_KEY)
+  }, [coupon])
 
   const addToCart = (product) => {
     setCartItems((prev) => {
-      const exists = prev.find((item) => item.id === product.id)
+      const key = getItemKey(product)
+      const exists = prev.some((item) => getItemKey(item) === key)
       if (exists) {
         return prev.map((item) =>
-          item.id === product.id
+          getItemKey(item) === key
             ? { ...item, qty: (item.qty || 1) + 1 }
             : item
         )
@@ -46,34 +73,43 @@ export function CartProvider({ children }) {
     })
   }
 
-  const increaseQty = (id) => {
+  const increaseQty = (key) => {
     setCartItems((prev) =>
       prev.map((item) =>
-        item.id === id
+        getItemKey(item) === key
           ? { ...item, qty: (item.qty || 1) + 1 }
           : item
       )
     );
   }
 
-  const decreaseQty = (id) => {
+  const decreaseQty = (key) => {
     setCartItems((prev) =>
       prev.map((item) =>
-        item.id === id
+        getItemKey(item) === key
           ? { ...item, qty: Math.max((item.qty || 1) - 1, 1) }
           : item
       )
     );
   }
 
-  const removeFromCart = (id) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id))
+  const removeFromCart = (key) => {
+    setCartItems((prev) => prev.filter((item) => getItemKey(item) !== key))
   }
 
-  const clearCart = () => setCartItems([])
+  const clearCart = () => {
+    setCartItems([])
+    setCoupon('')
+  }
+
+  const applyCoupon = (code) => {
+    const valid = isValidCoupon(code)
+    setCoupon(valid ? code.trim().toUpperCase() : '')
+    return valid
+  }
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, increaseQty, decreaseQty, removeFromCart, clearCart, total, totalQty }}>
+    <CartContext.Provider value={{ cartItems, addToCart, increaseQty, decreaseQty, removeFromCart, clearCart, coupon, applyCoupon, total, totalQty }}>
       {children}
     </CartContext.Provider>
   )

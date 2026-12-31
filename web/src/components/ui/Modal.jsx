@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 
 function Modal({ visible, children }) {
-  if (!visible) return null;
-
   useEffect(() => {
-    document.body.style.overflow = visible ? 'hidden' : ''
+    if (!visible) return;
+    document.body.style.overflow = 'hidden'
     return () => { document.body.style.overflow = '' }
   }, [visible])
+
+  if (!visible) return null;
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40">
@@ -17,6 +18,6 @@ function Modal({ visible, children }) {
       </div>
     </div>
   );
-};
+}
 
 export default Modal;

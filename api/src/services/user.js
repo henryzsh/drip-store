@@ -2,9 +2,12 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const { User } = require('../models');
 const { HttpError } = require('../middleware/errors');
-const { escolher, dadosParaAtualizar, buscarOu404 } = require('./helpers');
+const { escolher, escolherPreenchidos, dadosParaAtualizar, buscarOu404 } = require('./helpers');
 
-const CAMPOS = ['firstname', 'surname', 'email'];
+const CAMPOS = [
+  'firstname', 'surname', 'email',
+  'cpf', 'phone', 'zipcode', 'street', 'number', 'complement', 'district', 'city', 'state'
+];
 const PUBLICOS = ['id', ...CAMPOS];
 // Comparado quando o email não existe, para o tempo de resposta não revelar quem tem conta.
 const HASH_FALSO = bcrypt.hashSync('ninguém', 10);
@@ -28,7 +31,7 @@ async function buscarPropria(id, userId) {
   return user;
 }
 
-const buscar = async (id, userId) => escolher(await buscarPropria(id, userId), PUBLICOS);
+const buscar = async (id, userId) => escolherPreenchidos(await buscarPropria(id, userId), PUBLICOS);
 
 async function atualizar(id, userId, corpo) {
   const user = await buscarPropria(id, userId);
@@ -36,7 +39,7 @@ async function atualizar(id, userId, corpo) {
   const trocaSenha = dados.password !== undefined;
   if (trocaSenha || (dados.email !== undefined && dados.email !== user.email)) {
     if (typeof corpo.currentPassword !== 'string' || !(await bcrypt.compare(corpo.currentPassword, user.password))) {
-      throw new HttpError(400, 'Informe a senha atual em currentPassword');
+      throw new HttpError(400, 'Senha atual incorreta ou não informada');
     }
   }
   if (trocaSenha) {
