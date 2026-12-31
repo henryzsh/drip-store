@@ -17,6 +17,7 @@ import {
     calculateSubtotal,
     calculateTotal,
     getItemOriginalPrice,
+    getItemKey,
     getItemQuantity,
     getItemTotal,
     getItemUnitPrice,
@@ -110,7 +111,7 @@ function ShoppingCartPage() {
 
                                         return (
                                             <li
-                                                key={item.id}
+                                                key={getItemKey(item)}
                                                 className="flex flex-col gap-5 lg:flex-row lg:justify-between lg:border-b lg:pb-5"
                                             >
                                                 <div className="flex items-start gap-5">
@@ -128,20 +129,21 @@ function ShoppingCartPage() {
                                                             {item.name || item.nome}
                                                         </h3>
 
-                                                        {!!(item.color || item.cor) && (
+                                                        {!!(item.selectedColor) && (
                                                             <p className="text-light-gray text-xs font-medium lg:mb-1.25 lg:text-sm lg:tracking-[0.25px]">
                                                                 Cor:
-                                                                <span className="text-dark-gray ml-2 text-xs font-medium lg:text-sm lg:tracking-[0.25px]">
-                                                                    {item.color || item.cor}
-                                                                </span>
+                                                                <span
+                                                                    className="ml-2 inline-block h-4 w-4 rounded-full align-middle"
+                                                                    style={{ backgroundColor: item.selectedColor }}
+                                                                />
                                                             </p>
                                                         )}
 
-                                                        {!!(item.size || item.tamanho) && (
+                                                        {!!(item.selectedSize) && (
                                                             <p className="text-light-gray text-xs font-medium lg:text-sm lg:tracking-[0.25px]">
                                                                 Tamanho:
                                                                 <span className="text-dark-gray ml-2 text-xs font-medium lg:text-sm lg:tracking-[0.25px]">
-                                                                    {item.size || item.tamanho}
+                                                                    {item.selectedSize}
                                                                 </span>
                                                             </p>
                                                         )}
@@ -151,9 +153,9 @@ function ShoppingCartPage() {
                                                 <div className="flex flex-col justify-center gap-5 lg:flex-row lg:items-center">
                                                     <QuantityControl
                                                         quantity={quantity}
-                                                        onDecrease={() => decreaseQty(item.id)}
-                                                        onIncrease={() => increaseQty(item.id)}
-                                                        onRemove={() => removeFromCart(item.id)}
+                                                        onDecrease={() => decreaseQty(getItemKey(item))}
+                                                        onIncrease={() => increaseQty(getItemKey(item))}
+                                                        onRemove={() => removeFromCart(getItemKey(item))}
                                                     />
 
                                                     <PriceBlock

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '@/context/CartContext';
 import { formatBRL } from '@/utils/money';
+import { getItemKey } from '@/utils/cart';
 import { calculateCheckoutTotal } from '@/utils/checkout';
 import productFallbackImage from '@/assets/images/products/nike-black.png';
 
@@ -19,7 +20,7 @@ function OrderSummary() {
             <div className="border-t border-light-gray-2" />
 
             {cartItems.map((item) => (
-                <div key={item.id} className="flex gap-5">
+                <div key={getItemKey(item)} className="flex gap-5">
                     <div className="flex h-14.5 w-17.75 items-center justify-center rounded bg-[#E2E3FF]">
                         <img
                             className="w-15"
@@ -34,6 +35,11 @@ function OrderSummary() {
                     <div className="flex min-h-14.5 items-center">
                         <p className="text-sm font-bold leading-5 tracking-[0.75px] text-dark-gray">
                             {item.name || item.nome}
+                            {!!item.selectedSize && (
+                                <span className="block text-xs font-medium text-light-gray">
+                                    Tamanho: {item.selectedSize}
+                                </span>
+                            )}
                         </p>
                     </div>
                 </div>

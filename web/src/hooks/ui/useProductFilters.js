@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { productsData, productFilters } from '@/data/productsData';
 import { normalize } from '@/utils/text';
+import { getActivePrice } from '@/utils/money';
 
 export function useProductFilters() {
     const navigate = useNavigate();
@@ -87,9 +88,9 @@ export function useProductFilters() {
         }
 
         if (sortOption === 'menor-preco') {
-            filtered.sort((a, b) => a.price - b.price);
+            filtered.sort((a, b) => getActivePrice(a.price, a.price2) - getActivePrice(b.price, b.price2));
         } else if (sortOption === 'maior-preco') {
-            filtered.sort((a, b) => b.price - a.price);
+            filtered.sort((a, b) => getActivePrice(b.price, b.price2) - getActivePrice(a.price, a.price2));
         } else {
             filtered.sort((a, b) => {
                 const score = (p) => {

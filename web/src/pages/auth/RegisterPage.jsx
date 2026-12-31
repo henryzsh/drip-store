@@ -4,6 +4,8 @@ import { FaGoogle, FaFacebookF } from 'react-icons/fa6';
 import AuthLayout from '@/components/layouts/AuthLayout';
 import Input from '@/components/form/Input';
 import Field from '@/components/form/Field';
+import pexelsMelvin from '@/assets/images/auth/pexels-melvin.png';
+import pexelsMelvin2 from '@/assets/images/auth/pexels-melvin-2.png';
 
 function RegisterPage() {
   const { register, handleSubmit, formState: { errors } } = useForm();
@@ -95,12 +97,12 @@ function RegisterPage() {
 
           <div className="hidden xl:grid grid-cols-2 flex-1 items-start">
             <img
-              src="src/assets/images/auth/pexels-melvin.png"
+              src={pexelsMelvin}
               alt="Tênis"
               className="w-full object-contain drop-shadow-xl"
             />
             <img
-              src="src/assets/images/auth/pexels-melvin-2.png"
+              src={pexelsMelvin2}
               alt="Tênis"
               className="w-full object-contain drop-shadow-xl mt-54"
             />

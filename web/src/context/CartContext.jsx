@@ -1,7 +1,15 @@
 import { createContext, useState, useEffect, useMemo, useContext } from 'react';
 import { getActivePrice } from '@/utils/money';
+import { getItemKey } from '@/utils/cart';
+import { productsData } from '@/data/productsData';
 
 const STORAGE_KEY = 'meu_carrinho'
+
+// o endereço das imagens muda a cada build, então a imagem salva pode não existir mais
+function refreshImage(item) {
+  const product = productsData.find(({ id }) => id === item.id)
+  return product ? { ...item, image: product.image } : item
+}
 
 export const CartContext = createContext()
 
@@ -11,7 +19,7 @@ export function CartProvider({ children }) {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved) {
       try {
-        return JSON.parse(saved)
+        return JSON.parse(saved).map(refreshImage)
       } catch {
         return []
       }
@@ -34,10 +42,11 @@ export function CartProvider({ children }) {
 
   const addToCart = (product) => {
     setCartItems((prev) => {
-      const exists = prev.find((item) => item.id === product.id)
+      const key = getItemKey(product)
+      const exists = prev.some((item) => getItemKey(item) === key)
       if (exists) {
         return prev.map((item) =>
-          item.id === product.id
+          getItemKey(item) === key
             ? { ...item, qty: (item.qty || 1) + 1 }
             : item
         )
@@ -46,28 +55,28 @@ export function CartProvider({ children }) {
     })
   }
 
-  const increaseQty = (id) => {
+  const increaseQty = (key) => {
     setCartItems((prev) =>
       prev.map((item) =>
-        item.id === id
+        getItemKey(item) === key
           ? { ...item, qty: (item.qty || 1) + 1 }
           : item
       )
     );
   }
 
-  const decreaseQty = (id) => {
+  const decreaseQty = (key) => {
     setCartItems((prev) =>
       prev.map((item) =>
-        item.id === id
+        getItemKey(item) === key
           ? { ...item, qty: Math.max((item.qty || 1) - 1, 1) }
           : item
       )
     );
   }
 
-  const removeFromCart = (id) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id))
+  const removeFromCart = (key) => {
+    setCartItems((prev) => prev.filter((item) => getItemKey(item) !== key))
   }
 
   const clearCart = () => setCartItems([])

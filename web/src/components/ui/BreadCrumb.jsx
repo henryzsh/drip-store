@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 
 
-const BreadCrumbItem = ({ to, name }) => {
+const BreadCrumbItem = ({ to, name }) => (
   <>
     <span>/</span>
     <Link to={to} className="hover:text-brand-primary hover:underline">{name}</Link>
   </>
-}
+)
 
 function BreadCrumb({ product }) {
   if (!product) return null

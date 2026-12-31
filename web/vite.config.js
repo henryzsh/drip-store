@@ -16,7 +16,7 @@ export default defineConfig({
       '@utils': resolve(__dirname, 'src/utils'),
       '@layouts': resolve(__dirname, 'src/layouts'),
       '@routes': resolve(__dirname, 'src/routes'),
-      '@routes': resolve(__dirname, 'src/assets'),
+      '@assets': resolve(__dirname, 'src/assets'),
     }
   }
 })

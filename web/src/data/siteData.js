@@ -1,3 +1,6 @@
+import logoHeader from '@/assets/images/logos/logo-header.svg';
+import logoFooter from '@/assets/images/logos/logo-footer.svg';
+
 export const siteInfo = {
   name: "Digital Store",
   description:
@@ -62,6 +65,6 @@ export const socialLinks = [
 ]
 
 export const LogoData = {
-  header: { name: 'Logo Header', image: 'src/assets/images/logos/logo-header.svg' },
-  footer: { name: 'Logo Footer', image: '/src/assets/images/logos/logo-footer.svg' },
+  header: { name: 'Logo Header', image: logoHeader },
+  footer: { name: 'Logo Footer', image: logoFooter },
 }
