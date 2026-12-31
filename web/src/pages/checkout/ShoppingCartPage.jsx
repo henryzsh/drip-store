@@ -20,6 +20,7 @@ import {
     getItemQuantity,
     getItemTotal,
     getItemUnitPrice,
+    getRemainingStock,
 } from '@/utils/cart';
 
 import productFallbackImage from '@/assets/images/products/nike-black.webp';
@@ -93,6 +94,7 @@ function ShoppingCartPage() {
                                         const originalPrice = getItemOriginalPrice(item);
                                         const unitPrice = getItemUnitPrice(item);
                                         const totalPrice = getItemTotal(item);
+                                        const remaining = getRemainingStock(item, cartItems);
 
                                         return (
                                             <li
@@ -132,12 +134,21 @@ function ShoppingCartPage() {
                                                                 </span>
                                                             </p>
                                                         )}
+
+                                                        {remaining < 0 && (
+                                                            <p role="status" className="text-brand-primary mt-1 text-xs font-bold">
+                                                                {item.stock === 0
+                                                                    ? 'Esgotado. Remova para continuar.'
+                                                                    : `Estoque disponível: ${item.stock}. Diminua a quantidade.`}
+                                                            </p>
+                                                        )}
                                                     </div>
                                                 </div>
 
                                                 <div className="flex flex-col justify-center gap-5 lg:flex-row lg:items-center">
                                                     <QuantityControl
                                                         quantity={quantity}
+                                                        canIncrease={remaining > 0}
                                                         onDecrease={() => decreaseQty(getItemKey(item))}
                                                         onIncrease={() => increaseQty(getItemKey(item))}
                                                         onRemove={() => removeFromCart(getItemKey(item))}

@@ -2,18 +2,20 @@ import { Link } from 'react-router-dom';
 import { formatBRL } from '@/utils/money';
 import WishlistButton from '@/components/wishlist/WishlistButton';
 
-function ProductCard({ id, badge, name, image, category, categories, price, priceDiscount }) {
+function ProductCard({ id, badge, name, image, category, categories, price, priceDiscount, stock }) {
   const isShoe = categories.some(({ value }) => value === 'tenis');
+
+  const label = stock === 0 ? 'Esgotado' : badge;
 
   return (
     <div className="relative overflow-hidden rounded-lg">
 
-      {badge && (
+      {label && (
         <div
           className="absolute top-0 left-0 m-3 text-xs text-dark-gray-2 font-bold py-1 xl:py-2 px-2 xl:px-3 rounded-full z-10"
           style={{ background: '#E7FF86' }}
         >
-          {badge}
+          {label}
         </div>
       )}
 

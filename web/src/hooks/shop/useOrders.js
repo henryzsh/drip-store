@@ -17,5 +17,7 @@ export function useCreateOrder() {
   return useMutation({
     mutationFn: backend.createOrder,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['orders'] }),
+    // também no erro: o pedido pode falhar porque o estoque mudou
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['products'] }),
   });
 }

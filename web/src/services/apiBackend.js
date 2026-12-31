@@ -99,6 +99,7 @@ export async function getProducts() {
       // na API, desconto zero ou igual ao preço quer dizer "sem desconto"
       priceDiscount: product.price_with_discount < product.price ? product.price_with_discount || undefined : undefined,
       code: product.code,
+      stock: product.stock,
       rating: product.rating ?? 0,
       reviews: product.reviews,
       sizes: optionValues('text'),

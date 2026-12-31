@@ -2,7 +2,17 @@ import { Star } from 'lucide-react';
 import { formatBRL } from '@/utils/money';
 import WishlistButton from '@/components/wishlist/WishlistButton';
 
-function BuyBox({ id, name, reference, stars, rating, price, priceDiscount, description, onBuy, children }) {
+const LOW_STOCK = 5;
+
+function getStockMessage(stock, remaining) {
+  if (stock == null) return '';
+  if (stock === 0) return 'Produto esgotado';
+  if (remaining <= 0) return 'Todas as unidades disponíveis já estão no seu carrinho';
+  if (stock <= LOW_STOCK) return stock === 1 ? 'Última unidade' : `Últimas ${stock} unidades`;
+  return 'Em estoque';
+}
+
+function BuyBox({ id, name, reference, stars, rating, price, priceDiscount, description, stock, remaining, onBuy, children }) {
   return (
     <div className="flex w-full flex-col gap-5">
       <div>
@@ -46,12 +56,15 @@ function BuyBox({ id, name, reference, stars, rating, price, priceDiscount, desc
 
       {children}
 
+      <p role="status" className="text-sm font-bold text-dark-gray-2 empty:hidden">{getStockMessage(stock, remaining)}</p>
+
       <button
         type="button"
         onClick={onBuy}
-        className="h-12 w-full cursor-pointer rounded bg-warning text-base font-bold text-white transition-colors duration-300 hover:bg-warning-hover md:w-55"
+        disabled={remaining <= 0}
+        className="h-12 w-full cursor-pointer rounded bg-warning text-base font-bold text-white transition-colors duration-300 hover:bg-warning-hover disabled:cursor-not-allowed disabled:bg-light-gray md:w-55"
       >
-        COMPRAR
+        {stock === 0 ? 'ESGOTADO' : 'COMPRAR'}
       </button>
     </div>
   );

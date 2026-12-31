@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '@/context/CartContext';
+import { getRemainingStock } from '@/utils/cart';
 import Gallery from '@/components/ui/Gallery';
 import BuyBox from './BuyBox';
 import CartToast from './CartToast';
@@ -8,7 +9,7 @@ import ProductOptions from './ProductOptions';
 
 function ProductDetails({ product }) {
   const navigate = useNavigate();
-  const { addToCart } = useCart();
+  const { addToCart, cartItems } = useCart();
   const { sizes = [], colors = [] } = product;
 
   const [toast, setToast] = useState(false);
@@ -55,6 +56,8 @@ function ProductDetails({ product }) {
         price={product.price}
         priceDiscount={product.priceDiscount}
         description={product.description}
+        stock={product.stock}
+        remaining={getRemainingStock(product, cartItems)}
         onBuy={handleBuy}
       >
         <ProductOptions
