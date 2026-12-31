@@ -25,16 +25,21 @@ Uma loja completa: a pessoa procura o produto, escolhe tamanho e cor, usa cupom,
 
 ## 2º lugar no Geração Tech
 
-Este projeto me fez ficar em **2º lugar no Geração Tech**, entre os **25 melhores**.
+Com a primeira versão deste projeto, feita em 2024, o nosso grupo ficou em **2º lugar no Geração Tech**, formação do IEL Ceará em parceria com o Governo do Estado, e entre os **25 melhores**. A conquista é dos três: [Henry, Iporã e Nathan](#quem-fez).
 
-A versão que chegou lá foi feita em grupo. Depois eu continuei e melhorei o site e a API: refiz a API seguindo o escopo oficial, liguei os dois, fechei falhas de segurança e escrevi testes.
+<div align="center">
+<img src="docs/imagens/mencao-honrosa.jpg" width="560" alt="Certificado de menção honrosa do Geração Tech para Henry Kauã, entre os 25 melhores alunos da formação Desenvolvedor Full Stack, de setembro a dezembro de 2024">
+<br><sub>Menção honrosa entre os 25 melhores alunos. O certificado é individual, e este é o do Henry.</sub>
+</div>
+
+A versão que está aqui é a continuação, que fiz depois do programa: refiz a API seguindo o escopo oficial, liguei o site a ela, fechei falhas de segurança e escrevi testes.
 
 ## Recursos
 
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/imagens/produtos.jpg" alt="Lista de produtos com os filtros Nike e Adidas marcados"><br><b>Catálogo</b>: busca com sugestões, filtros por marca, categoria, gênero e condição, e ordem por preço.</td>
-<td width="50%" valign="top"><img src="docs/imagens/produto.jpg" alt="Página de um tênis, com fotos, preço, tamanhos e cores"><br><b>Produto</b>: fotos, avaliação, desconto, tamanhos e cores.</td>
+<td width="50%" valign="top"><img src="docs/imagens/produto.jpg" alt="Página de um tênis, com fotos, preço, tamanhos e cores"><br><b>Produto</b>: foto, avaliação, desconto, tamanhos e cores.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/imagens/carrinho.jpg" alt="Carrinho com dois produtos, cupom aplicado e o resumo dos valores"><br><b>Carrinho</b>: quantidade, cupom de desconto e resumo do pedido. Continua lá depois de fechar o navegador.</td>
@@ -44,6 +49,7 @@ A versão que chegou lá foi feita em grupo. Depois eu continuei e melhorei o si
 
 - **Funciona no celular e no computador**, e a busca, o carrinho e as janelas também pelo teclado.
 - **O preço vem do banco.** Na API, o total nunca sai do que o navegador envia, e duas compras ao mesmo tempo não vendem a mesma unidade.
+- **O estoque aparece na loja.** Com a API ligada, o site avisa quando restam poucas unidades e não deixa comprar o que acabou.
 - **O cartão não fica guardado.** Só o nome do titular e os 4 últimos números.
 - **Cada um vê só o que é seu.** Conta e pedidos exigem login, e só o administrador cadastra produtos.
 
@@ -141,7 +147,8 @@ Para desligar, aperte <kbd>Ctrl</kbd>+<kbd>C</kbd> nos dois terminais e rode `do
 | Mudar ou incluir um produto do site | Edito `web/src/data/catalog.json`. O `npm run seed` põe na API os novos, sem mexer nos que já existem |
 | Virar administrador da API | Crio a conta e rodo `npm run admin -- email@exemplo.com` na pasta `api` |
 | Testar a API | `npm test` na pasta `api`, com o banco ligado |
-| Conferir o site antes de enviar | `npm run lint` e `npm run build` na pasta `web` |
+| Conferir o site antes de enviar | `npm run lint`, `npm test` e `npm run build` na pasta `web` |
+| Ver se os testes passaram | O GitHub roda todos a cada envio. O resultado fica na aba Actions |
 | Publicar | O que entra na `main` vai para o ar sozinho pela Cloudflare |
 
 Os endereços da API, os limites e o que fazer antes de hospedar estão no [README da API](api/README.md).
