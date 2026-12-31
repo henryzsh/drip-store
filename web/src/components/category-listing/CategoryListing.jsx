@@ -5,10 +5,11 @@ function CategoryListing({ data = [] }) {
   const [hoverIndex, setHoverIndex] = useState(null);
 
   return (
-    <div className="scroll-container flex overflow-x-auto md:grid md:grid-cols-5 md:overflow-visible md:max-w-4xl md:mx-auto items-center h-43">
+    <div className="flex flex-wrap justify-center gap-y-6 md:grid md:grid-cols-5 md:max-w-4xl md:mx-auto items-center py-3">
       {data.map((category, i) => (
         <div
           key={category.name}
+          className="w-1/3 md:w-auto"
           onMouseEnter={() => setHoverIndex(i)}
           onMouseLeave={() => setHoverIndex(null)}
           style={{

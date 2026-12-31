@@ -8,7 +8,7 @@ function InfoPage({ page }) {
     return (
         <Layout>
             <Section title={title}>
-                <div className="flex flex-col gap-8 rounded bg-white p-7.5 lg:p-10">
+                <div className="grid gap-8 rounded bg-white p-7.5 lg:grid-cols-2 lg:gap-x-16 lg:p-10">
                     {sections.map((section, index) => (
                         <section key={index} className="max-w-3xl">
                             {section.title && (

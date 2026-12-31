@@ -4,13 +4,13 @@ function CategoryCard({ name, image, link, isActive, onMouseEnter, onMouseLeave 
   return (
     <Link
       to={link}
-      className="flex flex-col items-center text-center px-3 xl:px-0 no-underline!"
+      className="flex flex-col items-center text-center no-underline!"
       title={name}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
       <figure
-        className="flex justify-center items-center bg-white rounded-full w-24 xl:w-28 h-24 xl:h-28 m-0"
+        className="flex justify-center items-center bg-white rounded-full w-22 md:w-24 xl:w-28 h-22 md:h-24 xl:h-28 m-0"
         style={{
           boxShadow: isActive ? '0px 4px 25px 0px #0000000D' : 'none',
         }}
@@ -18,6 +18,7 @@ function CategoryCard({ name, image, link, isActive, onMouseEnter, onMouseLeave 
         <img
           src={image}
           alt={name}
+          className="max-w-[85%]"
           style={{
             filter: isActive ? 'none' : 'grayscale(100%) brightness(1.5)',
             transform: isActive ? 'scale(1.05)' : 'scale(1)',

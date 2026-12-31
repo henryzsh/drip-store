@@ -11,7 +11,7 @@ function Logo({ isFooter }) {
         alt={logo.name}
         width={253}
         height={44}
-        className="w-40 lg:w-[253px] max-w-none"
+        className="w-32 min-[360px]:w-40 lg:w-[253px] max-w-none"
       />
     </Link>
   );

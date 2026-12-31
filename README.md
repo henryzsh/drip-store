@@ -10,6 +10,8 @@ Loja virtual de tênis, roupas e acessórios, do catálogo ao pedido.
 
 É um projeto de estudo: nenhuma compra é cobrada nem entregue. O site no ar funciona sem a API e guarda conta, carrinho e pedidos só no navegador de quem usa.
 
+Para testar, entre com `teste@example.com` e a senha `teste1234`. No pagamento, use o cartão `4242 4242 4242 4242` com qualquer validade futura e CVV. Essa conta existe só no site sem a API.
+
 ## O que faz
 
 - Mostra os produtos com busca, filtros e ordenação

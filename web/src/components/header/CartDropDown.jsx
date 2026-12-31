@@ -47,7 +47,7 @@ function CartDropDown() {
 
       <div
         ref={dropdownRef}
-        className={`absolute right-0 bg-white shadow-lg rounded-md z-50 w-[90vw] xl:w-72 transition-opacity duration-300 ${
+        className={`absolute right-0 bg-white shadow-lg rounded-md z-50 w-[90vw] md:w-80 transition-opacity duration-300 ${
           visible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         style={{ top: '2.5rem' }}

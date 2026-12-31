@@ -9,21 +9,21 @@ function ProfileUser() {
   if (!user) return null;
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="hidden items-center gap-4 md:flex">
       <Link
         to="/meu-perfil"
         aria-label="Meu perfil"
         className="flex items-center gap-2 text-brand-primary transition-colors hover:text-brand-tertiary"
       >
         <User size={26} />
-        <span className="hidden max-w-32 truncate text-sm font-semibold md:inline">
+        <span className="max-w-32 truncate text-sm font-semibold">
           Olá, {getFirstName(user.nome)}
         </span>
       </Link>
       <button
         type="button"
         onClick={logout}
-        className="hidden cursor-pointer items-center gap-1 text-sm font-semibold text-dark-gray-2 transition-colors hover:text-brand-primary md:flex"
+        className="flex cursor-pointer items-center gap-1 text-sm font-semibold text-dark-gray-2 transition-colors hover:text-brand-primary"
       >
         <LogOut size={18} />
         Sair

@@ -4,12 +4,10 @@ export const pagesData = {
   sobre: {
     title: 'Sobre a Digital Store',
     sections: [
-      {
-        text: [
-          'A Digital Store é uma loja virtual de tênis, roupas e acessórios.',
-          'O site é um projeto de estudo, feito a partir do desafio Projeto Digital Store, da Digital College. Os produtos e os preços são de demonstração.',
-        ],
-      },
+      { title: 'Quem somos', text: ['A Digital Store é uma loja virtual de tênis, roupas e acessórios. Reunimos marcas conhecidas, como Nike, Adidas, Puma e K-Swiss, em um lugar simples de navegar e de comprar.'] },
+      { title: 'O que você encontra', text: ['Tênis para corrida, treino e dia a dia, além de camisetas, calças, bonés e headphones. Há produtos novos e usados, e a página de cada um mostra tamanhos, cores e avaliações.'] },
+      { title: 'Como comprar', text: ['Escolha o tamanho e a cor, coloque no carrinho e entre na sua conta para fechar o pedido. O cupom DESCONTO10 dá 10% de desconto.', 'Depois da compra, o pedido fica em Meus Pedidos.'] },
+      { title: 'Sobre o projeto', text: ['Este site é um projeto de estudo, feito a partir do desafio Projeto Digital Store, da Digital College. Os produtos e os preços são de demonstração, e nada é cobrado nem entregue.'] },
     ],
   },
   seguranca: {

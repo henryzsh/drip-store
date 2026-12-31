@@ -56,21 +56,3 @@ body {
   animation: fadeSlideOut 0.6s ease forwards;
   z-index: 1;
 }
-
-.scroll-container {
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.scroll-container::-webkit-scrollbar {
-  height: 0;
-}
-
-.scroll-container:hover::-webkit-scrollbar {
-  height: 8px;
-}
-
-.scroll-container::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.3);
-  border-radius: .25rem;
-}
