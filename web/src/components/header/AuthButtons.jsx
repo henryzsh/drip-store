@@ -6,7 +6,7 @@ function AuthButtons({ onClose }) {
       <Link
         to="/cadastrar"
         onClick={onClose}
-        className="text-dark-gray-3! text-base hover:text-brand-primary! transition-colors duration-200 underline"
+        className="text-dark-gray-2! text-base hover:text-brand-primary! transition-colors duration-200 underline"
       >
         Cadastre-se
       </Link>
@@ -14,7 +14,7 @@ function AuthButtons({ onClose }) {
       <Link
         to="/entrar"
         onClick={onClose}
-        className="w-full xl:w-28.5 h-10 flex items-center justify-center bg-brand-primary hover:bg-brand-tertiary text-white no-underline! text-sm font-bold rounded-lg transition-colors duration-200"
+        className="w-full xl:w-28.5 h-10 flex items-center justify-center bg-brand-primary hover:bg-brand-tertiary text-white no-underline! text-sm font-bold rounded transition-colors duration-200"
       >
         Entrar
       </Link>

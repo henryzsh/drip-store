@@ -5,10 +5,10 @@ import { productsData } from '@/data/productsData';
 
 const STORAGE_KEY = 'meu_carrinho'
 
-// o endereço das imagens muda a cada build, então a imagem salva pode não existir mais
-function refreshImage(item) {
+// preço, imagem e nomes de campo podem ter mudado desde que o carrinho foi salvo
+function refreshItem(item) {
   const product = productsData.find(({ id }) => id === item.id)
-  return product ? { ...item, image: product.image } : item
+  return product ? { ...item, ...product } : item
 }
 
 export const CartContext = createContext()
@@ -19,7 +19,7 @@ export function CartProvider({ children }) {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved) {
       try {
-        return JSON.parse(saved).map(refreshImage)
+        return JSON.parse(saved).map(refreshItem)
       } catch {
         return []
       }
@@ -29,7 +29,7 @@ export function CartProvider({ children }) {
 
   const total = useMemo(() =>
     cartItems.reduce((sum, item) =>
-      sum + getActivePrice(item.price, item.price2) * (item.qty || 1), 0
+      sum + getActivePrice(item.price, item.priceDiscount) * (item.qty || 1), 0
     ), [cartItems])
 
   const totalQty = useMemo(() =>

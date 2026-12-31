@@ -17,7 +17,7 @@ export const sliderData = [
         title: "Queima de Estoque Nike 🔥",
         subtitle: "Melhores ofertas personalizadas",
         description: "Consequat culpa exercitation mollit nisi excepteur do tempor laboris eiusmod nure consectetur.",
-        image: tenisNike,
+        src: tenisNike,
         label: "Ver Ofertas",
         link: "/produtos?brand=nike",
     },
@@ -26,7 +26,7 @@ export const sliderData = [
         subtitle: "Edição limitada",
         description:
             "Consequat culpa exercitation mollit nisi excepteur do tempor laboris eiusmod nure consectetur.",
-        image: tenisKswis,
+        src: tenisKswis,
         label: "Ver Ofertas",
         link: "/produtos?brand=k-swiss",
     },
@@ -35,7 +35,7 @@ export const sliderData = [
         subtitle: "Novidades imperdíveis",
         description:
             "Consequat culpa exercitation mollit nisi excepteur do tempor laboris eiusmod nure consectetur.",
-        image: tenisAdidas,
+        src: tenisAdidas,
         label: "Ver Coleção",
         link: "/produtos?brand=adidas",
     },
@@ -44,7 +44,7 @@ export const sliderData = [
         subtitle: "Edição Colecionador",
         description:
             "Consequat culpa exercitation mollit nisi excepteur do tempor laboris eiusmod nure consectetur.",
-        image: tenisAirJordan,
+        src: tenisAirJordan,
         label: "Ver Promoção",
         link: "/produtos?filter=jordan",
     },

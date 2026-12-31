@@ -1,102 +1,35 @@
-import { useState } from 'react';
-
-function ProductOptions({
-  sizes = [],
-  colors = [],
-  selectedSize,
-  selectedColor,
-  onSizeChange,
-  onColorChange,
-}) {
-  const [internalSize, setInternalSize] = useState(sizes[2] ?? sizes[0] ?? null)
-  const [internalColor, setInternalColor] = useState(colors[1] ?? colors[0] ?? null)
-
-  const activeSize = selectedSize ?? internalSize
-  const activeColor = selectedColor ?? internalColor
-
-  const handleSizeClick = (size) => {
-    setInternalSize(size)
-    onSizeChange?.(size)
-  }
-
-  const handleColorClick = (color) => {
-    setInternalColor(color)
-    onColorChange?.(color)
-  }
+function ProductOptions({ title, options = [], shape = 'square', type = 'text', radius = '4px', value, onChange }) {
+  if (!options.length) return null;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div>
+      {title && <p className="mb-2 text-sm font-bold text-light-gray">{title}</p>}
+      <div className="flex flex-wrap items-center gap-3">
+        {options.map((option) => {
+          const isSelected = option === value
+          const isColor = type === 'color'
+          const shapeClass = shape === 'circle' ? 'h-[31px] w-[31px] rounded-full' : 'h-11.5 min-w-11.5 px-2'
+          const colorRing = isSelected ? 'ring-2 ring-brand-primary ring-offset-2' : 'ring-1 ring-light-gray-2'
+          const textRing = isSelected ? 'ring-2 ring-inset ring-brand-primary' : 'ring-1 ring-inset ring-light-gray-2'
 
-      {sizes.length > 0 && (
-        <div className="flex flex-col gap-2">
-          <p className="text-base font-medium text-dark-gray-3">Tamanho</p>
-          <div className="flex flex-wrap gap-2">
-            {sizes.map((size) => {
-              const isSelected = activeSize === size
-              return (
-                <div
-                  key={size}
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={isSelected}
-                  onClick={() => handleSizeClick(size)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleSizeClick(size)}
-                  style={{ borderRadius: '15%' }}
-                  className={`w-10 h-10 flex items-center justify-center cursor-pointer font-medium select-none transition-all duration-300 border-2 ${
-                    isSelected
-                      ? 'bg-brand-primary text-white border-brand-primary'
-                      : 'bg-white text-light-gray border-light-gray'
-                  }`}
-                >
-                  {size}
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      )}
-
-      {colors.length > 0 && (
-        <div className="flex flex-col gap-2 mb-2">
-          <p className="text-base font-medium text-dark-gray-3 m-0 mb-1">Cor</p>
-          <div className="flex flex-wrap items-center gap-2">
-            {colors.map((color) => {
-              const isSelected = activeColor === color
-              return (
-                <div
-                  key={color}
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={isSelected}
-                  onClick={() => handleColorClick(color)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleColorClick(color)}
-                  style={{
-                    borderRadius: '50%',
-                    border: isSelected ? '2px solid #C92071' : '2px solid transparent',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease',
-                    userSelect: 'none',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '2.5rem',
-                      height: '2.5rem',
-                      backgroundColor: color,
-                      borderRadius: '50%',
-                      border: '2px solid white',
-                    }}
-                  />
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      )}
-
+          return (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={isSelected}
+              aria-label={isColor ? `Cor ${option}` : undefined}
+              onClick={() => onChange?.(option)}
+              className={`flex cursor-pointer items-center justify-center bg-white transition-shadow ${shapeClass} ${isColor ? colorRing : textRing} ${shape === 'circle' ? 'text-sm' : 'text-2xl'} text-dark-gray-2`}
+              style={{
+                backgroundColor: isColor ? option : undefined,
+                borderRadius: shape === 'square' ? radius : undefined,
+              }}
+            >
+              {!isColor && option}
+            </button>
+          )
+        })}
+      </div>
     </div>
   );
 }

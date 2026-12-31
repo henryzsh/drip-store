@@ -13,17 +13,17 @@ function HomePage() {
     return (
         <Layout>
             <HeroSlider items={sliderData} />
-            <Section title="Coleções em Destaque">
+            <Section title="Coleções em destaque" titleAlign="center">
                 <CollectionListing data={collectionsData} />
             </Section>
-            <Section title="Categorias em Destaque" titleAlign="center">
+            <Section title="Categorias em destaque" titleAlign="center">
                 <CategoryListing data={categoriesData} />
             </Section>
             <Section
-                title="Produtos em Alta"
+                title="Produtos em alta"
                 link={{ text: 'Ver todos', href: '/produtos' }}
             >
-                <ProductListing data={productsData} numProducts={8} />
+                <ProductListing products={productsData.slice(0, 8)} />
             </Section>
             <Section className="bg-white pt-18 pb-5 xl:pb-12">
                 <SpecialOffer data={offersData} />

@@ -10,8 +10,8 @@ export function useSearch() {
 
     const filterOptions = useMemo(() => [
         ...productsData.map((p) => p.name),
-        ...productFilters.brand.map((b) => b.name),
-        ...productFilters.category.map((c) => c.name),
+        ...productFilters.brand.map((b) => b.text),
+        ...productFilters.category.map((c) => c.text),
     ], [])
 
     const filteredSuggestions = useMemo(() =>

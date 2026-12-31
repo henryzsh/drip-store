@@ -61,10 +61,10 @@ function CartDropDown() {
           )}
 
           {cartItems.map((item) => {
-            const { id, name, category, price, price2, qty = 1, image, selectedSize, selectedColor } = item
+            const { id, name, category, price, priceDiscount, qty = 1, image, selectedSize, selectedColor } = item
             const itemKey = getItemKey(item)
-            const activePrice = getActivePrice(price, price2)
-            const hasPromo = parseFloat(price2) === activePrice
+            const activePrice = getActivePrice(price, priceDiscount)
+            const hasPromo = parseFloat(priceDiscount) === activePrice
 
             return (
               <div

@@ -9,17 +9,17 @@ function Section({
 }) {
   return (
     <section className={`my-8 xl:my-12 ${className}`}>
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto px-4">
 
         {title && (
-          <div className={`flex items-center mb-6 px-2 ${titleAlign === 'center' ? 'justify-center' : 'justify-between'}`}>
-            <h2 className="text-2xl! xl:text-3xl! font-bold text-dark-gray-2! no-underline!">
+          <div className={`flex items-center mb-6 gap-4 ${titleAlign === 'center' ? 'justify-center' : 'justify-between'}`}>
+            <h2 className="text-2xl! font-bold text-dark-gray-2! no-underline!">
               {title}
             </h2>
             {link?.href && (
               <Link
                 to={link.href}
-                className="text-base text-brand-primary! font-bold hover:text-brand-tertiary! transition-colors duration-200 flex items-center gap-2 no-underline!"
+                className="text-base md:text-lg shrink-0 text-brand-primary! hover:text-brand-tertiary! transition-colors duration-200 flex items-center gap-2 no-underline!"
               >
                 {link.text}
                 <span aria-hidden>→</span>

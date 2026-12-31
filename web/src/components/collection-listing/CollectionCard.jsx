@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 function CollectionCard({ badge, name, label, image, link, width, rotate, top, left }) {
   return (
-    <div className="relative h-56 xl:h-60 overflow-hidden rounded-lg bg-sky-100 shadow-md">
+    <div className="relative h-56 xl:h-60 overflow-hidden rounded bg-sky-100 shadow-md">
       <Link to={link} title={name} className="block h-full relative">
 
         {badge && (

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { FaFacebookF, FaInstagram, FaXTwitter } from 'react-icons/fa6';
 import { siteInfo, menuFooter, socialLinks } from '@/data/siteData';
 import Logo from './Logo';
+import FooterInfo from './FooterInfo';
 
 const socialIcons = {
   facebook:  FaFacebookF,
@@ -11,13 +12,13 @@ const socialIcons = {
 
 function Footer() {
   return (
-    <footer className="bg-dark-gray text-white px-4 pt-10 pb-6">
-      <div className="max-w-7xl mx-auto">
+    <footer className="bg-dark-gray text-white pt-10 pb-6">
+      <div className="max-w-7xl mx-auto px-4">
         <div className="flex flex-wrap gap-8 xl:gap-0">
 
           <div className="w-full xl:w-4/12">
             <Logo isFooter />
-            <p className="mt-4 mb-6 max-w-xs text-sm leading-relaxed text-light-gray-2">
+            <p className="mt-4 mb-6 max-w-xs text-sm leading-relaxed text-white">
               {siteInfo.description}
             </p>
             <div className="flex gap-4" role="list">
@@ -42,24 +43,8 @@ function Footer() {
           </div>
 
           <div className="flex w-full xl:w-5/12 gap-8 xl:gap-0">
-            {menuFooter.map(({ title, items }, i) => (
-              <div key={i} className="flex-1">
-                <h3 className="mt-0 mb-4 text-lg! font-semibold text-white">
-                  {title}
-                </h3>
-                <ul className="list-none p-0 m-0 flex flex-col gap-2">
-                  {items.map(({ name, link }, j) => (
-                    <li key={j}>
-                      <Link
-                        to={link}
-                        className="text-sm text-light-gray-2! hover:text-brand-primary! no-underline! transition-colors duration-200"
-                      >
-                        {name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {menuFooter.map((menu) => (
+              <FooterInfo key={menu.title} {...menu} />
             ))}
           </div>
 
@@ -71,7 +56,7 @@ function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title={siteInfo.address}
-                className="text-sm text-light-gray-2! hover:text-brand-primary! no-underline! transition-colors duration-200 leading-relaxed"
+                className="text-sm text-white! hover:text-brand-primary! no-underline! transition-colors duration-200 leading-relaxed"
               >
                 {siteInfo.address}
               </a>
@@ -79,7 +64,7 @@ function Footer() {
             <a
               href={`tel:${siteInfo.phone.replace(/\D/g, '')}`}
               title={siteInfo.phone}
-              className="text-sm text-light-gray-2! hover:text-brand-primary! no-underline! transition-colors duration-200"
+              className="text-sm text-white! hover:text-brand-primary! no-underline! transition-colors duration-200"
             >
               {siteInfo.phone}
             </a>
@@ -89,7 +74,7 @@ function Footer() {
 
         <hr className="border-white opacity-20 mt-8 mb-5" />
 
-        <div className="text-center text-sm text-light-gray-2">
+        <div className="text-center text-sm text-white">
           <span>&copy; {new Date().getFullYear()} {siteInfo.name}</span>
         </div>
 

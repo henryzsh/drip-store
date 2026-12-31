@@ -15,7 +15,7 @@ function BreadCrumb({ product }) {
   const linkClass = "hover:text-brand-primary hover:underline"
 
   return (
-    <nav aria-label="Breadcrumb" className="m-4">
+    <nav aria-label="Breadcrumb" className="mb-6">
       <div className="flex flex-wrap items-center gap-1 text-lg xl:text-base text-dark-gray-2 font-bold leading-none">
 
         <Link to="/" className="hover:text-brand-primary hover:underline">

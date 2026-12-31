@@ -15,7 +15,7 @@ export const productsData = [
     link: "/produto/1",
     image: nikeBlack,
     price: 200,
-    price2: 100,
+    priceDiscount: 100,
     photos: [
       { image: nikeBlack, bgcolor: "#E2E3FF" },
       { image: nikeBlack, bgcolor: "#FFE8BC" },
@@ -41,7 +41,7 @@ export const productsData = [
     link: "/produto/2",
     image: nikeBlue,
     price: 200,
-    price2: 150,
+    priceDiscount: 150,
     photos: [
       { image: nikeBlue, bgcolor: "#E2E3FF" },
       { image: nikeBlue, bgcolor: "#FFE8BC" },
@@ -67,7 +67,7 @@ export const productsData = [
     link: "/produto/3",
     image: nikeGreen,
     price: 250,
-    price2: 200,
+    priceDiscount: 200,
     photos: [
       { image: nikeGreen, bgcolor: "#E2E3FF" },
       { image: nikeGreen, bgcolor: "#FFE8BC" },
@@ -93,7 +93,7 @@ export const productsData = [
     link: "/produto/4",
     image: nikeGreen,
     price: 480,
-    price2: 370,
+    priceDiscount: 370,
     photos: [
       { image: nikeGreen, bgcolor: "#E2E3FF" },
       { image: nikeGreen, bgcolor: "#FFE8BC" },
@@ -119,7 +119,7 @@ export const productsData = [
     link: "/produto/5",
     image: nikeBlue,
     price: 220,
-    price2: 110,
+    priceDiscount: 110,
     photos: [
       { image: nikeBlue, bgcolor: "#E2E3FF" },
       { image: nikeBlue, bgcolor: "#FFE8BC" },
@@ -145,7 +145,7 @@ export const productsData = [
     link: "/produto/6",
     image: nikeBlack,
     price: 210,
-    price2: 160,
+    priceDiscount: 160,
     photos: [
       { image: nikeBlack, bgcolor: "#E2E3FF" },
       { image: nikeBlack, bgcolor: "#FFE8BC" },
@@ -171,7 +171,7 @@ export const productsData = [
     link: "/produto/7",
     image: nikeBlue,
     price: 190,
-    price2: 140,
+    priceDiscount: 140,
     photos: [
       { image: nikeBlue, bgcolor: "#E2E3FF" },
       { image: nikeBlue, bgcolor: "#FFE8BC" },
@@ -197,7 +197,7 @@ export const productsData = [
     link: "/produto/8",
     image: nikeBlack,
     price: 150,
-    price2: 100,
+    priceDiscount: 100,
     photos: [
       { image: nikeBlack, bgcolor: "#E2E3FF" },
       { image: nikeBlack, bgcolor: "#FFE8BC" },
@@ -223,7 +223,7 @@ export const productsData = [
     link: "/produto/9",
     image: nikeGreen,
     price: 900,
-    price2: 750,
+    priceDiscount: 750,
     photos: [
       { image: nikeGreen, bgcolor: "#E2E3FF" },
       { image: nikeGreen, bgcolor: "#FFE8BC" },
@@ -241,31 +241,31 @@ export const productsData = [
 
 export const productFilters = {
   brand: [
-    { name: "Adidas",      value: "adidas" },
-    { name: "Balenciaga",  value: "Balenciaga" },
-    { name: "K-Swiss",     value: "k-swiss" },
-    { name: "Nike",        value: "nike" },
-    { name: "Puma",        value: "puma" },
+    { text: "Adidas",      value: "adidas" },
+    { text: "Balenciaga",  value: "balenciaga" },
+    { text: "K-Swiss",     value: "k-swiss" },
+    { text: "Nike",        value: "nike" },
+    { text: "Puma",        value: "puma" },
   ],
   category: [
-    { name: "Camisetas",       value: "camisetas" },
-    { name: "Calças",          value: "calcas" },
-    { name: "Bonés",           value: "bones" },
-    { name: "Headphones",      value: "headphones" },
-    { name: "Tênis",           value: "tenis" },
-    { name: "Esporte e lazer", value: "esporte-lazer" },
-    { name: "Casual",          value: "casual" },
-    { name: "Utilitário",      value: "utilitario" },
-    { name: "Corrida",         value: "corrida" },
+    { text: "Camisetas",       value: "camisetas" },
+    { text: "Calças",          value: "calcas" },
+    { text: "Bonés",           value: "bones" },
+    { text: "Headphones",      value: "headphones" },
+    { text: "Tênis",           value: "tenis" },
+    { text: "Esporte e lazer", value: "esporte-lazer" },
+    { text: "Casual",          value: "casual" },
+    { text: "Utilitário",      value: "utilitario" },
+    { text: "Corrida",         value: "corrida" },
   ],
   gender: [
-    { name: "Masculino", value: "masculino" },
-    { name: "Feminino",  value: "feminino" },
-    { name: "Unissex",   value: "unissex" },
+    { text: "Masculino", value: "masculino" },
+    { text: "Feminino",  value: "feminino" },
+    { text: "Unissex",   value: "unissex" },
   ],
   condition: [
-    { name: "Novo",  value: "novo" },
-    { name: "Usado", value: "usado" },
+    { text: "Novo",  value: "novo" },
+    { text: "Usado", value: "usado" },
   ],
 }
 

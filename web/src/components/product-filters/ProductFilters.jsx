@@ -11,7 +11,7 @@ const filterConfig = [
 function ProductFilters({ filters = {}, updateFilter }) {
   return (
     <>
-      <h3 className="my-3 md:mt-0 text-dark-gray-2 font-semibold">Filtrar por</h3>
+      <h3 className="mb-4 text-base text-dark-gray-2 font-bold">Filtrar por</h3>
       <hr className="mt-0 mb-3 border-light-gray-2" />
 
       {filterConfig.map(({ key, filterKey, title, inputType }) => {

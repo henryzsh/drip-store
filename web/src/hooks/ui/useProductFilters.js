@@ -88,9 +88,9 @@ export function useProductFilters() {
         }
 
         if (sortOption === 'menor-preco') {
-            filtered.sort((a, b) => getActivePrice(a.price, a.price2) - getActivePrice(b.price, b.price2));
+            filtered.sort((a, b) => getActivePrice(a.price, a.priceDiscount) - getActivePrice(b.price, b.priceDiscount));
         } else if (sortOption === 'maior-preco') {
-            filtered.sort((a, b) => getActivePrice(b.price, b.price2) - getActivePrice(a.price, a.price2));
+            filtered.sort((a, b) => getActivePrice(b.price, b.priceDiscount) - getActivePrice(a.price, a.priceDiscount));
         } else {
             filtered.sort((a, b) => {
                 const score = (p) => {
@@ -151,19 +151,19 @@ export function useProductFilters() {
 
         filters.categorys.forEach((cat) => {
             const obj = productFilters.category.find((c) => c.value === cat);
-            parts.push(`Categoria: ${obj ? obj.name : cat}`);
+            parts.push(`Categoria: ${obj ? obj.text : cat}`);
         })
         filters.brand.forEach((b) => {
             const obj = productFilters.brand.find((m) => m.value === normalize(b));
-            parts.push(`Marca: ${obj ? obj.name : b}`);
+            parts.push(`Marca: ${obj ? obj.text : b}`);
         })
         filters.gender.forEach((gen) => {
             const obj = productFilters.gender.find((g) => g.value === normalize(gen));
-            parts.push(`Gênero: ${obj ? obj.name : gen}`);
+            parts.push(`Gênero: ${obj ? obj.text : gen}`);
         })
         if (filters.condition) {
             const obj = productFilters.condition.find((e) => e.value === normalize(filters.condition));
-            parts.push(`Condição: ${obj ? obj.name : filters.condition}`);
+            parts.push(`Condição: ${obj ? obj.text : filters.condition}`);
         }
 
         return parts.length > 0 ? parts.join(' | ') : 'todos os produtos';
@@ -174,7 +174,7 @@ export function useProductFilters() {
 
         filters.categorys.forEach((cat, i) => {
             const obj = productFilters.category.find((c) => c.value === cat);
-            if (obj) items.push({ key: `categorys-${i}`, filterKey: 'categorys', label: `Categoria: ${obj.name}`, value: cat });
+            if (obj) items.push({ key: `categorys-${i}`, filterKey: 'categorys', label: `Categoria: ${obj.text}`, value: cat });
         })
         filters.brand.forEach((m, i) => {
             items.push({ key: `brand-${i}`, filterKey: 'brand', label: `Marca: ${m}`, value: m });

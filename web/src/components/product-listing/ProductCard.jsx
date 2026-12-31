@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { formatBRL } from '@/utils/money';
 
-function ProductCard({ id, badge, name, image, category, price, price2 }) {
+function ProductCard({ id, badge, name, image, category, price, priceDiscount }) {
   return (
     <div className="relative overflow-hidden rounded-lg">
 
@@ -17,7 +17,7 @@ function ProductCard({ id, badge, name, image, category, price, price2 }) {
       <Link to={`/produto/${id}`} className="flex flex-col no-underline!" title={name}>
 
         <figure
-          className="flex justify-center items-center h-48 xl:h-72 m-0 p-3 xl:p-5 bg-white rounded-sm"
+          className="flex justify-center items-center aspect-[292/321] m-0 p-3 xl:p-5 bg-white rounded"
           style={{ boxShadow: '6px 16px 30px 0px #6962620D' }}
         >
           <img
@@ -29,20 +29,20 @@ function ProductCard({ id, badge, name, image, category, price, price2 }) {
         </figure>
 
         <div className="py-2 md:py-3 px-2 pb-5 z-10 relative cursor-pointer">
-          <h3 className="text-base! text-light-gray! font-semibold m-0 mb-1">
+          <h3 className="text-xs! text-light-gray! font-bold m-0 mb-1">
             {category?.name || category}
           </h3>
-          <h2 className="text-xl! font-medium text-dark-gray-2! m-0 mb-2 truncate">
+          <h2 className="text-base! xl:text-xl! font-normal text-dark-gray-2! m-0 mb-2 truncate">
             {name}
           </h2>
 
-          <div className="text-base! xl:text-xl font-bold text-dark-gray-3">
-            {price2 ? (
+          <div className="flex flex-wrap gap-x-2 text-base xl:text-2xl font-bold text-dark-gray">
+            {priceDiscount ? (
               <>
-                <span className="font-semibold text-light-gray mr-2 line-through">
+                <span className="font-normal text-light-gray line-through">
                   {formatBRL(price)}
                 </span>
-                <span>{formatBRL(price2)}</span>
+                <span>{formatBRL(priceDiscount)}</span>
               </>
             ) : (
               <span>{formatBRL(price)}</span>

@@ -1,4 +1,4 @@
-export function getActivePrice(price, price2) {
-  const promo = parseFloat(price2);
+export function getActivePrice(price, priceDiscount) {
+  const promo = parseFloat(priceDiscount);
   return !isNaN(promo) ? promo : parseFloat(price) || 0;
 }

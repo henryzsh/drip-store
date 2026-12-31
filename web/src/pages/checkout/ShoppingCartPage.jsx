@@ -251,7 +251,7 @@ function ShoppingCartPage() {
             </div>
 
             <Section title="Produtos Relacionados" link={{ text: 'Ver todos', href: '/produtos' }} className="hidden lg:block">
-                <ProductListing data={productsData} numProducts={4} />
+                <ProductListing products={productsData.slice(0, 4)} />
             </Section>
         </Layout>
 

@@ -6,7 +6,7 @@ export function getItemKey({ id, selectedSize, selectedColor }) {
 }
 
 export function getItemUnitPrice(item) {
-    return getActivePrice(item.price, item.price2);
+    return getActivePrice(item.price, item.priceDiscount);
 }
 
 export function getItemOriginalPrice(item) {
