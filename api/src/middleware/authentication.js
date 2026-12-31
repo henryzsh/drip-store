@@ -1,18 +1,25 @@
 const jwt = require('jsonwebtoken');
-const respostas = require('../../responses'); 
+const { User } = require('../models');
+const { HttpError, assincrono } = require('./errors');
 
-function validaToken(req, res, next) {
-const retornaToken = req.header('Authorization');
+const autenticar = assincrono(async (req, res, next) => {
+  const [tipo, token] = (req.get('Authorization') || '').split(' ');
+  let dados;
+  try {
+    dados = tipo === 'Bearer' && jwt.verify(token, process.env.KEY_TOKEN);
+  } catch {
+    dados = null;
+  }
+  req.user = dados && (await User.findByPk(dados.id));
+  if (!req.user) throw new HttpError(401, 'Token ausente ou inválido');
+  next();
+});
 
-if (!retornaToken)  return respostas.unauthorized(res, 'acesso negado');
-try {
-    const tokenDecodado = jwt.verify(retornaToken, process.env.KEY_TOKEN);
-    req.userId = tokenDecodado.userId;
-    
-    next();
- } catch (error) {
-    return respostas.unauthorized(res, 'Token invalido')
- }
- };
+const autenticarSeHouver = (req, res, next) => (req.get('Authorization') ? autenticar(req, res, next) : next());
 
-module.exports = validaToken;
+const somenteAdmin = [
+  autenticar,
+  (req, res, next) => next(req.user.is_admin ? undefined : new HttpError(403, 'Só administradores podem fazer isso'))
+];
+
+module.exports = { autenticar, autenticarSeHouver, somenteAdmin };

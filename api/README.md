@@ -1,62 +1,55 @@
-# **Digital College Backend**
+# Drip Store API
 
-Este projeto é uma API RESTful para gerenciamento de usuários, autenticação (com JWT) e operações relacionadas a categorias. Foi desenvolvido utilizando Node.js, Sequelize, MySQL e JWT para autenticação segura.
+API da loja Drip Store: usuários, login, categorias e produtos com imagens e opções. Segue o escopo do [projeto de backend da Digital College](https://github.com/digitalcollegebr/projeto-backend).
 
----
+Feita com Node.js, Express, Sequelize, MySQL, JWT e Jest.
 
-## **Índice**
-- [Tecnologias Utilizadas](#tecnologias-utilizadas)
-- [Funcionalidades](#funcionalidades)
-- [Pré-requisitos](#pré-requisitos)
-- [Instalação](#instalação)
-- [Créditos](#Créditos)
-- [Colaboradores](#colaboradores)
+## Como rodar
 
----
+Precisa do Node.js 20 ou mais novo e do Docker.
 
-## **Tecnologias Utilizadas**
-- **Node.js** - Ambiente de execução para JavaScript.
-- **Express** - Framework para criar a API.
-- **Sequelize** - ORM para MySQL.
-- **MySQL** - Banco de dados relacional.
-- **JWT (JSON Web Token)** - Para autenticação.
-- **bcrypt** - Para hash seguro de senhas.
-- **dotenv** - Para gerenciar variáveis de ambiente.
+```bash
+npm install
+cp .env.example .env     # depois preencha KEY_TOKEN
+docker compose -p drip-store up -d
+npm run dev
+```
 
----
+A API abre em http://localhost:3000 e cria as tabelas sozinha.
 
-## **Funcionalidades**
-1. **Usuários**:
-   - Criar, listar, atualizar e excluir usuários.
-   - Senhas armazenadas de forma segura com hash (bcrypt).
-2. **Autenticação**:
-   - Login com geração de token JWT.
-   - Middleware de validação para rotas protegidas.
-3. **Categorias**:
-   - Gerenciar categorias (CRUD).
-4. **Sistema Seguro**:
-   - Uso de tokens para proteger rotas.
+Para criar o primeiro administrador, cadastre um usuário e rode:
 
----
+```bash
+npm run admin -- email@exemplo.com
+```
 
-## **Pré-requisitos**
-Certifique-se de ter os seguintes itens instalados em seu sistema:
-- **Node.js** (versão 14 ou superior)
-- **npm** ou **yarn**
-- **MySQL**
+## Testes
 
----
+Com o MySQL ligado:
 
-## **Instalação**
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/henrymzs/backend-dgcollege.git
+```bash
+npm test
+```
 
-## **Créditos**
+Os testes criam bancos próprios (`drip_store_test_*`) e não mexem no de desenvolvimento.
 
-Documentacao do Projeto: https://github.com/digitalcollegebr/projeto-backend
+## Endereços
 
-## **Colaboradores**
+| Método | Endereço | Precisa de token |
+|---|---|---|
+| POST | `/v1/user` | não |
+| POST | `/v1/user/token` | não |
+| GET, PUT, DELETE | `/v1/user/:id` | sim, só a própria conta |
+| GET | `/v1/category/search`, `/v1/category/:id` | não |
+| POST | `/v1/category` | sim, administrador |
+| PUT, DELETE | `/v1/category/:id` | sim, administrador |
+| GET | `/v1/product/search`, `/v1/product/:id` | não |
+| POST | `/v1/product` | sim, administrador |
+| PUT, DELETE | `/v1/product/:id` | sim, administrador |
+
+O token vai no cabeçalho `Authorization: Bearer <token>` e vale por 1 hora. Produto desabilitado só aparece para o administrador, e o login bloqueia por 15 minutos depois de 10 erros.
+
+## Colaboradores
 Desenvolvedores responsáveis pelo projeto:
 
 <table>
@@ -87,5 +80,3 @@ Desenvolvedores responsáveis pelo projeto:
     </td>
   </tr>
 </table>
-
-
