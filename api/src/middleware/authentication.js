@@ -1,18 +1,35 @@
 const jwt = require('jsonwebtoken');
-const respostas = require('../../responses'); 
+const { tokenSecret } = require('../config/env');
+const { User } = require('../models');
 
-function validaToken(req, res, next) {
-const retornaToken = req.header('Authorization');
+async function authenticate(req, res, next) {
+  const [scheme, token] = (req.header('Authorization') || '').split(' ');
+  if (scheme !== 'Bearer' || !token) return res.status(401).json({ message: 'Envie o token de acesso' });
 
-if (!retornaToken)  return respostas.unauthorized(res, 'acesso negado');
-try {
-    const tokenDecodado = jwt.verify(retornaToken, process.env.KEY_TOKEN);
-    req.userId = tokenDecodado.userId;
-    
-    next();
- } catch (error) {
-    return respostas.unauthorized(res, 'Token invalido')
- }
- };
+  let payload;
+  try {
+    payload = jwt.verify(token, tokenSecret, { algorithms: ['HS256'] });
+  } catch {
+    return res.status(401).json({ message: 'Token inválido ou expirado' });
+  }
 
-module.exports = validaToken;
+  const user = await User.findByPk(payload.id);
+  if (!user) return res.status(401).json({ message: 'Token inválido ou expirado' });
+
+  req.user = user;
+  next();
+}
+
+function adminOnly(req, res, next) {
+  if (!req.user.is_admin) return res.status(403).json({ message: 'Apenas administradores' });
+  next();
+}
+
+function selfOrAdmin(req, res, next) {
+  if (!req.user.is_admin && req.user.id !== Number(req.params.id)) {
+    return res.status(403).json({ message: 'Você só pode acessar a sua conta' });
+  }
+  next();
+}
+
+module.exports = { authenticate, adminOnly, selfOrAdmin };
