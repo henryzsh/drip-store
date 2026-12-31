@@ -1,5 +1,5 @@
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FaGoogle, FaFacebookF } from 'react-icons/fa6';
 import AuthLayout from '@/components/layouts/AuthLayout';
 import Input from '@/components/form/Input';
@@ -10,10 +10,11 @@ import pexelsMelvin2 from '@/assets/images/auth/pexels-melvin-2.png';
 function RegisterPage() {
   const { register, handleSubmit, formState: { errors } } = useForm();
   const navigate = useNavigate();
+  const { state } = useLocation();
 
   const onSubmit = (data) => {
     navigate("/cadastro-completo", {
-      state: { email: data.email }
+      state: { ...state, email: data.email }
     });
   };
 
@@ -35,6 +36,7 @@ function RegisterPage() {
                 Já possui uma conta? Entre{' '}
                 <Link
                   to="/entrar"
+                  state={state}
                   className="text-brand-primary! font-semibold hover:text-brand-tertiary! transition-colors duration-200 underline underline-offset-2"
                 >
                   aqui

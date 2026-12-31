@@ -1,26 +1,34 @@
-import { Link, useLocation } from 'react-router-dom';
-import { User } from 'lucide-react';
-// import { useAuth } from '@context/AuthContext';
+import { Link } from 'react-router-dom';
+import { LogOut, User } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
+import { getFirstName } from '@/utils/text';
 
 function ProfileUser() {
-  const { pathname } = useLocation();
-//   const { user } = useAuth();
-  const user = "javier"
+  const { user, logout } = useAuth();
 
-  const isProfileRoute = pathname.startsWith('/meu-perfil');
-
-  if (!isProfileRoute || !user) return null;
+  if (!user) return null;
 
   return (
-    <Link
-      to="/meu-perfil"
-      className="flex items-center gap-2 text-brand-primary transition-colors hover:text-brand-tertiary"
-    >
-      <User size={26} />
-      <span className="hidden text-sm font-semibold md:inline xl:block">
-        Olá, {user}
-      </span>
-    </Link>
+    <div className="flex items-center gap-4">
+      <Link
+        to="/meu-perfil"
+        aria-label="Meu perfil"
+        className="flex items-center gap-2 text-brand-primary transition-colors hover:text-brand-tertiary"
+      >
+        <User size={26} />
+        <span className="hidden max-w-32 truncate text-sm font-semibold md:inline">
+          Olá, {getFirstName(user.nome)}
+        </span>
+      </Link>
+      <button
+        type="button"
+        onClick={logout}
+        className="hidden cursor-pointer items-center gap-1 text-sm font-semibold text-dark-gray-2 transition-colors hover:text-brand-primary md:flex"
+      >
+        <LogOut size={18} />
+        Sair
+      </button>
+    </div>
   );
 }
 

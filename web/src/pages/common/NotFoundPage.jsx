@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Mail } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Section from '@/components/ui/Section';
 import Layout from '@/components/layouts/Layout';
 

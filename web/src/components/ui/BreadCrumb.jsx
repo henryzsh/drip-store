@@ -12,7 +12,6 @@ function BreadCrumb({ product }) {
   if (!product) return null
 
   const { category, brand, name } = product
-  const linkClass = "hover:text-brand-primary hover:underline"
 
   return (
     <nav aria-label="Breadcrumb" className="mb-6">

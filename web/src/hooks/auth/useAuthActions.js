@@ -1,20 +1,18 @@
 import { useMutation } from '@tanstack/react-query';
-import { createAddressRequest, createUserRequest, loginRequest } from '@/services/authServices';
-
-export function useCreateAddress() {
-  return useMutation({
-    mutationFn: createAddressRequest,
-  });
-}
+import { useAuth } from '@/context/AuthContext';
+import { backend } from '@/services/backend';
 
 export function useCreateUser() {
-  return useMutation({
-    mutationFn: createUserRequest,
-  });
+  const { login } = useAuth();
+  return useMutation({ mutationFn: backend.createUser, onSuccess: login });
 }
 
 export function useLogin() {
-  return useMutation({
-    mutationFn: loginRequest,
-  });
+  const { login } = useAuth();
+  return useMutation({ mutationFn: backend.login, onSuccess: login });
+}
+
+export function useUpdateUser() {
+  const { updateUser } = useAuth();
+  return useMutation({ mutationFn: backend.updateUser, onSuccess: updateUser });
 }

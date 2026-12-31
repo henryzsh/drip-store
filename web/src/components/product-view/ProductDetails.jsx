@@ -47,6 +47,7 @@ function ProductDetails({ product }) {
       </div>
 
       <BuyBox
+        id={product.id}
         name={product.name}
         reference={`${product.category.name} | ${product.brand.name} | REF: ${product.code}`}
         stars={product.rating}

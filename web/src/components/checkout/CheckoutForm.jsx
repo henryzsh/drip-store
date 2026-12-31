@@ -1,261 +1,218 @@
-import { Controller, useForm } from 'react-hook-form';
-import { IMaskInput } from 'react-imask';
+import { useForm } from 'react-hook-form';
+import Field from '@/components/form/Field';
+import MaskedField from '@/components/form/MaskedField';
+import TextField from '@/components/form/TextField';
+import { useAuth } from '@/context/AuthContext';
+import { findAddress } from '@/services/cep';
+import { getLastDigits } from '@/utils/payment';
+import {
+  emailRule, validateCardNumber, validateCep, validateCpf, validateCvv, validateExpiry, validateFullName, validatePhone,
+} from '@/utils/validation';
+import PayButton, { CHECKOUT_FORM_ID } from './PayButton';
 
-import Field from '../form/Field';
-import Input from '../form/Input';
+const paymentMethods = [
+  { value: 'credit', text: 'Cartão de Crédito' },
+  { value: 'debit', text: 'Cartão de Débito' },
+];
 
-const inputClass =
-  'w-full h-[60px] rounded-lg border border-transparent bg-light-gray-3 px-3 text-base text-dark-gray-3 transition-colors duration-200 focus:border-brand-primary focus:outline-none';
+// número, validade e CVV do cartão não saem daqui
+const toOrderData = (data) => ({
+  customer: { name: data.nome, cpf: data.cpf, email: data.email, phone: data.celular },
+  delivery: {
+    street: data.endereco,
+    district: data.bairro,
+    city: data.cidade,
+    state: data.estado,
+    zipcode: data.cep,
+    complement: data.complemento,
+  },
+  payment: { method: data.paymentMethod, holder: data.cardHolder, last4: getLastDigits(data.cardNumber) },
+});
 
-export default function CheckoutForm() {
-  const {
-    register,
-    handleSubmit,
-    control,
-    formState: { errors },
-  } = useForm({
+function FormSection({ title, children }) {
+  return (
+    <section className="rounded bg-white p-7">
+      <h4 className="mb-5 border-b-2 border-light-gray-2 pb-5 text-sm font-bold tracking-wider text-dark-gray-2">
+        {title}
+      </h4>
+      {children}
+    </section>
+  );
+}
+
+function CheckoutForm({ onPay, isPending, errorMessage }) {
+  const { user } = useAuth();
+  const { register, handleSubmit, control, setValue, formState: { errors } } = useForm({
     defaultValues: {
-      nomeCompleto: '',
-      cpf: '',
-      email: '',
-      celular: '',
-      endereco: '',
-      bairro: '',
-      cep: '',
-      complemento: '',
+      nome: user.nome,
+      cpf: user.cpf,
+      email: user.email,
+      celular: user.celular,
+      endereco: [user.rua, user.numero].filter(Boolean).join(', '),
+      bairro: user.bairro,
+      cidade: user.cidade,
+      estado: user.estado,
+      cep: user.cep,
+      complemento: user.complemento,
       paymentMethod: '',
+      cardHolder: '',
       cardNumber: '',
       cardExpireDate: '',
       cardCvv: '',
     },
   });
 
-  const onSubmit = (data) => {
-    console.log('checkout data:', data);
+  const text = (name) => ({ name, register, error: errors[name] });
+  const masked = (name) => ({ name, control, error: errors[name] });
+
+  const fillAddress = async (cep) => {
+    if (cep === user.cep) return;
+    const address = await findAddress(cep);
+    if (!address) return;
+    setValue('endereco', address.rua);
+    setValue('bairro', address.bairro);
+    setValue('cidade', address.cidade);
+    setValue('estado', address.estado);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2.5">
-      <section className="rounded bg-white p-7">
-        <h4 className="mb-5 border-b-2 border-light-gray-2 pb-5 text-sm font-bold tracking-wider text-dark-gray-2">
-          Informações Pessoais
-        </h4>
+    <form
+      id={CHECKOUT_FORM_ID}
+      onSubmit={handleSubmit((data) => onPay(toOrderData(data)))}
+      noValidate
+      className="flex flex-col gap-2.5"
+    >
+      <FormSection title="Informações Pessoais">
+        <TextField
+          {...text('nome')}
+          label="Nome Completo *"
+          placeholder="Insira seu nome"
+          autoComplete="name"
+          rules={{ required: 'O nome é obrigatório.', validate: validateFullName }}
+        />
+        <MaskedField
+          {...masked('cpf')}
+          label="CPF *"
+          mask="000.000.000-00"
+          placeholder="Insira seu CPF"
+          rules={{ required: 'O CPF é obrigatório.', validate: validateCpf }}
+        />
+        <TextField
+          {...text('email')}
+          label="E-mail *"
+          type="email"
+          placeholder="Insira seu e-mail"
+          autoComplete="email"
+          rules={{ required: 'O e-mail é obrigatório.', pattern: emailRule }}
+        />
+        <MaskedField
+          {...masked('celular')}
+          label="Celular *"
+          mask="(00) 00000-0000"
+          placeholder="Insira seu celular"
+          rules={{ required: 'O celular é obrigatório.', validate: validatePhone }}
+        />
+      </FormSection>
 
-        <Field label="Nome Completo *" htmlFor="nomeCompleto" error={errors.nomeCompleto?.message}>
-          <Input
-            id="nomeCompleto"
-            type="text"
-            placeholder="Insira seu nome"
-            {...register('nomeCompleto', {
-              required: 'O nome é obrigatório.',
-            })}
-          />
-        </Field>
+      <FormSection title="Informações de Entrega">
+        <MaskedField
+          {...masked('cep')}
+          label="CEP *"
+          mask="00000-000"
+          placeholder="Insira seu CEP"
+          onComplete={fillAddress}
+          rules={{ required: 'O CEP é obrigatório.', validate: validateCep }}
+        />
+        <TextField
+          {...text('endereco')}
+          label="Endereço *"
+          placeholder="Rua e número"
+          rules={{ required: 'O endereço é obrigatório.' }}
+        />
+        <TextField
+          {...text('bairro')}
+          label="Bairro *"
+          placeholder="Insira seu bairro"
+          rules={{ required: 'O bairro é obrigatório.' }}
+        />
+        <TextField
+          {...text('cidade')}
+          label="Cidade *"
+          placeholder="Insira sua cidade"
+          rules={{ required: 'A cidade é obrigatória.' }}
+        />
+        <TextField
+          {...text('estado')}
+          label="Estado *"
+          placeholder="Insira seu estado"
+          rules={{ required: 'O estado é obrigatório.' }}
+        />
+        <TextField {...text('complemento')} label="Complemento" placeholder="Insira o complemento" />
+      </FormSection>
 
-        <Field label="CPF *" htmlFor="cpf" error={errors.cpf?.message}>
-          <Controller
-            name="cpf"
-            control={control}
-            rules={{ required: 'O CPF é obrigatório.' }}
-            render={({ field }) => (
-              <IMaskInput
-                id="cpf"
-                mask="000.000.000-00"
-                placeholder="Insira seu CPF"
-                className={inputClass}
-                value={field.value || ''}
-                onAccept={(value) => field.onChange(value)}
-              />
-            )}
-          />
-        </Field>
-
-        <Field label="E-mail *" htmlFor="email" error={errors.email?.message}>
-          <Input
-            id="email"
-            type="email"
-            placeholder="Insira seu e-mail"
-            autoComplete="email"
-            {...register('email', {
-              required: 'O e-mail é obrigatório.',
-            })}
-          />
-        </Field>
-
-        <Field label="Celular *" htmlFor="celular" error={errors.celular?.message}>
-          <Controller
-            name="celular"
-            control={control}
-            rules={{ required: 'O celular é obrigatório.' }}
-            render={({ field }) => (
-              <IMaskInput
-                id="celular"
-                mask="(00) 00000-0000"
-                placeholder="Insira seu celular"
-                className={inputClass}
-                value={field.value || ''}
-                onAccept={(value) => field.onChange(value)}
-              />
-            )}
-          />
-        </Field>
-      </section>
-
-      <section className="rounded bg-white p-7">
-        <h4 className="mb-5 border-b-2 border-light-gray-2 pb-5 text-sm font-bold tracking-wider text-dark-gray-2">
-          Informações de Entrega
-        </h4>
-
-        <Field label="Endereço *" htmlFor="endereco" error={errors.endereco?.message}>
-          <Input
-            id="endereco"
-            type="text"
-            placeholder="Insira seu endereço"
-            {...register('endereco', {
-              required: 'O endereço é obrigatório.',
-            })}
-          />
-        </Field>
-
-        <Field label="Bairro *" htmlFor="bairro" error={errors.bairro?.message}>
-          <Input
-            id="bairro"
-            type="text"
-            placeholder="Insira seu bairro"
-            {...register('bairro', {
-              required: 'O bairro é obrigatório.',
-            })}
-          />
-        </Field>
-
-        <Field label="CEP *" htmlFor="cep" error={errors.cep?.message}>
-          <Controller
-            name="cep"
-            control={control}
-            rules={{ required: 'O CEP é obrigatório.' }}
-            render={({ field }) => (
-              <IMaskInput
-                id="cep"
-                mask="00000-000"
-                placeholder="Insira seu CEP"
-                className={inputClass}
-                value={field.value || ''}
-                onAccept={(value) => field.onChange(value)}
-              />
-            )}
-          />
-        </Field>
-
-        <Field label="Complemento" htmlFor="complemento" error={errors.complemento?.message}>
-          <Input
-            id="complemento"
-            type="text"
-            placeholder="Insira o complemento"
-            {...register('complemento')}
-          />
-        </Field>
-      </section>
-
-      <section className="rounded bg-white p-7">
-        <h4 className="mb-5 border-b-2 border-light-gray-2 pb-5 text-sm font-bold tracking-wider text-dark-gray-2">
-          Informações de Pagamento
-        </h4>
+      <FormSection title="Informações de Pagamento">
+        <p className="mb-5 rounded bg-light-gray-3 p-3 text-sm text-dark-gray-2">
+          Loja de demonstração: nada é cobrado. Não use um cartão de verdade.
+        </p>
 
         <Field label="Forma de pagamento *" error={errors.paymentMethod?.message}>
-          <div className="flex gap-3">
-            <label className="flex items-center gap-2 text-sm text-dark-gray-2">
-              <input
-                type="radio"
-                value="credit"
-                {...register('paymentMethod', {
-                  required: 'Escolha uma forma de pagamento.',
-                })}
-              />
-              Cartão de Crédito
-            </label>
-
-            <label className="flex items-center gap-2 text-sm text-dark-gray-2">
-              <input
-                type="radio"
-                value="debit"
-                {...register('paymentMethod', {
-                  required: 'Escolha uma forma de pagamento.',
-                })}
-              />
-              Cartão de Débito
-            </label>
+          <div className="flex flex-wrap gap-3">
+            {paymentMethods.map(({ value, text }) => (
+              <label key={value} className="flex items-center gap-2 text-sm text-dark-gray-2">
+                <input
+                  type="radio"
+                  value={value}
+                  {...register('paymentMethod', { required: 'Escolha uma forma de pagamento.' })}
+                />
+                {text}
+              </label>
+            ))}
           </div>
         </Field>
 
-        <div className="flex flex-col gap-5 xl:flex-row justify-between">
-          <Field label="Número do Cartão *" htmlFor="cardNumber" error={errors.cardNumber?.message}>
-            <Controller
-              name="cardNumber"
-              control={control}
-              rules={{ required: 'O número do cartão é obrigatório.' }}
-              render={({ field }) => (
-                <IMaskInput
-                  id="cardNumber"
-                  mask="0000 0000 0000 0000"
-                  placeholder="Insira o número do cartão"
-                  className={inputClass}
-                  value={field.value || ''}
-                  onAccept={(value) => field.onChange(value)}
-                />
-              )}
-            />
-          </Field>
+        <TextField
+          {...text('cardHolder')}
+          label="Nome do Titular *"
+          placeholder="Como está no cartão"
+          autoComplete="off"
+          rules={{ required: 'O nome do titular é obrigatório.' }}
+        />
 
-          <Field
+        <div className="flex flex-col xl:flex-row xl:gap-5 xl:*:flex-1">
+          <MaskedField
+            {...masked('cardNumber')}
+            label="Número do Cartão *"
+            mask="0000 0000 0000 0000"
+            placeholder="Insira o número do cartão"
+            autoComplete="off"
+            rules={{ required: 'O número do cartão é obrigatório.', validate: validateCardNumber }}
+          />
+          <MaskedField
+            {...masked('cardExpireDate')}
             label="Data de Validade do Cartão *"
-            htmlFor="cardExpireDate"
-            error={errors.cardExpireDate?.message}
-          >
-            <Controller
-              name="cardExpireDate"
-              control={control}
-              rules={{ required: 'A data de validade é obrigatória.' }}
-              render={({ field }) => (
-                <IMaskInput
-                  id="cardExpireDate"
-                  mask="00/00"
-                  placeholder="MM/AA"
-                  className={inputClass}
-                  value={field.value || ''}
-                  onAccept={(value) => field.onChange(value)}
-                />
-              )}
-            />
-          </Field>  
-
+            mask="00/00"
+            placeholder="MM/AA"
+            autoComplete="off"
+            rules={{ required: 'A data de validade é obrigatória.', validate: validateExpiry }}
+          />
         </div>
 
+        <MaskedField
+          {...masked('cardCvv')}
+          label="CVV *"
+          mask="000"
+          placeholder="Insira o CVV"
+          autoComplete="off"
+          rules={{ required: 'O CVV é obrigatório.', validate: validateCvv }}
+        />
 
-        <Field label="CVV *" htmlFor="cardCvv" error={errors.cardCvv?.message}>
-          <Controller
-            name="cardCvv"
-            control={control}
-            rules={{ required: 'O CVV é obrigatório.' }}
-            render={({ field }) => (
-              <IMaskInput
-                id="cardCvv"
-                mask="000"
-                placeholder="Insira o CVV"
-                className={inputClass}
-                value={field.value || ''}
-                onAccept={(value) => field.onChange(value)}
-              />
-            )}
-          />
-        </Field>
-
-        <button
-          type="submit"
-          className="mt-6 h-12 w-full rounded-lg bg-warning text-sm font-bold text-light-gray-3 transition-all duration-200 hover:bg-warning-hover active:scale-[0.98]"
-        >
-          Realizar Pagamento
-        </button>
-      </section>
+        {errorMessage && <p role="alert" className="mb-3 text-sm text-error">{errorMessage}</p>}
+        <div className="mt-6">
+          <PayButton isPending={isPending} />
+        </div>
+      </FormSection>
     </form>
   );
 }
+
+export default CheckoutForm;

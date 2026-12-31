@@ -1,9 +1,10 @@
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { FaGoogle, FaFacebookF } from 'react-icons/fa6';
 import AuthLayout from '@/components/layouts/AuthLayout';
 import { useLogin } from '@hooks/auth/useAuthActions';
 import { useAuth } from '@context/AuthContext';
+import { emailRule } from '@/utils/validation';
 import Input from '@/components/form/Input';
 import Field from '@/components/form/Field';
 import pexelsMelvin from '@/assets/images/auth/pexels-melvin.png';
@@ -11,20 +12,11 @@ import pexelsMelvin2 from '@/assets/images/auth/pexels-melvin-2.png';
 
 function LoginPage() {
     const { register, handleSubmit, formState: { errors } } = useForm();
-    const navigate = useNavigate();
-    const { login } = useAuth();
-    const { mutateAsync: loginRequest } = useLogin();
+    const { isAuthenticated } = useAuth();
+    const { state } = useLocation();
+    const { mutate: login, isPending, error } = useLogin();
 
-    const onSubmit = async (data) => {
-        console.log('dados do login:', data)
-        try {
-            const response = await loginRequest(data);
-            login(response.user);
-            navigate('/');
-        } catch (error) {
-            alert(error.message);
-        }
-    }
+    if (isAuthenticated) return <Navigate to={state?.from || '/'} replace />;
 
     return (
         <AuthLayout>
@@ -44,6 +36,7 @@ function LoginPage() {
                                 Novo Cliente? Então registre-se{' '}
                                 <Link
                                     to="/cadastrar"
+                                    state={state}
                                     className="text-brand-primary! font-semibold hover:text-brand-tertiary! transition-colors duration-200 underline underline-offset-2"
                                 >
                                     aqui
@@ -52,7 +45,7 @@ function LoginPage() {
 
                         </header>
 
-                        <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
+                        <form className="flex flex-col gap-4" onSubmit={handleSubmit((data) => login(data))}>
                             <div className="flex flex-col gap-1">
                                 <Field
                                     label="Email *"
@@ -66,10 +59,7 @@ function LoginPage() {
                                         autoComplete="email"
                                         {...register('email', {
                                             required: 'O email é obrigatório.',
-                                            pattern: {
-                                                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                                                message: 'O email é inválido.',
-                                            },
+                                            pattern: emailRule,
                                             setValueAs: (v) => v.trim().toLowerCase(),
                                         })}
                                     />
@@ -87,22 +77,17 @@ function LoginPage() {
                                         autoComplete="current-password"
                                         {...register('senha', {
                                             required: 'A senha é obrigatória.',
-                                            minLength: {
-                                                value: 8,
-                                                message: 'A senha deve ter no mínimo 8 caracteres.',
-                                            },
                                         })}
                                     />
                                 </Field>
                             </div>
-                            <p className="text-sm text-dark-gray-3">
-                                No primeiro acesso, utilize seu CPF sem pontos e traços como senha.
-                            </p>
+                            {error && <p role="alert" className="text-sm text-error">{error.message}</p>}
                             <button
                                 type="submit"
+                                disabled={isPending}
                                 className="w-full h-12 bg-brand-primary hover:bg-brand-tertiary text-white font-bold rounded-lg transition-colors duration-300 border-none cursor-pointer"
                             >
-                                Acessar Conta
+                                {isPending ? 'Entrando…' : 'Acessar Conta'}
                             </button>
                         </form>
 

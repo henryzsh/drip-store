@@ -5,8 +5,11 @@ import MobileMenu from "./MobileMenu";
 import AuthButtons from "./AuthButtons";
 import NavMenu from './NavMenu';
 import ProfileUser from './ProfileUser';
+import { useAuth } from '@/context/AuthContext';
 
 function Header() {
+  const { isAuthenticated } = useAuth();
+
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
       <div className="max-w-7xl mx-auto px-4 py-8">
@@ -17,9 +20,11 @@ function Header() {
           <Logo />
           <SearchBar />
           <div className="flex items-center gap-4 md:gap-7">
-            <div className="hidden md:block">
-              <AuthButtons />
-            </div>
+            {!isAuthenticated && (
+              <div className="hidden md:block">
+                <AuthButtons />
+              </div>
+            )}
             <CartDropDown />
             <ProfileUser />
           </div>

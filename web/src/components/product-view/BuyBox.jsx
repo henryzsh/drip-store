@@ -1,11 +1,15 @@
 import { Star } from 'lucide-react';
 import { formatBRL } from '@/utils/money';
+import WishlistButton from '@/components/wishlist/WishlistButton';
 
-function BuyBox({ name, reference, stars, rating, price, priceDiscount, description, onBuy, children }) {
+function BuyBox({ id, name, reference, stars, rating, price, priceDiscount, description, onBuy, children }) {
   return (
     <div className="flex w-full flex-col gap-5">
       <div>
-        <h1 className="mb-2 text-[32px] font-bold leading-tight text-dark-gray">{name}</h1>
+        <div className="mb-2 flex items-start justify-between gap-3">
+          <h1 className="text-[32px] font-bold leading-tight text-dark-gray">{name}</h1>
+          <WishlistButton id={id} name={name} className="shrink-0" />
+        </div>
         <p className="text-xs text-dark-gray-3">{reference}</p>
       </div>
 

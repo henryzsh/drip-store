@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { formatBRL } from '@/utils/money';
+import WishlistButton from '@/components/wishlist/WishlistButton';
 
-function ProductCard({ id, badge, name, image, category, price, priceDiscount }) {
+function ProductCard({ id, badge, name, image, category, categories, price, priceDiscount }) {
+  const isShoe = categories.some(({ value }) => value === 'tenis');
+
   return (
     <div className="relative overflow-hidden rounded-lg">
 
@@ -14,6 +17,8 @@ function ProductCard({ id, badge, name, image, category, price, priceDiscount })
         </div>
       )}
 
+      <WishlistButton id={id} name={name} className="absolute top-0 right-0 z-10 m-3" />
+
       <Link to={`/produto/${id}`} className="flex flex-col no-underline!" title={name}>
 
         <figure
@@ -24,13 +29,13 @@ function ProductCard({ id, badge, name, image, category, price, priceDiscount })
             src={image}
             alt={name}
             className="w-full h-full object-contain"
-            style={{ transform: 'rotate(-20deg)' }}
+            style={{ transform: isShoe ? 'rotate(-20deg)' : undefined }}
           />
         </figure>
 
         <div className="py-2 md:py-3 px-2 pb-5 z-10 relative cursor-pointer">
           <h3 className="text-xs! text-light-gray! font-bold m-0 mb-1">
-            {category?.name || category}
+            {category.name}
           </h3>
           <h2 className="text-base! xl:text-xl! font-normal text-dark-gray-2! m-0 mb-2 truncate">
             {name}

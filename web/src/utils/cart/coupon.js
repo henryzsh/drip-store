@@ -1,6 +1,13 @@
-export function calculateDiscount(coupon, subtotal) {
-    if (coupon?.trim().toUpperCase() === "DESCONTO10") {
-        return subtotal * 0.1;
-    }
-    return 0;
+const coupons = { DESCONTO10: 0.1 };
+
+const normalize = (code) => String(code ?? '').trim().toUpperCase();
+
+export function isValidCoupon(code) {
+    return Object.hasOwn(coupons, normalize(code));
+}
+
+// arredonda em centavos, como a API
+export function calculateDiscount(code, subtotal) {
+    if (!isValidCoupon(code)) return 0;
+    return Math.round(subtotal * 100 * coupons[normalize(code)]) / 100;
 }

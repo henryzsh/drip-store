@@ -9,8 +9,9 @@ import SummaryCard from '@/components/cart/SummaryCard';
 import QuantityControl from '@/components/cart/QuantityControl';
 import Section from '@/components/ui/Section';
 import ProductListing from '@/components/product-listing/ProductListing';
-import { productsData } from '@/data/productsData';
+import { useProducts } from '@/hooks/shop/useProducts';
 
+import { formatBRL } from '@/utils/money';
 import { useCart } from '@/context/CartContext';
 import {
     calculateDiscount,
@@ -26,43 +27,39 @@ import {
 import productFallbackImage from '@/assets/images/products/nike-black.png';
 
 function ShoppingCartPage() {
-    const { cartItems, increaseQty, decreaseQty, removeFromCart } = useCart();
+    const { cartItems, increaseQty, decreaseQty, removeFromCart, coupon: appliedCoupon, applyCoupon } = useCart();
+    const { products } = useProducts();
 
     const [cep, setCep] = useState('');
     const [shipping, setShipping] = useState(0);
-    const [coupon, setCoupon] = useState('');
-    const [discount, setDiscount] = useState(0);
+    const [shippingMessage, setShippingMessage] = useState('');
+    const [coupon, setCoupon] = useState(appliedCoupon);
+    const [couponMessage, setCouponMessage] = useState('');
 
     const isEmpty = cartItems.length === 0;
 
     const subtotal = useMemo(() => calculateSubtotal(cartItems), [cartItems]);
+    const discount = calculateDiscount(appliedCoupon, subtotal);
     const total = useMemo(
         () => calculateTotal(subtotal, discount, shipping),
         [subtotal, discount, shipping]
     );
 
     const handleApplyCoupon = () => {
-        const appliedDiscount = calculateDiscount(coupon, subtotal);
-
-        if (!appliedDiscount) {
-            alert('Cupom inválido!');
-            setDiscount(0);
-            return;
-        }
-
-        setDiscount(appliedDiscount);
+        setCouponMessage(applyCoupon(coupon) ? 'Cupom aplicado.' : 'Cupom inválido.');
     };
 
     const handleCalculateShipping = () => {
         const cepLimpo = cep.replace(/\D/g, '');
 
         if (cepLimpo.length !== 8) {
-            alert('Por favor, insira um CEP válido.');
+            setShippingMessage('Informe um CEP com 8 números.');
             return;
         }
 
         // placeholder até integrar backend/correios
         setShipping(0);
+        setShippingMessage(`Frete para ${cep}: ${formatBRL(0)}`);
     };
 
     return (
@@ -194,12 +191,13 @@ function ShoppingCartPage() {
                                             value={coupon}
                                             onChange={(e) => setCoupon(e.target.value)}
                                         />
+                                        <p role="status" className="min-h-4 text-xs text-dark-gray-3">{couponMessage}</p>
                                     </div>
 
                                     <button
                                         type="button"
                                         onClick={handleApplyCoupon}
-                                        className="text-brand-primary bg-light-gray-3 h-15 w-full rounded-lg text-center text-sm font-bold xl:min-w-28.5 border border-light-gray-2 hover:border-brand-primary"
+                                        className="text-brand-primary bg-light-gray-3 h-15 w-full rounded-lg text-center text-sm font-bold lg:mb-5.25 xl:min-w-28.5 border border-light-gray-2 hover:border-brand-primary"
                                     >
                                         OK
                                     </button>
@@ -222,12 +220,13 @@ function ShoppingCartPage() {
                                             placeholder="Insira seu CEP"
                                             className="bg-light-gray-3 text-dark-gray-2 placeholder:text-light-gray h-15 min-w-63.75 rounded-lg pl-3 text-base xl:w-67.5"
                                         />
+                                        <p role="status" className="min-h-4 text-xs text-dark-gray-3">{shippingMessage}</p>
                                     </div>
 
                                     <button
                                         type="button"
                                         onClick={handleCalculateShipping}
-                                        className="text-brand-primary bg-light-gray-3 h-15 w-full rounded-lg text-center text-sm font-bold lg:mt-7.5 xl:min-w-28.5 border border-light-gray-2 hover:border-brand-primary"
+                                        className="text-brand-primary bg-light-gray-3 h-15 w-full rounded-lg text-center text-sm font-bold lg:mb-5.25 xl:min-w-28.5 border border-light-gray-2 hover:border-brand-primary"
                                     >
                                         OK
                                     </button>
@@ -251,7 +250,7 @@ function ShoppingCartPage() {
             </div>
 
             <Section title="Produtos Relacionados" link={{ text: 'Ver todos', href: '/produtos' }} className="hidden lg:block">
-                <ProductListing products={productsData.slice(0, 4)} />
+                <ProductListing products={products.slice(0, 4)} />
             </Section>
         </Layout>
 

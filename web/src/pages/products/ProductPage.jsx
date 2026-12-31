@@ -1,6 +1,6 @@
-import { Info } from 'lucide-react';
 import Layout from '@/components/layouts/Layout';
 import Section from '@/components/ui/Section';
+import Notice from '@/components/ui/Notice';
 import SortBy from '@/components/ui/SortBy';
 import ActiveFilters from '@/components/ui/ActiveFilters';
 import ProductListing from '@/components/product-listing/ProductListing';
@@ -12,6 +12,8 @@ function ProductPage() {
     const {
         filters,
         filteredProducts,
+        isPending,
+        isError,
         sortOption,
         setSortOption,
         updateFilter,
@@ -51,10 +53,11 @@ function ProductPage() {
                         {total > 0 ? (
                             <ProductListing products={filteredProducts} columns={3} />
                         ) : (
-                            <div className="flex items-center gap-3 rounded border-l-4 border-brand-primary bg-white p-4 font-semibold text-dark-gray-2">
-                                <Info size={22} className="text-brand-primary" />
-                                <span>Produto não encontrado.</span>
-                            </div>
+                            <Notice>
+                                {isPending && 'Carregando produtos…'}
+                                {isError && 'Não foi possível carregar os produtos. Tente de novo em instantes.'}
+                                {!isPending && !isError && 'Produto não encontrado.'}
+                            </Notice>
                         )}
                     </div>
                 </div>

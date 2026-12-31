@@ -1,18 +1,20 @@
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { productsData, productFilters } from '@/data/productsData';
+import { productFilters } from '@/data/productsData';
+import { useProducts } from '@/hooks/shop/useProducts';
 import { normalize } from '@/utils/text';
 
 export function useSearch() {
     const [query, setQuery] = useState('');
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const { products } = useProducts();
     const navigate = useNavigate();
 
     const filterOptions = useMemo(() => [
-        ...productsData.map((p) => p.name),
+        ...products.map((p) => p.name),
         ...productFilters.brand.map((b) => b.text),
         ...productFilters.category.map((c) => c.text),
-    ], [])
+    ], [products])
 
     const filteredSuggestions = useMemo(() =>
         Array.from(new Set(filterOptions)).filter((value) =>

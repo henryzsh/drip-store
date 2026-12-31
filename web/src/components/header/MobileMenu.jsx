@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react';
-import { NavLink, Link, useLocation } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import AuthButtons from "./AuthButtons";
 import { menuHeader } from '@/data/siteData';
+import { useAuth } from '@/context/AuthContext';
+import { getFirstName } from '@/utils/text';
 
 function MobileMenu() {
-  const { pathname } = useLocation();
+  const { user, logout } = useAuth();
   const [visible, setVisible] = useState(false)
 
-  const isProfileRoute = pathname.startsWith("/meu-perfil");
-  const userName = "Javier";
   const open = () => setVisible(true)
   const close = () => setVisible(false)
 
@@ -39,10 +39,10 @@ function MobileMenu() {
           }`}
       >
         <div className="flex flex-col flex-1 px-6 pt-6 overflow-y-auto">
-          {isProfileRoute && (
+          {user && (
             <div className="mb-6">
               <h3 className="text-base font-semibold text-dark-gray">
-                Olá, {userName}
+                Olá, {getFirstName(user.nome)}
               </h3>
 
               <div className="mt-4 flex flex-col gap-3">
@@ -69,7 +69,7 @@ function MobileMenu() {
             </div>
           )}
 
-          {!isProfileRoute && (
+          {!user && (
             <h2 className="mb-6 text-lg font-semibold text-dark-gray">Páginas</h2>
           )}
 
@@ -95,7 +95,17 @@ function MobileMenu() {
 
         <div className="px-6 py-6">
           <hr className='border-t  border-light-gray-2 mb-4 w-full' />
-          <AuthButtons onClose={close} />
+          {user ? (
+            <button
+              type="button"
+              onClick={() => { logout(); close(); }}
+              className="h-10 w-full cursor-pointer rounded border border-brand-primary text-sm font-bold text-brand-primary transition-colors hover:border-brand-tertiary hover:text-brand-tertiary"
+            >
+              Sair
+            </button>
+          ) : (
+            <AuthButtons onClose={close} />
+          )}
         </div>
       </div>
     </>
